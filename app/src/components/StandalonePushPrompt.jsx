@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { usePushSubscription } from '../hooks/usePushSubscription'
 import { canReceivePush, isStandalone } from '../lib/platform'
+import { tr } from '../lib/langue'
 
 const SEEN_KEY = 'bde-standalone-push-seen'
 
@@ -34,7 +35,7 @@ export default function StandalonePushPrompt() {
       close()
     } catch (err) {
       console.error(err)
-      setError(err?.message || 'Impossible d’activer les notifications.')
+      setError(err?.message || tr('Impossible d’activer les notifications.', 'Notifications could not be turned on.'))
     } finally {
       setBusy(false)
     }
@@ -49,13 +50,13 @@ export default function StandalonePushPrompt() {
     >
       <div
         role="dialog"
-        aria-label="Activer les notifications"
+        aria-label={tr('Activer les notifications', 'Turn on notifications')}
         onClick={(event) => event.stopPropagation()}
         className="w-full max-w-[480px] border-2 border-b-0 border-ink bg-white p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:max-w-md sm:border-b-2 sm:mb-6 sm:shadow-[8px_8px_0_var(--color-ink)]"
       >
         <h2 className="masthead text-4xl">Notifications</h2>
         <p className="mt-2 text-fg-muted">
-          Une alerte à chaque nouvel événement annoncé par le BDE. Rien d'autre.
+          {tr("Une alerte à chaque nouvel événement annoncé par le BDE. Rien d'autre.", 'An alert for each new event announced by the BDE. Nothing else.')}
         </p>
 
         {error && <p className="alert mt-4">{error}</p>}
@@ -67,14 +68,14 @@ export default function StandalonePushPrompt() {
             disabled={busy}
             className="btn w-full"
           >
-            {busy ? 'Activation en cours' : 'Activer les notifications'}
+            {busy ? tr('Activation en cours', 'Turning on…') : tr('Activer les notifications', 'Turn on notifications')}
           </button>
           <button
             type="button"
             onClick={close}
             className="label px-4 py-2 text-center text-fg-muted underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Plus tard
+            {tr('Plus tard', 'Later')}
           </button>
         </div>
       </div>

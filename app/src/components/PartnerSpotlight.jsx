@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { isLogoFile } from '../lib/media'
 import Reveal from './Reveal'
 import { tailleMasthead } from '../lib/masthead'
+import { champ, tr } from '../lib/langue'
+import { libelleCategorie } from '../lib/partners'
 
 function initiales(nom) {
   return nom
@@ -24,7 +26,7 @@ export default function PartnerSpotlight({ partner }) {
 
   // L'avantage réunit parfois plusieurs offres autour d'un « + ». En
   // vitrine, chacune gagne sa ligne.
-  const offres = partner.benefit
+  const offres = champ(partner, 'benefit')
     .split(' + ')
     .map((offre) => offre.trim())
     .filter(Boolean)
@@ -39,7 +41,7 @@ export default function PartnerSpotlight({ partner }) {
           className="tag sticker absolute -top-3 right-4 z-10 lg:right-8"
           style={{ '--tag-bg': 'var(--color-accent-gold)' }}
         >
-          À la une
+          {tr('À la une', 'Featured')}
         </span>
 
         <div className="grid gap-6 p-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10 lg:p-10">
@@ -62,7 +64,7 @@ export default function PartnerSpotlight({ partner }) {
 
           <div className="@container min-w-0">
             {partner.partner_categories && (
-              <p className="label text-accent-gold">{partner.partner_categories.name}</p>
+              <p className="label text-accent-gold">{libelleCategorie(partner.partner_categories)}</p>
             )}
             <h2 className="masthead mt-2" style={{ fontSize: tailleMasthead(partner.name, { max: '6.5rem' }) }}>
               {partner.name}
@@ -81,7 +83,7 @@ export default function PartnerSpotlight({ partner }) {
             </ul>
 
             <span className="label mt-6 inline-flex items-center gap-2 border-2 border-white px-4 py-3 text-[12px] transition group-hover:bg-white group-hover:text-ink">
-              Voir l'offre
+              {tr("Voir l'offre", 'See the offer')}
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 →
               </span>

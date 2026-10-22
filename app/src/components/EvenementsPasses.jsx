@@ -2,13 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchPastEvents } from '../lib/events'
 import SectionHeading from './SectionHeading'
+import { champ, locale, tr } from '../lib/langue'
 
-const DATE_COURTE = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'Europe/Paris',
-})
 
 // Les événements déjà passés, en liste compacte sous l'agenda. Ce que le
 // BDE a organisé cette année se lit d'un coup d'œil, et chaque fiche
@@ -26,10 +21,11 @@ export default function EvenementsPasses() {
   }, [])
 
   if (passes.length === 0) return null
+  const DATE_COURTE = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
 
   return (
     <section className="mt-20 lg:mt-28">
-      <SectionHeading title="Déjà passés" />
+      <SectionHeading title={tr('Déjà passés', 'Past events')} />
       <ul>
         {passes.map((ev) => (
           <li key={ev.id} className="border-b-2 border-ink">
@@ -39,7 +35,7 @@ export default function EvenementsPasses() {
             >
               <span className="label text-fg-subtle">{DATE_COURTE.format(new Date(ev.starts_at)).replace('.', '')}</span>
               <span className="min-w-0">
-                <span className="font-display text-lg uppercase leading-tight lg:text-xl">{ev.title}</span>
+                <span className="font-display text-lg uppercase leading-tight lg:text-xl">{champ(ev, 'title')}</span>
                 {ev.location_name && <span className="ml-2 text-sm text-fg-muted">{ev.location_name}</span>}
               </span>
               <span aria-hidden="true" className="text-fg-subtle transition group-hover:translate-x-1">

@@ -4,6 +4,7 @@ import AddressLink from './AddressLink'
 import { InstagramIcon, LinkedInIcon } from './BrandIcons'
 import PhenixChrome from './PhenixChrome'
 import { RUBRIQUES } from './SiteHeader'
+import { tr } from '../lib/langue'
 
 // Pied de page commun à toutes les pages : un bloc bleu nuit avec le nom en grand et les informations de
 // l'association. Rendu une seule fois, par App, plutôt que recopié au bas
@@ -26,12 +27,12 @@ export default function AppFooter() {
 
           <div className="mt-12 grid gap-10 border-t-2 border-white/25 pt-8 sm:grid-cols-3">
             <div>
-              <p className="label text-accent-gold">Rubriques</p>
+              <p className="label text-accent-gold">{tr('Rubriques', 'Sections')}</p>
               <ul className="mt-3 flex flex-col gap-2">
-                {[{ to: '/accueil', label: 'Accueil' }, ...RUBRIQUES].map((r) => (
+                {[{ to: '/accueil', label: () => tr('Accueil', 'Home') }, ...RUBRIQUES].map((r) => (
                   <li key={r.to}>
                     <Link to={r.to} className="text-white/85 transition hover:text-accent-gold">
-                      {r.label}
+                      {r.label()}
                     </Link>
                   </li>
                 ))}
@@ -80,16 +81,16 @@ export default function AppFooter() {
             </div>
 
             <div>
-              <p className="label text-accent-gold">Informations</p>
+              <p className="label text-accent-gold">{tr('Informations', 'Information')}</p>
               <ul className="mt-3 flex flex-col gap-2">
                 <li>
                   <Link to="/mentions-legales" className="text-white/85 transition hover:text-accent-gold">
-                    Mentions légales
+                    {tr('Mentions légales', 'Legal notice')}
                   </Link>
                 </li>
                 <li>
                   <Link to="/confidentialite" className="text-white/85 transition hover:text-accent-gold">
-                    Confidentialité
+                    {tr('Confidentialité', 'Privacy')}
                   </Link>
                 </li>
               </ul>
@@ -97,7 +98,7 @@ export default function AppFooter() {
           </div>
 
           <p className="mt-12 text-xs text-white/55">
-            © {annee} {ASSOCIATION.nomLegal}, association loi 1901.
+            © {annee} {ASSOCIATION.nomLegal}, {tr('association loi 1901', 'non-profit association (French law of 1901)')}.
           </p>
         </div>
       </div>

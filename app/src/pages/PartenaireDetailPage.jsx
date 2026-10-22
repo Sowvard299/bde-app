@@ -11,6 +11,8 @@ import AddressLink from '../components/AddressLink'
 import { nomAppCartes } from '../lib/maps'
 import { tailleMasthead } from '../lib/masthead'
 import { suivre } from '../lib/mesure'
+import { champ, tr } from '../lib/langue'
+import { libelleCategorie } from '../lib/partners'
 
 const SHELL = 'mx-auto w-full max-w-6xl px-5 lg:px-10'
 
@@ -27,9 +29,9 @@ function Info({ label, children }) {
 // billetterie, on le dit, plutôt qu'un « Voir le site » qui ne dit pas ce
 // qu'on va y trouver.
 function libelleSite(url) {
-  if (url.includes('helloasso.com')) return 'Acheter un billet'
-  if (/billetterie|ticket/i.test(url)) return 'Billetterie'
-  return 'Site du partenaire'
+  if (url.includes('helloasso.com')) return tr('Acheter un billet', 'Buy a ticket')
+  if (/billetterie|ticket/i.test(url)) return tr('Billetterie', 'Tickets')
+  return tr('Site du partenaire', "Partner's website")
 }
 
 function initiales(nom) {
@@ -79,7 +81,7 @@ export default function PartenaireDetailPage() {
   if (status === 'loading') {
     return (
       <main className={`${SHELL} pt-10`}>
-        <p className="label text-fg-subtle">Chargement</p>
+        <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>
       </main>
     )
   }
@@ -88,9 +90,9 @@ export default function PartenaireDetailPage() {
     return (
       <main className={`${SHELL} pt-8`}>
         <Link to="/partenaires" className="label inline-block py-2 hover:bg-accent-gold">
-          ← Partenaires
+          {tr('← Partenaires', '← Partners')}
         </Link>
-        <p className="alert mt-4">Ce partenaire est introuvable.</p>
+        <p className="alert mt-4">{tr('Ce partenaire est introuvable.', 'This partner could not be found.')}</p>
       </main>
     )
   }
@@ -103,12 +105,12 @@ export default function PartenaireDetailPage() {
     <main className={SHELL}>
       <div className="flex items-center justify-between border-b-2 border-ink py-3">
         <Link to="/partenaires" className="label px-1 py-1 transition hover:bg-accent-gold">
-          ← Partenaires
+          {tr('← Partenaires', '← Partners')}
         </Link>
         {partner.kind === 'partenaire' ? (
-          <span className="tag" style={{ '--tag-bg': 'var(--color-accent)' }}>Partenaire officiel</span>
+          <span className="tag" style={{ '--tag-bg': 'var(--color-accent)' }}>{tr('Partenaire officiel', 'Official partner')}</span>
         ) : (
-          <span className="tag">Bon plan</span>
+          <span className="tag">{tr('Bon plan', 'Good deal')}</span>
         )}
       </div>
 
@@ -132,7 +134,7 @@ export default function PartenaireDetailPage() {
               )}
             </span>
             {partner.partner_categories && (
-              <p className="label text-fg-subtle">{partner.partner_categories.name}</p>
+              <p className="label text-fg-subtle">{libelleCategorie(partner.partner_categories)}</p>
             )}
           </div>
 
@@ -144,8 +146,8 @@ export default function PartenaireDetailPage() {
               carte étudiante » : les conditions varient d'un partenaire à
               l'autre, chaque fiche décrit les siennes dans sa description. */}
           <div className="mt-8 border-2 border-ink bg-accent-gold p-5 shadow-[5px_5px_0_var(--color-ink)]">
-            <p className="label">Avantage étudiant</p>
-            <p className="mt-2 font-display text-2xl uppercase leading-[0.95] lg:text-3xl">{partner.benefit}</p>
+            <p className="label">{tr('Avantage étudiant', 'Student offer')}</p>
+            <p className="mt-2 font-display text-2xl uppercase leading-[0.95] lg:text-3xl">{champ(partner, 'benefit')}</p>
           </div>
 
           {partner.website_url && (
@@ -170,7 +172,7 @@ export default function PartenaireDetailPage() {
                 // Certains partenaires ont des coordonnées sans adresse
                 // écrite (le Théâtre Dunois) : le lien passe alors par les
                 // coordonnées.
-                <Info label="Adresse">
+                <Info label={tr('Adresse', 'Address')}>
                   <AddressLink
                     nom={partner.name}
                     adresse={partner.address}
@@ -179,14 +181,14 @@ export default function PartenaireDetailPage() {
                     className="group block"
                   >
                     <span className="underline decoration-2 underline-offset-4 transition group-hover:bg-accent-gold">
-                      {partner.address || 'Voir sur la carte'}
+                      {partner.address || tr('Voir sur la carte', 'See on the map')}
                     </span>
                     <span className="label mt-1.5 block text-fg-subtle">Ouvrir dans {nomAppCartes()} ↗</span>
                   </AddressLink>
                 </Info>
               )}
               {partner.phone && (
-                <Info label="Téléphone">
+                <Info label={tr('Téléphone', 'Phone')}>
                   <a
                     href={`tel:${partner.phone.replace(/\s+/g, '')}`}
                     onClick={() => suivre('clic_telephone_partenaire', { partenaire: partner.name })}
@@ -201,20 +203,20 @@ export default function PartenaireDetailPage() {
         )}
       </div>
 
-      {partner.description && (
+      {champ(partner, 'description') && (
         <section className="mt-12 grid gap-6 border-t-2 border-ink pt-8 lg:mt-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-          <h2 className="label text-[12px]">Détails de l'offre</h2>
-          <RichText text={partner.description} className="max-w-2xl text-[17px]" />
+          <h2 className="label text-[12px]">{tr("Détails de l'offre", 'Offer details')}</h2>
+          <RichText text={champ(partner, 'description')} className="max-w-2xl text-[17px]" />
         </section>
       )}
 
       {autres.length > 0 && (
         <section className="mt-16 lg:mt-24">
           <SectionHeading
-            title="Autres partenaires"
+            title={tr('Autres partenaires', 'Other partners')}
             action={
               <Link to="/partenaires" className="label inline-flex items-center gap-1.5 px-1 py-1 transition hover:bg-accent-gold">
-                Tous <span aria-hidden="true">→</span>
+                {tr('Tous', 'All')} <span aria-hidden="true">→</span>
               </Link>
             }
           />
@@ -227,7 +229,7 @@ export default function PartenaireDetailPage() {
                 >
                   <span className="min-w-0">
                     <span className="block font-display text-lg uppercase leading-tight">{p.name}</span>
-                    <span className="mt-0.5 block truncate text-sm text-fg-muted">{p.benefit}</span>
+                    <span className="mt-0.5 block truncate text-sm text-fg-muted">{champ(p, 'benefit')}</span>
                   </span>
                   <span aria-hidden="true" className="text-fg-subtle transition group-hover:translate-x-1">
                     →

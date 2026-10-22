@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getParisDateParts, horaireConnu } from '../lib/formatDate'
+import { tr } from '../lib/langue'
 
 function parts(msLeft) {
   const total = Math.max(0, Math.floor(msLeft / 1000))
@@ -22,11 +23,12 @@ function joursRestants(isoString) {
 function JourSeulement({ target }) {
   const n = joursRestants(target)
   if (n < 0) return null
-  const texte = n === 0 ? "Aujourd'hui" : n === 1 ? 'Demain' : `Dans ${n} jours`
+  const texte =
+    n === 0 ? tr("Aujourd'hui", 'Today') : n === 1 ? tr('Demain', 'Tomorrow') : tr(`Dans ${n} jours`, `In ${n} days`)
   return (
     <div className="border-2 border-ink bg-white px-3 py-2 text-center">
       <span className="masthead block text-3xl">{texte}</span>
-      <span className="label mt-1 block text-[9.5px] text-fg-subtle">Heure communiquée prochainement</span>
+      <span className="label mt-1 block text-[9.5px] text-fg-subtle">{tr('Heure communiquée prochainement', 'Time to be announced')}</span>
     </div>
   )
 }
@@ -51,7 +53,7 @@ function Decompte({ target }) {
 
   const { jours, heures, minutes, secondes } = parts(left)
   const cases = [
-    [jours, 'jours'],
+    [jours, tr('jours', 'days')],
     [heures, 'h'],
     [minutes, 'min'],
     [secondes, 's'],

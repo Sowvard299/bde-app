@@ -4,6 +4,7 @@ import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { bdeIcon, bonPlanIcon, partenaireIcon } from '../lib/leafletIcons'
 import AddressLink from './AddressLink'
+import { champ, tr } from '../lib/langue'
 
 // IAE Paris Sorbonne, rue Ponscarme, 75013 Paris.
 const SCHOOL = {
@@ -47,10 +48,10 @@ export default function PartnersMap({ partners }) {
                     className="tag self-start"
                     style={{ '--tag-bg': isPartenaire ? 'var(--color-accent)' : 'var(--color-accent-gold)' }}
                   >
-                    {isPartenaire ? 'Partenaire' : 'Bon plan'}
+                    {isPartenaire ? tr('Partenaire', 'Partner') : tr('Bon plan', 'Good deal')}
                   </span>
                   <span className="font-display text-lg uppercase leading-none">{partner.name}</span>
-                  <span>{partner.benefit}</span>
+                  <span>{champ(partner, 'benefit')}</span>
                   {partner.address && (
                     <AddressLink
                       nom={partner.name}
@@ -65,7 +66,7 @@ export default function PartnersMap({ partners }) {
                     onClick={() => navigate(`/partenaires/${partner.id}`)}
                     className="label mt-1 self-start bg-ink px-3 py-2 text-white"
                   >
-                    Voir la fiche
+                    {tr('Voir la fiche', 'View details')}
                   </button>
                 </div>
               </Popup>
@@ -75,13 +76,13 @@ export default function PartnersMap({ partners }) {
       </MapContainer>
 
       <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex gap-2">
-        <span className="tag" style={{ '--tag-bg': 'var(--color-accent)' }}>Partenaire</span>
-        <span className="tag">Bon plan</span>
+        <span className="tag" style={{ '--tag-bg': 'var(--color-accent)' }}>{tr('Partenaire', 'Partner')}</span>
+        <span className="tag">{tr('Bon plan', 'Good deal')}</span>
       </div>
 
       {located.length === 0 && (
         <p className="pointer-events-none absolute inset-x-4 top-4 z-[500] border-2 border-ink bg-white px-4 py-3 text-center text-fg-muted">
-          Aucun partenaire à afficher sur la carte pour le moment.
+          {tr('Aucun partenaire à afficher sur la carte pour le moment.', 'No partners to show on the map yet.')}
         </p>
       )}
     </div>

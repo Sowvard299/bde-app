@@ -1,26 +1,28 @@
+import { tr } from '../lib/langue'
+
 export default function IosInstallSheet({ onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 sm:items-center" onClick={onClose}>
       <div
         role="dialog"
-        aria-label="Comment installer l'application"
+        aria-label={tr("Comment installer l'application", 'How to install the app')}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] border-2 border-b-0 border-ink bg-white p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:max-w-md sm:border-b-2 sm:mb-6 sm:shadow-[8px_8px_0_var(--color-ink)]"
       >
-        <h2 className="masthead text-4xl">Installer sur iPhone</h2>
+        <h2 className="masthead text-4xl">{tr('Installer sur iPhone', 'Install on iPhone')}</h2>
         <ol className="mt-5 border-t-2 border-ink">
           <Step number={1}>
-            Touchez l'icône <ShareIcon /> Partager du navigateur.
+            {tr("Touchez l'icône", 'Tap the')} <ShareIcon /> {tr('Partager du navigateur.', 'Share icon in your browser.')}
           </Step>
-          <Step number={2}>Faites défiler et choisissez « Sur l'écran d'accueil ».</Step>
-          <Step number={3}>Touchez « Ajouter » en haut à droite.</Step>
+          <Step number={2}>{tr("Faites défiler et choisissez « Sur l'écran d'accueil ».", 'Scroll down and choose “Add to Home Screen”.')}</Step>
+          <Step number={3}>{tr('Touchez « Ajouter » en haut à droite.', 'Tap “Add” in the top right corner.')}</Step>
         </ol>
         <button
           type="button"
           onClick={onClose}
           className="btn mt-6 w-full"
         >
-          Compris
+          {tr('Compris', 'Got it')}
         </button>
       </div>
     </div>

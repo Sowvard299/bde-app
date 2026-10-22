@@ -8,6 +8,7 @@ import EventTimeline from '../components/EventTimeline'
 import MonthCalendar from '../components/MonthCalendar'
 import ViewToggle from '../components/ViewToggle'
 import PageHeader from '../components/PageHeader'
+import { tr } from '../lib/langue'
 
 const aujourdhui = getParisDateParts(new Date().toISOString())
 const cleAujourdhui = `${aujourdhui.year}-${String(aujourdhui.month).padStart(2, '0')}-${String(aujourdhui.day).padStart(2, '0')}`
@@ -69,16 +70,16 @@ export default function EvenementsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 lg:px-10">
       <PageHeader
-        title="Agenda"
-        intro="Soirées, sport et sorties organisés par le BDE."
-        meta={events?.length ? `${events.length} ${events.length > 1 ? 'dates à venir' : 'date à venir'}` : null}
+        title={tr('Agenda', 'Calendar')}
+        intro={tr('Soirées, sport et sorties organisés par le BDE.', 'Parties, sport and outings organised by the BDE.')}
+        meta={events?.length ? `${events.length} ${events.length > 1 ? tr('dates à venir', 'upcoming dates') : tr('date à venir', 'upcoming date')}` : null}
       />
 
       <div className="mt-6 lg:mt-8">
         <ViewToggle
           options={[
-            { value: 'liste', label: 'Liste' },
-            { value: 'calendrier', label: 'Calendrier' },
+            { value: 'liste', label: tr('Liste', 'List') },
+            { value: 'calendrier', label: tr('Calendrier', 'Calendar') },
           ]}
           value={view}
           onChange={setView}
@@ -86,13 +87,13 @@ export default function EvenementsPage() {
       </div>
 
       <div className="mt-8 lg:mt-10">
-        {error && <p className="alert">Impossible de charger l'agenda. Réessaie dans quelques instants.</p>}
+        {error && <p className="alert">{tr("Impossible de charger l'agenda. Réessaie dans quelques instants.", 'The calendar could not be loaded. Please try again in a moment.')}</p>}
 
-        {!error && events === null && <p className="label text-fg-subtle">Chargement</p>}
+        {!error && events === null && <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>}
 
         {!error && events?.length === 0 && (
           <p className="border-2 border-ink px-5 py-8 text-center text-fg-muted">
-            Aucun événement annoncé pour le moment.
+            {tr('Aucun événement annoncé pour le moment.', 'No events announced yet.')}
           </p>
         )}
 
@@ -125,7 +126,10 @@ export default function EvenementsPage() {
                 </ol>
               ) : (
                 <p className="border-2 border-dashed border-ink px-5 py-8 text-center text-sm text-fg-muted">
-                  Les jours en doré ont un événement. Choisis-en un pour l'afficher ici.
+                  {tr(
+                    "Les jours en couleur ont un événement. Choisis-en un pour l'afficher ici.",
+                    'Coloured days have an event. Pick one to see it here.'
+                  )}
                 </p>
               )}
             </div>

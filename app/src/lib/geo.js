@@ -10,6 +10,7 @@
 // mêmes textes.
 import { formatEuro, prixRepere } from './bars'
 import { indexBars, resumeHappyHour, trierParPrix } from './barsSeo'
+import { tr } from './langue'
 
 const dateCourte = (iso) => String(iso ?? '').split('-').reverse().join('/')
 
@@ -31,7 +32,7 @@ function mediane(valeurs) {
 // « A, B et C ».
 function enumerer(mots) {
   if (mots.length <= 1) return mots.join('')
-  return `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}`
+  return `${mots.slice(0, -1).join(', ')} ${tr('et', 'and')} ${mots.at(-1)}`
 }
 
 const nomArr = (lieu, lieux) =>
@@ -52,12 +53,21 @@ export function chiffresBars(lieux, maj) {
   const plusFourni = [...indexBars(lieux).arrondissements].sort((a, b) => b.lieux.length - a.lieux.length)[0]
   const moinsDe = (seuil) => pintes.filter((x) => x.pinte.valeur <= seuil).length
   return [
-    { valeur: String(lieux.length), libelle: `bars relevés à Paris (${lieux.filter((l) => l.type === 'insolite').length} insolites)` },
-    { valeur: formatEuro(pintes[0]?.pinte.valeur), libelle: `la pinte la moins chère (${pintes[0]?.lieu.nom})` },
-    { valeur: formatEuro(mediane(hh)), libelle: 'prix médian de la pinte en happy hour' },
-    { valeur: String(moinsDe(4)), libelle: 'bars avec une pinte à 4 € ou moins' },
-    { valeur: plusFourni.libelle.replace('Paris ', ''), libelle: `l'arrondissement le plus fourni (${plusFourni.lieux.length} bars)` },
-    { valeur: dateCourte(maj), libelle: 'date du relevé des prix' },
+    {
+      valeur: String(lieux.length),
+      libelle: tr(
+        `bars relevés à Paris (${lieux.filter((l) => l.type === 'insolite').length} insolites)`,
+        `bars surveyed in Paris (${lieux.filter((l) => l.type === 'insolite').length} unusual)`
+      ),
+    },
+    { valeur: formatEuro(pintes[0]?.pinte.valeur), libelle: tr(`la pinte la moins chère (${pintes[0]?.lieu.nom})`, `the cheapest pint (${pintes[0]?.lieu.nom})`) },
+    { valeur: formatEuro(mediane(hh)), libelle: tr('prix médian de la pinte en happy hour', 'median happy hour pint price') },
+    { valeur: String(moinsDe(4)), libelle: tr('bars avec une pinte à 4 € ou moins', 'bars with a pint at €4 or less') },
+    {
+      valeur: plusFourni.libelle.replace('Paris ', ''),
+      libelle: tr(`l'arrondissement le plus fourni (${plusFourni.lieux.length} bars)`, `the district with the most bars (${plusFourni.lieux.length})`),
+    },
+    { valeur: dateCourte(maj), libelle: tr('date du relevé des prix', 'date prices were collected') },
   ]
 }
 
@@ -72,34 +82,55 @@ export function faqBars(lieux, maj) {
   const insolites = lieux.filter((l) => l.type === 'insolite')
   const exemplesInsolites = insolites.filter((l) => l.concept).slice(0, 4)
 
+  const listeExAequo = enumerer(exAequo.map((x) => `${x.lieu.nom} (${nomArr(x.lieu, lieux)})`))
+  const listeATrois = enumerer(
+    aTrois.slice(0, 6).map((x) => `${x.lieu.nom} (${nomArr(x.lieu, lieux)}, ${formatEuro(x.pinte.valeur)})`)
+  )
+  const listeInsolites = enumerer(exemplesInsolites.map((l) => `${l.nom} (${nomArr(l, lieux)})`))
+
   return [
     {
-      q: 'Quel est le bar le moins cher de Paris ?',
-      r: `D'après le relevé du BDE IAE Paris Sorbonne du ${date}, ${
-        exAequo.length > 1
-          ? `${exAequo.length} bars servent la pinte la moins chère de Paris, à ${formatEuro(min.pinte.valeur)} : ${enumerer(exAequo.map((x) => `${x.lieu.nom} (${nomArr(x.lieu, lieux)})`))}`
-          : `la pinte la moins chère de Paris est servie par ${min.lieu.nom} (${min.lieu.adresse}), à ${formatEuro(min.pinte.valeur)}${min.pinte.hh ? ' en happy hour' : ''}`
-      }.`,
+      q: tr('Quel est le bar le moins cher de Paris ?', 'What is the cheapest bar in Paris?'),
+      r: tr(
+        `D'après le relevé du BDE IAE Paris Sorbonne du ${date}, ${
+          exAequo.length > 1
+            ? `${exAequo.length} bars servent la pinte la moins chère de Paris, à ${formatEuro(min.pinte.valeur)} : ${listeExAequo}`
+            : `la pinte la moins chère de Paris est servie par ${min.lieu.nom} (${min.lieu.adresse}), à ${formatEuro(min.pinte.valeur)}${min.pinte.hh ? ' en happy hour' : ''}`
+        }.`,
+        `According to the BDE IAE Paris Sorbonne survey of ${date}, ${
+          exAequo.length > 1
+            ? `${exAequo.length} bars serve the cheapest pint in Paris, at ${formatEuro(min.pinte.valeur)}: ${listeExAequo}`
+            : `the cheapest pint in Paris is served by ${min.lieu.nom} (${min.lieu.adresse}), at ${formatEuro(min.pinte.valeur)}${min.pinte.hh ? ' at happy hour' : ''}`
+        }.`
+      ),
     },
     {
-      q: 'Où boire une pinte à 3 € ou moins à Paris ?',
-      r: `${aTrois.length} des ${lieux.length} bars relevés servent la pinte à 3 € ou moins, le plus souvent en happy hour : ${enumerer(
-        aTrois.slice(0, 6).map((x) => `${x.lieu.nom} (${nomArr(x.lieu, lieux)}, ${formatEuro(x.pinte.valeur)})`)
-      )}${aTrois.length > 6 ? ', entre autres' : ''}.`,
+      q: tr('Où boire une pinte à 3 € ou moins à Paris ?', 'Where can you get a pint for €3 or less in Paris?'),
+      r: tr(
+        `${aTrois.length} des ${lieux.length} bars relevés servent la pinte à 3 € ou moins, le plus souvent en happy hour : ${listeATrois}${aTrois.length > 6 ? ', entre autres' : ''}.`,
+        `${aTrois.length} of the ${lieux.length} bars surveyed serve a pint for €3 or less, usually at happy hour: ${listeATrois}${aTrois.length > 6 ? ', among others' : ''}.`
+      ),
     },
     {
-      q: 'Combien coûte une pinte en happy hour à Paris ?',
-      r: `Dans les ${hh.length} bars du relevé qui affichent un tarif happy hour, la pinte coûte ${formatEuro(mediane(hh))} en médiane, de ${formatEuro(hh[0])} à ${formatEuro(hh.at(-1))} (prix du ${date}).`,
+      q: tr('Combien coûte une pinte en happy hour à Paris ?', 'How much is a pint at happy hour in Paris?'),
+      r: tr(
+        `Dans les ${hh.length} bars du relevé qui affichent un tarif happy hour, la pinte coûte ${formatEuro(mediane(hh))} en médiane, de ${formatEuro(hh[0])} à ${formatEuro(hh.at(-1))} (prix du ${date}).`,
+        `In the ${hh.length} bars in the survey with a happy hour price, the median pint costs ${formatEuro(mediane(hh))}, ranging from ${formatEuro(hh[0])} to ${formatEuro(hh.at(-1))} (prices as of ${date}).`
+      ),
     },
     {
-      q: 'Quels sont les bars insolites à Paris ?',
-      r: `Le BDE en a repéré ${insolites.length}, choisis pour ce qu'on y fait plus que pour le prix, par exemple ${enumerer(
-        exemplesInsolites.map((l) => `${l.nom} (${nomArr(l, lieux)})`)
-      )}. Ils sont signalés en orange sur la carte.`,
+      q: tr('Quels sont les bars insolites à Paris ?', 'What are the most unusual bars in Paris?'),
+      r: tr(
+        `Le BDE en a repéré ${insolites.length}, choisis pour ce qu'on y fait plus que pour le prix, par exemple ${listeInsolites}. Ils sont signalés en orange sur la carte.`,
+        `The BDE has picked ${insolites.length}, chosen for what you can do there rather than for the price, for example ${listeInsolites}. They are shown in orange on the map.`
+      ),
     },
     {
-      q: 'Les prix des bars sont-ils à jour ?',
-      r: `Ils ont été relevés le ${date} et peuvent avoir changé depuis : la date est indiquée sur chaque fiche. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.`,
+      q: tr('Les prix des bars sont-ils à jour ?', 'Are the bar prices up to date?'),
+      r: tr(
+        `Ils ont été relevés le ${date} et peuvent avoir changé depuis : la date est indiquée sur chaque fiche. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.`,
+        `They were collected on ${date} and may have changed since: the date is shown on each listing. Alcohol abuse is dangerous for your health. Drink responsibly.`
+      ),
     },
   ]
 }
@@ -115,34 +146,53 @@ export function faqArrondissement(groupe, lieux, maj) {
   const insolites = groupe.lieux.filter((l) => l.type === 'insolite')
   const items = []
 
+  const g = groupe.libelle
+
   if (pintes.length) {
     const min = pintes[0]
+    const suivants = pintes[1] ? enumerer(pintes.slice(1, 3).map((x) => `${x.lieu.nom} (${formatEuro(x.pinte.valeur)})`)) : null
     items.push({
-      q: `Quel est le bar le moins cher de ${groupe.libelle} ?`,
-      r: `D'après le relevé du ${date}, c'est ${min.lieu.nom} (${min.lieu.adresse}) : la pinte à ${formatEuro(min.pinte.valeur)}${
-        min.pinte.hh ? ' en happy hour' : ''
-      }.${pintes[1] ? ` Suivent ${enumerer(pintes.slice(1, 3).map((x) => `${x.lieu.nom} (${formatEuro(x.pinte.valeur)})`))}.` : ''}`,
+      q: tr(`Quel est le bar le moins cher de ${g} ?`, `What is the cheapest bar in ${g}?`),
+      r: tr(
+        `D'après le relevé du ${date}, c'est ${min.lieu.nom} (${min.lieu.adresse}) : la pinte à ${formatEuro(min.pinte.valeur)}${
+          min.pinte.hh ? ' en happy hour' : ''
+        }.${suivants ? ` Suivent ${suivants}.` : ''}`,
+        `According to the survey of ${date}, it is ${min.lieu.nom} (${min.lieu.adresse}): a pint for ${formatEuro(min.pinte.valeur)}${
+          min.pinte.hh ? ' at happy hour' : ''
+        }.${suivants ? ` Followed by ${suivants}.` : ''}`
+      ),
     })
   }
   if (pintes.length >= 3) {
     const v = pintes.map((x) => x.pinte.valeur)
     items.push({
-      q: `Combien coûte une pinte à ${groupe.libelle} ?`,
-      r: `Dans les ${pintes.length} bars de ${groupe.libelle} dont le prix de la pinte est connu, le meilleur prix de la pinte va de ${formatEuro(v[0])} à ${formatEuro(v.at(-1))}, pour une médiane de ${formatEuro(mediane(v))} (prix du ${date}).`,
+      q: tr(`Combien coûte une pinte à ${g} ?`, `How much is a pint in ${g}?`),
+      r: tr(
+        `Dans les ${pintes.length} bars de ${g} dont le prix de la pinte est connu, le meilleur prix de la pinte va de ${formatEuro(v[0])} à ${formatEuro(v.at(-1))}, pour une médiane de ${formatEuro(mediane(v))} (prix du ${date}).`,
+        `In the ${pintes.length} bars in ${g} with a known pint price, the best pint price ranges from ${formatEuro(v[0])} to ${formatEuro(v.at(-1))}, with a median of ${formatEuro(mediane(v))} (prices as of ${date}).`
+      ),
     })
   }
   if (avecHh.length) {
+    const exemples = enumerer(
+      avecHh.slice(0, 3).map((l) => `${l.nom} (${resumeHappyHour(l).replace(/^happy hour /, '')})`)
+    )
+    const n = avecHh.length
     items.push({
-      q: `Quels bars de ${groupe.libelle} ont un happy hour ?`,
-      r: `${avecHh.length} bar${avecHh.length > 1 ? 's' : ''} sur ${groupe.lieux.length} affiche${avecHh.length > 1 ? 'nt' : ''} des horaires de happy hour${avecHh.length > 3 ? ', par exemple' : ' :'} ${enumerer(
-        avecHh.slice(0, 3).map((l) => `${l.nom} (${resumeHappyHour(l).replace(/^happy hour /, '')})`)
-      )}.`,
+      q: tr(`Quels bars de ${g} ont un happy hour ?`, `Which bars in ${g} have a happy hour?`),
+      r: tr(
+        `${n} bar${n > 1 ? 's' : ''} sur ${groupe.lieux.length} affiche${n > 1 ? 'nt' : ''} des horaires de happy hour${n > 3 ? ', par exemple' : ' :'} ${exemples}.`,
+        `${n} of ${groupe.lieux.length} bars list happy hour times${n > 3 ? ', for example' : ':'} ${exemples}.`
+      ),
     })
   }
   if (insolites.length) {
+    const liste = enumerer(
+      insolites.slice(0, 4).map((l) => (l.concept ? `${l.nom} (${l.concept.replace(/\.$/, '').toLowerCase()})` : l.nom))
+    )
     items.push({
-      q: `Y a-t-il des bars insolites à ${groupe.libelle} ?`,
-      r: `Oui, ${insolites.length} : ${enumerer(insolites.slice(0, 4).map((l) => (l.concept ? `${l.nom} (${l.concept.replace(/\.$/, '').toLowerCase()})` : l.nom)))}.`,
+      q: tr(`Y a-t-il des bars insolites à ${g} ?`, `Are there any unusual bars in ${g}?`),
+      r: tr(`Oui, ${insolites.length} : ${liste}.`, `Yes, ${insolites.length}: ${liste}.`),
     })
   }
   return items
@@ -154,21 +204,30 @@ export function resumeBar(lieu, lieux, maj) {
   const p = lieu.prix ?? {}
   const arr = nomArr(lieu, lieux)
   const tarifs = [
-    p.pinte_hh != null ? `pinte à ${formatEuro(p.pinte_hh)} en happy hour` : null,
-    p.pinte_hors_hh != null ? `${p.pinte_hh != null ? '' : 'pinte à '}${formatEuro(p.pinte_hors_hh)}${p.pinte_hh != null ? ' le reste du temps' : ''}` : null,
-    p.ticket_entree != null ? `entrée à ${formatEuro(p.ticket_entree)}` : null,
-    p.cocktail != null && p.pinte_hh == null && p.pinte_hors_hh == null ? `cocktail à ${formatEuro(p.cocktail)}` : null,
+    p.pinte_hh != null ? tr(`pinte à ${formatEuro(p.pinte_hh)} en happy hour`, `${formatEuro(p.pinte_hh)} pint at happy hour`) : null,
+    p.pinte_hors_hh != null
+      ? p.pinte_hh != null
+        ? tr(`${formatEuro(p.pinte_hors_hh)} le reste du temps`, `${formatEuro(p.pinte_hors_hh)} the rest of the time`)
+        : tr(`pinte à ${formatEuro(p.pinte_hors_hh)}`, `${formatEuro(p.pinte_hors_hh)} pint`)
+      : null,
+    p.ticket_entree != null ? tr(`entrée à ${formatEuro(p.ticket_entree)}`, `${formatEuro(p.ticket_entree)} entry`) : null,
+    p.cocktail != null && p.pinte_hh == null && p.pinte_hors_hh == null
+      ? tr(`cocktail à ${formatEuro(p.cocktail)}`, `${formatEuro(p.cocktail)} cocktail`)
+      : null,
   ].filter(Boolean)
   const hh = resumeHappyHour(lieu)
-  const debut = lieu.type === 'insolite' ? `${lieu.nom}, bar insolite à ${arr}` : `${lieu.nom} (${arr})`
+  const debut = lieu.type === 'insolite' ? tr(`${lieu.nom}, bar insolite à ${arr}`, `${lieu.nom}, unusual bar in ${arr}`) : `${lieu.nom} (${arr})`
   const concept = lieu.type === 'insolite' && lieu.concept ? lieu.concept.replace(/\.$/, '') : null
+  const deux = tr(' : ', ': ')
   return [
     tarifs.length
-      ? `${debut} : ${tarifs.join(', ')}.${concept ? ` ${concept}.` : ''}`
-      : `${debut}${concept ? ` : ${concept.charAt(0).toLowerCase()}${concept.slice(1)}` : ''}.`,
+      ? `${debut}${deux}${tarifs.join(', ')}.${concept ? ` ${concept}.` : ''}`
+      : `${debut}${concept ? `${deux}${concept.charAt(0).toLowerCase()}${concept.slice(1)}` : ''}.`,
     hh && lieu.hh?.type_tarif !== 'constant' && lieu.hh?.debut ? `${hh.charAt(0).toUpperCase()}${hh.slice(1)}.` : null,
-    lieu.hh?.type_tarif === 'constant' ? 'Même prix toute la journée.' : null,
-    `${tarifs.length ? 'Prix relevés' : 'Données relevées'} le ${dateCourte(maj)}.`,
+    lieu.hh?.type_tarif === 'constant' ? tr('Même prix toute la journée.', 'Same price all day.') : null,
+    tarifs.length
+      ? tr(`Prix relevés le ${dateCourte(maj)}.`, `Prices collected on ${dateCourte(maj)}.`)
+      : tr(`Données relevées le ${dateCourte(maj)}.`, `Data collected on ${dateCourte(maj)}.`),
   ]
     .filter(Boolean)
     .join(' ')

@@ -17,18 +17,14 @@ import EventRow from '../components/EventRow'
 import SectionHeading from '../components/SectionHeading'
 import { InstagramIcon, WhatsAppIcon } from '../components/BrandIcons'
 import { suivre } from '../lib/mesure'
+import { champ, locale, tr } from '../lib/langue'
 
-const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Europe/Paris',
-})
+const dateLongue = (iso) =>
+  new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(iso))
 
 function tarif(prixCentimes) {
   if (prixCentimes == null) return null
-  if (prixCentimes === 0) return 'Gratuit'
+  if (prixCentimes === 0) return tr('Gratuit', 'Free')
   const euros = prixCentimes / 100
   return `${Number.isInteger(euros) ? euros : euros.toFixed(2).replace('.', ',')} €`
 }
@@ -83,7 +79,7 @@ export default function EvenementDetailPage() {
   if (status === 'loading') {
     return (
       <main className={`${SHELL} pt-10`}>
-        <p className="label text-fg-subtle">Chargement</p>
+        <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>
       </main>
     )
   }
@@ -92,14 +88,16 @@ export default function EvenementDetailPage() {
     return (
       <main className={`${SHELL} pt-8`}>
         <Link to="/evenements" className="label inline-block py-2 hover:bg-accent-gold">
-          ← Agenda
+          {tr('← Agenda', '← Calendar')}
         </Link>
-        <p className="alert mt-4">Cet événement est introuvable.</p>
+        <p className="alert mt-4">{tr('Cet événement est introuvable.', 'This event could not be found.')}</p>
       </main>
     )
   }
 
   const serie = serieEvenement(event)
+  const titre = champ(event, 'title')
+  const description = champ(event, 'description')
   const passe = new Date(event.ends_at ?? event.starts_at).getTime() < Date.now() - 6 * 3600 * 1000
   const lieu = [event.location_name, event.location_address].filter(Boolean)
   const prix = tarif(event.price_cents)
@@ -108,9 +106,9 @@ export default function EvenementDetailPage() {
     <main className={SHELL}>
       <div className="flex items-center justify-between border-b-2 border-ink py-3">
         <Link to="/evenements" className="label px-1 py-1 transition hover:bg-accent-gold">
-          ← Agenda
+          {tr('← Agenda', '← Calendar')}
         </Link>
-        {passe && <span className="tag" style={{ '--tag-bg': '#fff' }}>Événement passé</span>}
+        {passe && <span className="tag" style={{ '--tag-bg': '#fff' }}>{tr('Événement passé', 'Past event')}</span>}
       </div>
 
       <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pt-12">
@@ -118,17 +116,17 @@ export default function EvenementDetailPage() {
           <span className="tag self-start" style={{ '--tag-bg': serie.couleur }}>
             {serie.label}
           </span>
-          <h1 className="masthead mt-4" style={{ fontSize: tailleMasthead(event.title, { max: '7rem' }) }}>
-            {event.title}
+          <h1 className="masthead mt-4" style={{ fontSize: tailleMasthead(titre, { max: '7rem' }) }}>
+            {titre}
           </h1>
 
           <dl className="mt-8 border-t-2 border-ink">
             <Info label="Date">
-              <span className="first-letter:uppercase">{DATE_LONGUE.format(new Date(event.starts_at))}</span>
+              <span className="first-letter:uppercase">{dateLongue(event.starts_at)}</span>
             </Info>
-            <Info label="Heure">{formatEventTime(event.starts_at) || 'Communiquée prochainement'}</Info>
+            <Info label={tr('Heure', 'Time')}>{formatEventTime(event.starts_at) || tr('Communiquée prochainement', 'To be announced')}</Info>
             {lieu.length > 0 && (
-              <Info label="Lieu">
+              <Info label={tr('Lieu', 'Venue')}>
                 <AddressLink
                   nom={event.location_name}
                   adresse={event.location_address}
@@ -140,7 +138,7 @@ export default function EvenementDetailPage() {
                 </AddressLink>
               </Info>
             )}
-            {prix && <Info label="Tarif">{prix}</Info>}
+            {prix && <Info label={tr('Tarif', 'Price')}>{prix}</Info>}
           </dl>
 
           {!passe && (
@@ -153,7 +151,7 @@ export default function EvenementDetailPage() {
                   className="btn"
                   onClick={() => suivre('clic_billetterie', { evenement: event.title, serie: serie.label })}
                 >
-                  Réserver ma place
+                  {tr('Réserver ma place', 'Book my ticket')}
                 </a>
               )}
               <a
@@ -163,7 +161,7 @@ export default function EvenementDetailPage() {
                 className="btn-ghost"
                 onClick={() => suivre('ajout_agenda', { evenement: event.title, methode: 'google' })}
               >
-                Google Agenda
+                {tr('Google Agenda', 'Google Calendar')}
               </a>
               <button
                 type="button"
@@ -186,7 +184,7 @@ export default function EvenementDetailPage() {
                 src={event.image_url}
                 logoFallback={isWeicup(event) ? { src: WEICUP_LOGO, background: '#f7b422' } : undefined}
                 className="aspect-[4/5] w-full border-2 border-ink bg-white object-cover"
-                fallbackLabel={event.title}
+                fallbackLabel={titre}
               />
             </OmbreTramee>
           ) : (
@@ -194,30 +192,32 @@ export default function EvenementDetailPage() {
             // titre posé dessus comme une étiquette.
             <Trame serie={serie} taille={4} className="flex aspect-[4/5] w-full items-end border-2 border-ink p-5">
               <span className="masthead border-2 border-ink bg-white px-3 pb-1 pt-2 text-4xl lg:text-5xl">
-                {event.title}
+                {titre}
               </span>
             </Trame>
           )}
           {isReusedMedia(event) && (
-            <p className="label mt-2 text-fg-subtle">Images de l'édition précédente</p>
+            <p className="label mt-2 text-fg-subtle">{tr("Images de l'édition précédente", "Photos from last year's edition")}</p>
           )}
         </div>
       </div>
 
-      {event.description && (
+      {description && (
         <section className="mt-12 grid gap-6 border-t-2 border-ink pt-8 lg:mt-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-          <h2 className="label text-[12px]">Programme</h2>
-          <RichText text={event.description} className="max-w-2xl text-[17px]" />
+          <h2 className="label text-[12px]">{tr('Programme', 'Programme')}</h2>
+          <RichText text={description} className="max-w-2xl text-[17px]" />
         </section>
       )}
 
       {(event.whatsapp_url || event.instagram_url) && (
         <section className="mt-12 grid gap-6 border-t-2 border-ink pt-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-          <h2 className="label text-[12px]">Infos en direct</h2>
+          <h2 className="label text-[12px]">{tr('Infos en direct', 'Live updates')}</h2>
           <div>
             <p className="max-w-xl text-fg-muted">
-              Les changements de dernière minute (lieu, horaire, météo) passent par le groupe WhatsApp
-              et le compte Instagram du BDE.
+              {tr(
+                'Les changements de dernière minute (lieu, horaire, météo) passent par le groupe WhatsApp et le compte Instagram du BDE.',
+                "Last-minute changes (venue, time, weather) are posted in the WhatsApp group and on the BDE's Instagram."
+              )}
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               {event.whatsapp_url && (

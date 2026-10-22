@@ -11,6 +11,7 @@ import AddressLink from '../components/AddressLink'
 import BarDetails from '../components/BarDetails'
 import PartnerMiniMap from '../components/PartnerMiniMap'
 import IntrouvablePage from './IntrouvablePage'
+import { tr } from '../lib/langue'
 
 const SHELL = 'mx-auto w-full max-w-6xl px-5 lg:px-10'
 
@@ -59,7 +60,7 @@ function LigneBar({ lieu, chemin }) {
 
 function Fil({ etapes }) {
   return (
-    <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-x-2 border-b-2 border-ink py-3">
+    <nav aria-label={tr("Fil d'Ariane", 'Breadcrumb')} className="flex flex-wrap items-center gap-x-2 border-b-2 border-ink py-3">
       {etapes.map((etape, i) => (
         <span key={etape.chemin} className="flex items-center gap-2">
           {i > 0 && <span aria-hidden="true" className="text-fg-subtle">/</span>}
@@ -95,7 +96,7 @@ function FicheBar({ lieu, donnees }) {
       <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pt-12">
         <div className="@container flex flex-col gap-6">
           <div className="border-2 border-ink px-5 pb-5 pt-4" style={{ background: type.couleur, color: type.surCouleur }}>
-            <span className="label">{lieu.type === 'insolite' ? 'Bar insolite' : 'Bar pas cher'}</span>
+            <span className="label">{lieu.type === 'insolite' ? tr('Bar insolite', 'Unusual bar') : tr('Bar pas cher', 'Cheap bar')}</span>
             <h1 className="masthead mt-3" style={{ fontSize: tailleMasthead(lieu.nom, { max: '6rem' }) }}>
               {lieu.nom}
             </h1>
@@ -118,7 +119,7 @@ function FicheBar({ lieu, donnees }) {
         <div className="flex flex-col gap-4">
           {lieu.lat != null && <PartnerMiniMap latitude={lieu.lat} longitude={lieu.lon} />}
           <Link to={`/bars?lieu=${lieu.id}`} className="btn-ghost self-start">
-            Voir sur la carte des bars
+            {tr('Voir sur la carte des bars', 'See on the bar map')}
           </Link>
         </div>
       </div>
@@ -126,10 +127,10 @@ function FicheBar({ lieu, donnees }) {
       {voisins.length > 0 && (
         <section className="mt-14 border-t-2 border-ink pt-8 lg:mt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="masthead text-4xl lg:text-5xl">Autres bars à {groupe.libelle}</h2>
+            <h2 className="masthead text-4xl lg:text-5xl">{tr(`Autres bars à ${groupe.libelle}`, `More bars in ${groupe.libelle}`)}</h2>
             {groupe.aSaPage && (
               <Link to={`/bars/${groupe.slug}`} className="label px-1 py-1 transition hover:bg-accent-gold">
-                Les {groupe.lieux.length} bars →
+                {tr(`Les ${groupe.lieux.length} bars →`, `All ${groupe.lieux.length} bars →`)}
               </Link>
             )}
           </div>
@@ -150,7 +151,7 @@ function BarsArrondissement({ groupe, donnees }) {
   const tries = trierParPrix(groupe.lieux, prixRepere)
   const autres = arrondissements.filter((a) => a.aSaPage && a.slug !== groupe.slug)
   const maj = donnees.maj.split('-').reverse().join('/')
-  const titre = `Bars pas chers à ${groupe.libelle}`
+  const titre = tr(`Bars pas chers à ${groupe.libelle}`, `Cheap bars in ${groupe.libelle}`)
 
   useSeoDonnees(useMemo(() => metaArrondissementBars(groupe, donnees.lieux, donnees.maj), [groupe, donnees]))
 
@@ -162,8 +163,10 @@ function BarsArrondissement({ groupe, donnees }) {
           {titre}
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted lg:mt-7 lg:text-lg">
-          Les {groupe.lieux.length} bars repérés par le BDE à {groupe.libelle}, du moins cher au plus cher. Prix
-          relevés le {maj}, pouvant avoir changé.
+          {tr(
+            `Les ${groupe.lieux.length} bars repérés par le BDE à ${groupe.libelle}, du moins cher au plus cher. Prix relevés le ${maj}, pouvant avoir changé.`,
+            `The ${groupe.lieux.length} bars picked by the BDE in ${groupe.libelle}, from cheapest to most expensive. Prices collected on ${maj}, may have changed.`
+          )}
         </p>
       </header>
 
@@ -175,14 +178,14 @@ function BarsArrondissement({ groupe, donnees }) {
 
       <div className="mt-8">
         <Link to="/bars" className="btn-ghost">
-          La carte des {donnees.lieux.length} bars
+          {tr(`La carte des ${donnees.lieux.length} bars`, `Map of all ${donnees.lieux.length} bars`)}
         </Link>
       </div>
 
       <QuestionsFrequentes items={faqArrondissement(groupe, donnees.lieux, donnees.maj)} className="mt-14" />
 
       <section className="mt-14 border-t-2 border-ink pt-8">
-        <h2 className="label text-[12px]">Autres arrondissements</h2>
+        <h2 className="label text-[12px]">{tr('Autres arrondissements', 'Other districts')}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {autres.map((a) => (
             <li key={a.slug}>
@@ -216,7 +219,7 @@ export default function BarsSegmentPage() {
   if (!donnees) {
     return (
       <main className={`${SHELL} pt-10`}>
-        <p className="label text-fg-subtle">Chargement</p>
+        <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>
       </main>
     )
   }

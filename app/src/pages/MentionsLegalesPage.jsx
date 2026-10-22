@@ -1,54 +1,61 @@
 import { Link } from 'react-router-dom'
 import AddressLink from '../components/AddressLink'
 import PageHeader from '../components/PageHeader'
+import { tr } from '../lib/langue'
 
 const LIEN = 'underline decoration-2 underline-offset-4 transition hover:bg-accent-gold'
 
 export default function MentionsLegalesPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-16 lg:px-10 lg:pb-24">
-      <PageHeader title="Mentions légales" />
+      <PageHeader title={tr('Mentions légales', 'Legal notice')} />
 
-      <Section title="Éditeur du site">
+      <Section title={tr('Éditeur du site', 'Publisher')}>
         <p>
-          Le site et l'application BDE IAE Paris Sorbonne sont édités par le Nouveau Bureau des
-          Étudiants de l'Institut d'Administration des Entreprises de Paris (NBDE IAE Paris),
-          association loi 1901 fondée en 2008.
+          {tr(
+            "Le site et l'application BDE IAE Paris Sorbonne sont édités par le Nouveau Bureau des Étudiants de l'Institut d'Administration des Entreprises de Paris (NBDE IAE Paris), association loi 1901 fondée en 2008.",
+            "The BDE IAE Paris Sorbonne website and app are published by the Nouveau Bureau des Étudiants de l'Institut d'Administration des Entreprises de Paris (NBDE IAE Paris), a non-profit association (French law of 1901) founded in 2008."
+          )}
         </p>
         <p>
-          Siège social :{' '}
+          {tr('Siège social :', 'Registered office:')}{' '}
           <AddressLink adresse="11-15 rue Ponscarme, 75013 Paris" className={LIEN} />.
         </p>
-        <p>Directrice de la publication : Emma Lagenèbre, Présidente.</p>
+        <p>{tr('Directrice de la publication : Emma Lagenèbre, Présidente.', 'Publication director: Emma Lagenèbre, President.')}</p>
         <p>
-          Contact :{' '}
+          {tr('Contact :', 'Contact:')}{' '}
           <a href="mailto:bde.iaeparis@gmail.com" className={LIEN}>
             bde.iaeparis@gmail.com
           </a>
         </p>
       </Section>
 
-      <Section title="Hébergement">
+      <Section title={tr('Hébergement', 'Hosting')}>
         <p>
-          Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.{' '}
+          {tr(
+            'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.',
+            'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, United States.'
+          )}{' '}
           <a href="https://www.cloudflare.com" target="_blank" rel="noreferrer" className={LIEN}>
             cloudflare.com
           </a>
         </p>
       </Section>
 
-      <Section title="Propriété intellectuelle">
+      <Section title={tr('Propriété intellectuelle', 'Intellectual property')}>
         <p>
-          Les contenus de ce site (textes, visuels, logo) sont la propriété du BDE IAE Paris
-          Sorbonne, sauf mention contraire. Toute reproduction sans autorisation est interdite.
+          {tr(
+            'Les contenus de ce site (textes, visuels, logo) sont la propriété du BDE IAE Paris Sorbonne, sauf mention contraire. Toute reproduction sans autorisation est interdite.',
+            'The content of this site (texts, visuals, logo) belongs to the BDE IAE Paris Sorbonne unless stated otherwise. Any reproduction without permission is prohibited.'
+          )}
         </p>
       </Section>
 
-      <Section title="Données personnelles">
+      <Section title={tr('Données personnelles', 'Personal data')}>
         <p>
-          Le traitement des données personnelles est détaillé dans la{' '}
+          {tr('Le traitement des données personnelles est détaillé dans la', 'How personal data is processed is explained in the')}{' '}
           <Link to="/confidentialite" className={LIEN}>
-            politique de confidentialité
+            {tr('politique de confidentialité', 'privacy policy')}
           </Link>
           .
         </p>

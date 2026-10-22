@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import introLarge from '../assets/intro/intro-large.mp4'
 import introMobile from '../assets/intro/intro-mobile.mp4'
+import { tr } from '../lib/langue'
 
 const SEEN_KEY = 'bde-intro-seen'
 const FONDU_MS = 450
@@ -120,7 +121,7 @@ export default function IntroSplash() {
         }}
         className="label absolute bottom-6 right-5 px-2 py-1 text-fg-subtle transition hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
-        Passer
+        {tr('Passer', 'Skip')}
       </button>
     </div>
   )

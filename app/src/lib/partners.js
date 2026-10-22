@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { tr } from './langue'
 
 // Supabase's free-tier egress quota has blocked the whole project outright
 // (REST *and* Storage return 402) more than once. Unlike events, partners
@@ -91,3 +92,18 @@ export async function fetchCategories() {
     throw err
   }
 }
+
+// Nom de catégorie dans la langue en cours (les noms en base sont en français).
+const CATEGORIES_EN = {
+  restauration: 'Food & drink',
+  sport: 'Sport',
+  loisirs: 'Leisure',
+  commerces: 'Shops',
+  culture: 'Culture',
+  beaute: 'Beauty',
+}
+export function libelleCategorie(cat) {
+  if (!cat) return null
+  return tr(cat.name, CATEGORIES_EN[cat.slug] ?? cat.name)
+}
+

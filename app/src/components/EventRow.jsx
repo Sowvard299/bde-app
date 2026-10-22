@@ -3,10 +3,9 @@ import { formatEventTime, getParisDateParts } from '../lib/formatDate'
 import { isWeicup, WEICUP_LOGO } from '../lib/media'
 import { SERIES, serieEvenement } from '../lib/series'
 import EventMedia from './EventMedia'
+import { champ, locale } from '../lib/langue'
 
 const TZ = 'Europe/Paris'
-const JOUR = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', timeZone: TZ })
-const MOIS = new Intl.DateTimeFormat('fr-FR', { month: 'short', timeZone: TZ })
 
 // Une ligne d'agenda : le jour en très grand à gauche, la série, le titre,
 // l'heure et le lieu, puis le visuel. Les lignes sont séparées par un
@@ -14,6 +13,8 @@ const MOIS = new Intl.DateTimeFormat('fr-FR', { month: 'short', timeZone: TZ })
 // la ligne prend la couleur de sa série (le doré pour le BDE, dont la
 // couleur est le blanc).
 export default function EventRow({ event }) {
+  const JOUR = new Intl.DateTimeFormat(locale(), { weekday: 'long', timeZone: TZ })
+  const MOIS = new Intl.DateTimeFormat(locale(), { month: 'short', timeZone: TZ })
   const date = new Date(event.starts_at)
   const { day } = getParisDateParts(event.starts_at)
   const serie = serieEvenement(event)
@@ -38,7 +39,7 @@ export default function EventRow({ event }) {
             {serie.label}
           </span>
           <p className="mt-2 font-display text-[1.6rem] uppercase leading-[0.92] lg:text-4xl">
-            {event.title}
+            {champ(event, 'title')}
           </p>
           <p className="mt-1.5 text-sm first-letter:uppercase text-fg-muted">{details}</p>
         </div>

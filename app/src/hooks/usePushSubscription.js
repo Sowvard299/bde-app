@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { OneSignal, initOneSignal } from '../lib/onesignal'
 import { canReceivePush } from '../lib/platform'
 import { suivre } from '../lib/mesure'
+import { tr } from '../lib/langue'
 
 function envSupport() {
   return {
@@ -78,7 +79,7 @@ export function usePushSubscription() {
     // permission silently comes back denied.
     const granted = await OneSignal.Notifications.requestPermission()
     if (!granted) {
-      throw new Error('Permission refusée par le système')
+      throw new Error(tr('Permission refusée par le système', 'Permission denied by the system'))
     }
 
     // Granting permission should auto-create the push subscription, but
@@ -98,7 +99,7 @@ export function usePushSubscription() {
     }
 
     if (!id) {
-      throw new Error('Permission accordée mais aucun abonnement créé (id vide)')
+      throw new Error(tr('Permission accordée mais aucun abonnement créé (id vide)', 'Permission granted but no subscription created (empty id)'))
     }
 
     suivre('abonnement_notifications')

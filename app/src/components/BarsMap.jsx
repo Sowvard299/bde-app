@@ -7,6 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css'
 import { IAE, TYPES, formatEuro, prixRepere, tarifMaintenant } from '../lib/bars'
 import { iconeAmas, iconeIae, iconePosition, iconePourLieu } from '../lib/barIcons'
 import logoWhite from '../assets/logo-mark-white.png'
+import { tr } from '../lib/langue'
 
 const CENTRE_PARIS = [48.8566, 2.3522]
 
@@ -29,7 +30,7 @@ function infobulle(lieu) {
   const ligne = prix ? `${formatEuro(prix.valeur)} ${prix.libelle}` : lieu.concept || lieu.adresse
 
   return `<strong>${echapper(lieu.nom)}</strong><br>${echapper(ligne)}${
-    tarif.etat === 'happy-hour' ? '<br><em>Happy hour en cours</em>' : ''
+    tarif.etat === 'happy-hour' ? `<br><em>${tr('Happy hour en cours', 'Happy hour on now')}</em>` : ''
   }`
 }
 
@@ -208,12 +209,12 @@ export default function BarsMap({ lieux, selectionId, onSelect, position }) {
         onClick={ajusterVue}
         className="label absolute right-3 top-3 z-[500] border-2 border-ink bg-white px-3 py-2 transition hover:bg-accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        Cadrer sur les résultats
+        {tr('Cadrer sur les résultats', 'Fit to results')}
       </button>
 
       {lieux.length === 0 && (
         <p className="pointer-events-none absolute inset-x-6 top-16 z-[500] border-2 border-ink bg-white px-4 py-3 text-center text-sm text-fg-muted">
-          Aucun lieu ne correspond à ces filtres
+          {tr('Aucun lieu ne correspond à ces filtres', 'No place matches these filters')}
         </p>
       )}
     </div>

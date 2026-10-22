@@ -6,6 +6,7 @@ import { formatEventDateTime } from '../lib/formatDate'
 import { isWeicup, WEICUP_LOGO } from '../lib/media'
 import { serieEvenement } from '../lib/series'
 import { tailleMasthead } from '../lib/masthead'
+import { champ, tr } from '../lib/langue'
 
 // Une de la page d'accueil : le nom en très grand, une phrase qui dit ce
 // qu'est le BDE, et à côté le prochain rendez-vous avec son compte à
@@ -31,20 +32,22 @@ export default function HomeHero({ nextEvent }) {
           className="tag sticker absolute right-0 top-0 text-[11px]"
           style={{ '--tag-bg': 'var(--color-accent-pink)' }}
         >
-          Année 2026-2027
+          {tr('Année 2026-2027', 'Year 2026-2027')}
         </span>
 
         <p className="mt-7 max-w-md text-lg leading-snug text-fg-muted lg:text-xl">
-          Le bureau des étudiants de l'IAE Paris-Sorbonne Business School : soirées, sport, sorties
-          culturelles et réductions chez nos partenaires.
+          {tr(
+            "Le bureau des étudiants de l'IAE Paris-Sorbonne Business School : soirées, sport, sorties culturelles et réductions chez nos partenaires.",
+            'The student union of IAE Paris-Sorbonne Business School: parties, sport, cultural outings and discounts with our partners.'
+          )}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/evenements" className="btn">
-            Voir l'agenda
+            {tr("Voir l'agenda", 'See the calendar')}
           </Link>
           <Link to="/partenaires" className="btn-ghost">
-            Partenaires
+            {tr('Partenaires', 'Partners')}
           </Link>
         </div>
       </div>
@@ -56,7 +59,7 @@ export default function HomeHero({ nextEvent }) {
             className="group flex flex-col border-2 border-ink bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <div className="flex items-center justify-between border-b-2 border-ink px-3 py-2">
-              <span className="label">Prochain rendez-vous</span>
+              <span className="label">{tr('Prochain rendez-vous', 'Next event')}</span>
               <span aria-hidden="true" className="transition group-hover:translate-x-1">
                 →
               </span>
@@ -81,7 +84,7 @@ export default function HomeHero({ nextEvent }) {
               <span className="tag" style={{ '--tag-bg': serie.couleur }}>
                 {serie.label}
               </span>
-              <p className="mt-3 font-display text-3xl uppercase leading-[0.9]">{nextEvent.title}</p>
+              <p className="mt-3 font-display text-3xl uppercase leading-[0.9]">{champ(nextEvent, 'title')}</p>
               <p className="mt-2 text-sm text-fg-muted first-letter:uppercase">
                 {formatEventDateTime(nextEvent.starts_at)}
                 {nextEvent.location_name ? ` · ${nextEvent.location_name}` : ''}

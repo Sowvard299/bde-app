@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom'
 import { CalendarIcon, GlassIcon, HomeIcon, TagIcon } from './NavIcons'
+import { tr } from '../lib/langue'
 
 const TABS = [
-  { to: '/accueil', label: 'Accueil', Icon: HomeIcon },
-  { to: '/evenements', label: 'Événements', Icon: CalendarIcon },
-  { to: '/partenaires', label: 'Partenaires', Icon: TagIcon },
-  { to: '/bars', label: 'Bars', Icon: GlassIcon },
+  { to: '/accueil', label: () => tr('Accueil', 'Home'), Icon: HomeIcon },
+  { to: '/evenements', label: () => tr('Événements', 'Events'), Icon: CalendarIcon },
+  { to: '/partenaires', label: () => tr('Partenaires', 'Partners'), Icon: TagIcon },
+  { to: '/bars', label: () => 'Bars', Icon: GlassIcon },
 ]
 
 // Barre d'onglets du téléphone. L'onglet actif est inversé (bleu nuit
@@ -15,7 +16,7 @@ export default function BottomNav() {
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
-      aria-label="Navigation principale"
+      aria-label={tr('Navigation principale', 'Main navigation')}
     >
       <ul className="mx-auto grid max-w-[560px] grid-cols-4">
         {TABS.map((tab) => (
@@ -29,7 +30,7 @@ export default function BottomNav() {
               }
             >
               <tab.Icon size={20} />
-              <span className="label text-[9.5px]">{tab.label}</span>
+              <span className="label text-[9.5px]">{tab.label()}</span>
             </NavLink>
           </li>
         ))}

@@ -1,11 +1,14 @@
 import { Link, NavLink } from 'react-router-dom'
 import LogoMark from './LogoMark'
+import ChoixLangue from './ChoixLangue'
+import { tr } from '../lib/langue'
 
+// Libellés lus au moment de l'affichage (fonction), pour suivre la langue.
 export const RUBRIQUES = [
-  { to: '/evenements', label: 'Événements' },
-  { to: '/partenaires', label: 'Partenaires' },
-  { to: '/bars', label: 'Bars' },
-  { to: '/a-propos', label: 'Le BDE' },
+  { to: '/evenements', label: () => tr('Événements', 'Events') },
+  { to: '/partenaires', label: () => tr('Partenaires', 'Partners') },
+  { to: '/bars', label: () => 'Bars' },
+  { to: '/a-propos', label: () => tr('Le BDE', 'About') },
 ]
 
 // En-tête du site, sur toutes les tailles d'écran : le logo à gauche, les
@@ -27,7 +30,8 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <div className="flex items-center gap-4">
+        <nav aria-label={tr('Navigation principale', 'Main navigation')} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {RUBRIQUES.map((rubrique) => (
               <li key={rubrique.to}>
@@ -39,12 +43,14 @@ export default function SiteHeader() {
                     }`
                   }
                 >
-                  {rubrique.label}
+                  {rubrique.label()}
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
+        <ChoixLangue />
+        </div>
       </div>
     </header>
   )

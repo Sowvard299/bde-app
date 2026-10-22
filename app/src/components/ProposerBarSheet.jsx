@@ -3,6 +3,7 @@ import { MAX_PHOTOS, envoyerSuggestion } from '../lib/barSuggestions'
 import { useSheetComportement } from '../hooks/useSheetComportement'
 import ViewToggle from './ViewToggle'
 import { suivre } from '../lib/mesure'
+import { tr } from '../lib/langue'
 
 function CameraIcon() {
   return (
@@ -83,7 +84,7 @@ export default function ProposerBarSheet({ onClose }) {
       suivre('proposition_bar')
     } catch (err) {
       console.error('Envoi de la proposition impossible', err)
-      setErreur("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.")
+      setErreur(tr("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.", 'Sending failed. Check your connection and try again.'))
       setStatut('erreur')
     }
   }
@@ -95,21 +96,21 @@ export default function ProposerBarSheet({ onClose }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Proposer un bar"
+        aria-label={tr('Proposer un bar', 'Suggest a bar')}
         className="bar-sheet relative max-h-[92svh] w-full overflow-y-auto border-2 border-ink bg-white pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:pb-6 sm:shadow-[8px_8px_0_var(--color-ink)]"
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b-2 border-ink bg-white px-5 pb-4 pt-4">
           <div className="min-w-0">
-            <h2 className="masthead text-4xl">Proposer un bar</h2>
+            <h2 className="masthead text-4xl">{tr('Proposer un bar', 'Suggest a bar')}</h2>
             <p className="mt-2 text-sm text-fg-muted">
-              Chaque proposition est relue par le BDE avant d'apparaître sur la carte.
+              {tr("Chaque proposition est relue par le BDE avant d'apparaître sur la carte.", 'Every suggestion is checked by the BDE before it appears on the map.')}
             </p>
           </div>
           <button
             ref={fermerRef}
             type="button"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={tr('Fermer', 'Close')}
             className="shrink-0 border-2 border-ink bg-white p-2 text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
@@ -120,46 +121,56 @@ export default function ProposerBarSheet({ onClose }) {
 
         {statut === 'succes' ? (
           <div className="flex flex-col items-start gap-3 px-5 py-8">
-            <span className="tag sticker" style={{ '--tag-bg': '#8be3b0' }}>Envoyé</span>
-            <p className="masthead mt-2 text-3xl">Merci</p>
+            <span className="tag sticker" style={{ '--tag-bg': '#8be3b0' }}>{tr('Envoyé', 'Sent')}</span>
+            <p className="masthead mt-2 text-3xl">{tr('Merci', 'Thank you')}</p>
             <p className="max-w-sm text-fg-muted">
-              La proposition sera relue puis ajoutée à la carte si les informations sont vérifiées.
-              {contact.trim() && " Vous recevrez un message à l'adresse indiquée."}
+              {tr(
+                'La proposition sera relue puis ajoutée à la carte si les informations sont vérifiées.',
+                'Your suggestion will be checked, then added to the map if the details are confirmed.'
+              )}
+              {contact.trim() && tr(" Vous recevrez un message à l'adresse indiquée.", " You'll get a message at the address you gave.")}
             </p>
             <button type="button" onClick={onClose} className="btn mt-3">
-              Fermer
+              {tr('Fermer', 'Close')}
             </button>
           </div>
         ) : (
           <form onSubmit={soumettre} className="flex flex-col gap-5 px-5 pt-4">
             <ViewToggle
               options={[
-                { value: 'nouveau', label: 'Nouveau bar' },
-                { value: 'existant', label: 'Correction' },
+                { value: 'nouveau', label: tr('Nouveau bar', 'New bar') },
+                { value: 'existant', label: tr('Correction', 'Correction') },
               ]}
               value={type}
               onChange={setType}
             />
 
             <label className={libelle}>
-              Nom du bar
+              {tr('Nom du bar', 'Bar name')}
               <input
                 type="text"
                 value={nom}
                 onChange={(e) => setNom(e.target.value)}
-                placeholder={type === 'nouveau' ? 'Nom affiché sur la devanture' : "Nom tel qu'il apparaît sur la carte"}
+                placeholder={
+                  type === 'nouveau'
+                    ? tr('Nom affiché sur la devanture', 'Name shown on the shopfront')
+                    : tr("Nom tel qu'il apparaît sur la carte", 'Name as it appears on the map')
+                }
                 required
                 className={champ}
               />
             </label>
 
             <label className={libelle}>
-              Adresse{!adresseRequise && <span className="font-normal normal-case tracking-normal text-fg-subtle"> (si connue)</span>}
+              {tr('Adresse', 'Address')}
+              {!adresseRequise && (
+                <span className="font-normal normal-case tracking-normal text-fg-subtle">{tr(' (si connue)', ' (if known)')}</span>
+              )}
               <input
                 type="text"
                 value={adresse}
                 onChange={(e) => setAdresse(e.target.value)}
-                placeholder="Numéro et rue, arrondissement"
+                placeholder={tr('Numéro et rue, arrondissement', 'Number and street, district')}
                 required={adresseRequise}
                 className={champ}
               />
@@ -167,8 +178,10 @@ export default function ProposerBarSheet({ onClose }) {
 
             <div className="flex flex-col gap-1.5">
               <p className="label">
-                Photo de la carte
-                <span className="font-normal normal-case tracking-normal text-fg-subtle"> (jusqu'à {MAX_PHOTOS})</span>
+                {tr('Photo de la carte', 'Photo of the menu')}
+                <span className="font-normal normal-case tracking-normal text-fg-subtle">
+                  {tr(` (jusqu'à ${MAX_PHOTOS})`, ` (up to ${MAX_PHOTOS})`)}
+                </span>
               </p>
 
               <div className="flex flex-wrap gap-2">
@@ -178,7 +191,7 @@ export default function ProposerBarSheet({ onClose }) {
                     <button
                       type="button"
                       onClick={() => retirerPhoto(i)}
-                      aria-label="Retirer cette photo"
+                      aria-label={tr('Retirer cette photo', 'Remove this photo')}
                       className="absolute right-0 top-0 flex h-6 w-6 items-center justify-center bg-ink text-white transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
                     >
                       <CroixIcon />
@@ -189,7 +202,7 @@ export default function ProposerBarSheet({ onClose }) {
                 {photos.length < MAX_PHOTOS && (
                   <label className="flex h-20 w-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed border-ink text-ink transition hover:bg-accent-gold">
                     <CameraIcon />
-                    <span className="label text-[10px]">Ajouter</span>
+                    <span className="label text-[10px]">{tr('Ajouter', 'Add')}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -213,8 +226,8 @@ export default function ProposerBarSheet({ onClose }) {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={
                   type === 'nouveau'
-                    ? 'Prix, happy hour, ambiance'
-                    : 'Ce qui a changé : prix, horaires, adresse'
+                    ? tr('Prix, happy hour, ambiance', 'Prices, happy hour, atmosphere')
+                    : tr('Ce qui a changé : prix, horaires, adresse', 'What changed: prices, hours, address')
                 }
                 rows={3}
                 className={`${champ} resize-none`}
@@ -222,12 +235,12 @@ export default function ProposerBarSheet({ onClose }) {
             </label>
 
             <label className={libelle}>
-              Email <span className="font-normal normal-case tracking-normal text-fg-subtle">(facultatif)</span>
+              Email <span className="font-normal normal-case tracking-normal text-fg-subtle">{tr('(facultatif)', '(optional)')}</span>
               <input
                 type="email"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                placeholder="Pour être prévenu de l'ajout"
+                placeholder={tr("Pour être prévenu de l'ajout", 'To be told when it is added')}
                 className={champ}
               />
             </label>
@@ -255,12 +268,15 @@ export default function ProposerBarSheet({ onClose }) {
               disabled={!pretAEnvoyer || statut === 'envoi'}
               className="btn w-full"
             >
-              {statut === 'envoi' ? 'Envoi en cours' : 'Envoyer'}
+              {statut === 'envoi' ? tr('Envoi en cours', 'Sending') : tr('Envoyer', 'Send')}
             </button>
 
             {preuveManquante && (
               <p className="-mt-3 text-xs text-fg-subtle">
-                Ajoutez une photo de la carte ou une note pour que la proposition soit exploitable.
+                {tr(
+                  'Ajoutez une photo de la carte ou une note pour que la proposition soit exploitable.',
+                  'Add a photo of the menu or a note so we can use your suggestion.'
+                )}
               </p>
             )}
           </form>

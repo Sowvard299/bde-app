@@ -1,3 +1,5 @@
+import { langueCourante, locale } from './langue'
+
 const TIMEZONE = 'Europe/Paris'
 
 function formatTime(date) {
@@ -13,6 +15,12 @@ function formatTime(date) {
   return `${hour}h${minute}`
 }
 
+// Heure affichée : « 19h00 » en français, « 19:00 » en anglais.
+function heureAffichee(date) {
+  const h = formatTime(date)
+  return langueCourante() === 'en' ? h.replace('h', ':') : h
+}
+
 // Un événement enregistré à minuit (heure de Paris) n'a pas encore
 // d'horaire annoncé : on affiche la date seule plutôt qu'un « 00h00 »
 // qui passerait pour une vraie heure.
@@ -22,19 +30,19 @@ export function horaireConnu(isoString) {
 
 export function formatEventDateTime(isoString) {
   const date = new Date(isoString)
-  const day = new Intl.DateTimeFormat('fr-FR', {
+  const day = new Intl.DateTimeFormat(locale(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     timeZone: TIMEZONE,
   }).format(date)
 
-  return horaireConnu(isoString) ? `${day}, ${formatTime(date)}` : day
+  return horaireConnu(isoString) ? `${day}, ${heureAffichee(date)}` : day
 }
 
 export function formatEventDateShort(isoString) {
   const date = new Date(isoString)
-  return new Intl.DateTimeFormat('fr-FR', {
+  return new Intl.DateTimeFormat(locale(), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -43,7 +51,7 @@ export function formatEventDateShort(isoString) {
 }
 
 export function formatEventTime(isoString) {
-  return horaireConnu(isoString) ? formatTime(new Date(isoString)) : ''
+  return horaireConnu(isoString) ? heureAffichee(new Date(isoString)) : ''
 }
 
 export function getParisDateParts(isoString) {

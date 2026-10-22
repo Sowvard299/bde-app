@@ -16,6 +16,7 @@ import ProposerBarSheet from './ProposerBarSheet'
 import ViewToggle from './ViewToggle'
 import { suivre } from '../lib/mesure'
 import { cheminBar } from '../lib/barsSeo'
+import { tr } from '../lib/langue'
 
 // Le seul état de la page qui vieillit tout seul, c'est l'heure : un
 // happy hour qui se termine doit éteindre sa pastille verte sans qu'on
@@ -152,19 +153,27 @@ export default function BarsContent() {
 
   if (erreur) {
     return (
-      <p className="alert">Impossible de charger la carte des bars. Vérifiez la connexion et réessayez.</p>
+      <p className="alert">
+        {tr(
+          'Impossible de charger la carte des bars. Vérifiez la connexion et réessayez.',
+          'Could not load the bar map. Check your connection and try again.'
+        )}
+      </p>
     )
   }
 
   if (!donnees) {
-    return <p className="label text-fg-subtle">Chargement des adresses</p>
+    return <p className="label text-fg-subtle">{tr('Chargement des adresses', 'Loading places')}</p>
   }
 
   const liste = (
     <div>
       {resultats.length === 0 ? (
         <p className="border-2 border-dashed border-ink px-4 py-8 text-center text-sm text-fg-muted">
-          Aucune adresse ne correspond. Retirez un filtre pour élargir la recherche.
+          {tr(
+            'Aucune adresse ne correspond. Retirez un filtre pour élargir la recherche.',
+            'No place matches. Remove a filter to widen the search.'
+          )}
         </p>
       ) : (
         <ul className="border-t-2 border-ink">
@@ -221,8 +230,8 @@ export default function BarsContent() {
         <>
           <ViewToggle
             options={[
-              { value: 'carte', label: 'Carte' },
-              { value: 'liste', label: 'Liste' },
+              { value: 'carte', label: tr('Carte', 'Map') },
+              { value: 'liste', label: tr('Liste', 'List') },
             ]}
             value={vue}
             onChange={setVue}
@@ -249,20 +258,26 @@ export default function BarsContent() {
           une. */}
       <div className="flex flex-col items-start justify-between gap-4 border-2 border-ink bg-surface p-5 sm:flex-row sm:items-center">
         <div>
-          <p className="font-display text-2xl uppercase leading-none">Une adresse manque</p>
+          <p className="font-display text-2xl uppercase leading-none">{tr('Une adresse manque', 'Missing a place?')}</p>
           <p className="mt-1.5 text-sm text-fg-muted">
-            Proposez un bar ou mettez à jour les prix d'un bar existant, photo de la carte à l'appui.
+            {tr(
+              "Proposez un bar ou mettez à jour les prix d'un bar existant, photo de la carte à l'appui.",
+              "Suggest a bar or update an existing bar's prices, with a photo of the menu."
+            )}
           </p>
         </div>
         <button type="button" onClick={ouvrirProposition} className="btn shrink-0">
-          Proposer un bar
+          {tr('Proposer un bar', 'Suggest a bar')}
         </button>
       </div>
 
       {proposerOuvert && <ProposerBarSheet onClose={fermerProposition} />}
 
       <p className="text-xs leading-relaxed text-fg-subtle">
-        {donnees.lieux.length} adresses. Données du {dateMaj} : prix pouvant avoir changé.{' '}
+        {tr(
+          `${donnees.lieux.length} adresses. Données du ${dateMaj} : prix pouvant avoir changé.`,
+          `${donnees.lieux.length} places. Data from ${dateMaj}: prices may have changed.`
+        )}{' '}
         {donnees.avertissement}
       </p>
     </div>

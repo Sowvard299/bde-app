@@ -1,7 +1,6 @@
 import { getParisDateParts } from '../lib/formatDate'
 import EventRow from './EventRow'
 
-const MOIS_ANNEE = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
 
 function parMois(evenements) {
   const groupes = []
@@ -28,7 +27,7 @@ export default function EventTimeline({ events }) {
         <section key={groupe.cle}>
           <div className="flex items-end justify-between gap-4 border-b-2 border-ink pb-2">
             <h2 className="masthead text-4xl lg:text-5xl">
-              {MOIS_ANNEE.format(new Date(groupe.year, groupe.month - 1, 1))}
+              {new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' }).format(new Date(groupe.year, groupe.month - 1, 1))}
             </h2>
             <p className="label pb-1 text-fg-subtle">
               {groupe.evenements.length} {groupe.evenements.length > 1 ? 'dates' : 'date'}

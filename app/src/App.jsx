@@ -11,6 +11,8 @@ import IntroSplash from './components/IntroSplash'
 import RetourEnHaut from './components/RetourEnHaut'
 import BandeauMesure from './components/BandeauMesure'
 import { useSeoRoute } from './hooks/useSeo'
+import { useLangue } from './hooks/useLangue'
+import { tr } from './lib/langue'
 
 // Tout le site partait dans un seul fichier de 213 Ko compressés, Leaflet
 // et le client Supabase compris — chargés même par quelqu'un qui ouvre
@@ -37,16 +39,19 @@ const IntrouvablePage = lazy(() => import('./pages/IntrouvablePage'))
 function EnChargement() {
   return (
     <main className="mx-auto min-h-[60svh] w-full max-w-6xl px-5 pt-10 lg:px-10">
-      <p className="label text-fg-subtle">Chargement</p>
+      <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>
     </main>
   )
 }
 
 function App() {
   useSeoRoute()
+  // Changer de langue remonte tout le site : chaque texte, date et
+  // calcul mémorisé est refait dans la nouvelle langue.
+  const langue = useLangue()
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div key={langue} className="flex min-h-svh flex-col">
       <RetourEnHaut />
       <SiteHeader />
       <div className="min-w-0 flex-1">

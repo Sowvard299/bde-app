@@ -5,18 +5,19 @@ import {
 } from '../lib/bars'
 import { lienItineraire } from '../lib/maps'
 import { suivre } from '../lib/mesure'
+import { tr } from '../lib/langue'
 
 // Les lignes du tableau de prix, dans l'ordre où on se les demande : ce
 // que coûte une bière d'abord, le reste ensuite. Une ligne sans valeur
 // publiée disparaît : mieux vaut une fiche courte qu'une colonne de tirets.
 const LIGNES_PRIX = [
-  ['pinte_hh', 'Pinte en happy hour'],
-  ['pinte_hors_hh', 'Pinte hors happy hour'],
-  ['cocktail', 'Cocktail'],
-  ['verre_vin', 'Verre de vin'],
-  ['ticket_entree', "Entrée"],
-  ['litre_meilleur', 'Le litre, au meilleur tarif'],
-  ['tournee_20_pers', 'Tournée pour 20 personnes'],
+  ['pinte_hh', ['Pinte en happy hour', 'Pint at happy hour']],
+  ['pinte_hors_hh', ['Pinte hors happy hour', 'Pint outside happy hour']],
+  ['cocktail', ['Cocktail', 'Cocktail']],
+  ['verre_vin', ['Verre de vin', 'Glass of wine']],
+  ['ticket_entree', ['Entrée', 'Entry']],
+  ['litre_meilleur', ['Le litre, au meilleur tarif', 'A litre, best price']],
+  ['tournee_20_pers', ['Tournée pour 20 personnes', 'A round for 20 people']],
 ]
 
 const FOND_TARIF = {
@@ -27,8 +28,11 @@ const FOND_TARIF = {
 }
 
 const SANS_ALCOOL = {
-  'oui-assume': 'Le lieu revendique une offre sans alcool.',
-  'probable-activite': "L'activité se tient sans boire : le BDE le suppose, le lieu ne l'annonce pas.",
+  'oui-assume': ['Le lieu revendique une offre sans alcool.', 'The venue promotes an alcohol-free menu.'],
+  'probable-activite': [
+    "L'activité se tient sans boire : le BDE le suppose, le lieu ne l'annonce pas.",
+    "The activity works without drinking: the BDE's assumption, not stated by the venue.",
+  ],
 }
 
 // Le contenu d'une fiche de bar : état tarifaire, prix, horaires, sur
@@ -61,11 +65,11 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
 
       {prix.length > 0 && (
         <section>
-          <h3 className="label mb-2">Prix</h3>
+          <h3 className="label mb-2">{tr('Prix', 'Prices')}</h3>
           <dl className="border-t-2 border-ink">
             {prix.map(([cle, label]) => (
               <div key={cle} className="flex items-baseline justify-between gap-3 border-b border-hairline py-2.5">
-                <dt className="text-sm text-fg-muted">{label}</dt>
+                <dt className="text-sm text-fg-muted">{tr(...label)}</dt>
                 <dd className="masthead text-xl">{formatEuro(lieu.prix[cle])}</dd>
               </div>
             ))}
@@ -76,7 +80,7 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
 
       {(lieu.horaires || lieu.happy_hour) && (
         <section className="flex flex-col gap-1">
-          <h3 className="label mb-1">Horaires</h3>
+          <h3 className="label mb-1">{tr('Horaires', 'Opening hours')}</h3>
           {lieu.horaires && <p className="text-sm text-fg-muted">{lieu.horaires}</p>}
           {lieu.happy_hour && <p className="text-sm text-fg-muted">{lieu.happy_hour}</p>}
           {lieu.hh?.remarque && <p className="text-xs text-fg-subtle">{lieu.hh.remarque}</p>}
@@ -85,7 +89,7 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
 
       {flags.length > 0 && (
         <section>
-          <h3 className="label mb-2">Sur place</h3>
+          <h3 className="label mb-2">{tr('Sur place', 'On site')}</h3>
           <ul className="flex flex-wrap gap-1.5">
             {flags.map((flag) => (
               <li key={flag} className="border border-ink px-2 py-1 text-xs">
@@ -100,7 +104,7 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
 
       {lieu.sans_alcool && SANS_ALCOOL[lieu.sans_alcool] && (
         <p className="text-xs text-fg-subtle">
-          Sans alcool : {lieu.note_sans_alcool || SANS_ALCOOL[lieu.sans_alcool]}
+          {tr('Sans alcool :', 'Alcohol-free:')} {lieu.note_sans_alcool || tr(...SANS_ALCOOL[lieu.sans_alcool])}
         </p>
       )}
 
@@ -112,7 +116,7 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
           className="btn"
           onClick={() => suivre('clic_itineraire', { lieu: lieu.nom, type: 'bar' })}
         >
-          Itinéraire
+          {tr('Itinéraire', 'Directions')}
         </a>
         <a
           href={`https://www.google.com/search?q=${encodeURIComponent(`${lieu.nom} ${lieu.adresse}`)}`}
@@ -121,7 +125,7 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
           className="btn-ghost"
           onClick={() => suivre('clic_avis_bar', { lieu: lieu.nom })}
         >
-          Avis
+          {tr('Avis', 'Reviews')}
         </a>
       </div>
 
@@ -129,8 +133,10 @@ export default function BarDetails({ lieu, libelles, maintenant, maj, avecNotes 
           passerait pour une promesse. L'avertissement sur l'alcool
           est une obligation légale. */}
       <p className="border-t-2 border-ink pt-3 text-[11px] leading-relaxed text-fg-subtle">
-        Données du {maj} : prix pouvant avoir changé. L'abus d'alcool est dangereux pour la
-        santé, à consommer avec modération.
+        {tr(
+          `Données du ${maj} : prix pouvant avoir changé. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.`,
+          `Data from ${maj}: prices may have changed. Alcohol abuse is dangerous for your health. Drink responsibly.`
+        )}
       </p>
     </>
   )

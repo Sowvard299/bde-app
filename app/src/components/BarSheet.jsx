@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { TYPES, formatDistance } from '../lib/bars'
 import AddressLink from './AddressLink'
 import BarDetails from './BarDetails'
+import { tr } from '../lib/langue'
 
 export default function BarSheet({ lieu, km, onClose, libelles, maintenant, maj, lienFiche }) {
   const panneauRef = useRef(null)
@@ -61,7 +62,7 @@ export default function BarSheet({ lieu, km, onClose, libelles, maintenant, maj,
                   lon={lieu.lon}
                   className="underline decoration-2 underline-offset-4"
                 />
-                {km != null && ` · à ${formatDistance(km)}`}
+                {km != null && tr(` · à ${formatDistance(km)}`, ` · ${formatDistance(km)} away`)}
               </p>
             </div>
 
@@ -69,7 +70,7 @@ export default function BarSheet({ lieu, km, onClose, libelles, maintenant, maj,
               ref={fermerRef}
               type="button"
               onClick={onClose}
-              aria-label="Fermer"
+              aria-label={tr('Fermer', 'Close')}
               className="shrink-0 border-2 border-ink bg-white p-2 text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
@@ -83,7 +84,7 @@ export default function BarSheet({ lieu, km, onClose, libelles, maintenant, maj,
           <BarDetails lieu={lieu} libelles={libelles} maintenant={maintenant} maj={maj} />
           {lienFiche && (
             <Link to={lienFiche} className="label self-start underline decoration-2 underline-offset-4 hover:bg-accent-gold">
-              Page du bar →
+              {tr('Page du bar →', 'Bar page →')}
             </Link>
           )}
         </div>

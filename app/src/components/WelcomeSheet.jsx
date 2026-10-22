@@ -4,6 +4,7 @@ import { usePushSubscription } from '../hooks/usePushSubscription'
 import { isIos, isInAppBrowser, isMobileOrTablet, isStandalone } from '../lib/platform'
 import IosInstallSheet from './IosInstallSheet'
 import LogoMark from './LogoMark'
+import { tr } from '../lib/langue'
 
 const SEEN_KEY = 'bde-welcome-seen'
 
@@ -61,15 +62,17 @@ export default function WelcomeSheet() {
       >
         <div
           role="dialog"
-          aria-label="Bienvenue"
+          aria-label={tr('Bienvenue', 'Welcome')}
           onClick={(event) => event.stopPropagation()}
           className="w-full max-w-[480px] border-2 border-b-0 border-ink bg-white p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:max-w-md sm:border-b-2 sm:mb-6 sm:shadow-[8px_8px_0_var(--color-ink)]"
         >
           <LogoMark className="h-10 w-10 text-ink" />
           <h2 className="masthead mt-4 text-4xl">BDE IAE Paris Sorbonne</h2>
           <p className="mt-2 text-fg-muted">
-            Ajoutez le site à l'écran d'accueil pour retrouver l'agenda et les partenaires en un
-            geste.
+            {tr(
+              "Ajoutez le site à l'écran d'accueil pour retrouver l'agenda et les partenaires en un geste.",
+              'Add the site to your home screen to reach the calendar and partners in one tap.'
+            )}
           </p>
 
           <div className="mt-6 flex flex-col gap-3">
@@ -79,7 +82,7 @@ export default function WelcomeSheet() {
                 onClick={ios ? () => setShowIosSteps(true) : promptInstall}
                 className="btn w-full"
               >
-                Ajouter à l'écran d'accueil
+                {tr("Ajouter à l'écran d'accueil", 'Add to home screen')}
               </button>
             )}
 
@@ -89,20 +92,22 @@ export default function WelcomeSheet() {
                 onClick={handlePush}
                 className="btn-ghost w-full"
               >
-                Activer les notifications
+                {tr('Activer les notifications', 'Turn on notifications')}
               </button>
             )}
 
             {pushDone && (
               <p className="label border-2 border-ink bg-accent-gold px-4 py-3 text-center">
-                Notifications activées
+                {tr('Notifications activées', 'Notifications on')}
               </p>
             )}
 
             {ios && (
               <p className="text-xs text-fg-subtle">
-                Sur iPhone, les notifications ne sont disponibles qu'une fois le site ajouté à
-                l'écran d'accueil.
+                {tr(
+                  "Sur iPhone, les notifications ne sont disponibles qu'une fois le site ajouté à l'écran d'accueil.",
+                  'On iPhone, notifications only work once the site is added to your home screen.'
+                )}
               </p>
             )}
 
@@ -111,7 +116,7 @@ export default function WelcomeSheet() {
               onClick={close}
               className="label mt-1 px-4 py-2 text-center text-fg-muted underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Plus tard
+              {tr('Plus tard', 'Later')}
             </button>
           </div>
         </div>

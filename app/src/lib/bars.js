@@ -1,3 +1,5 @@
+import { langueCourante, tr } from './langue'
+
 // Onglet « Bars de Paris » : chargement des données et logique métier.
 //
 // Les 193 lieux forment un jeu de données figé (aucune écriture depuis
@@ -30,7 +32,48 @@ export function loadBars() {
         throw err
       })
   }
-  return pending
+  if (langueCourante() !== 'en') return pending
+  // En anglais, les textes des fiches viennent d'un second fichier, chargé
+  // seulement par ceux qui ont choisi l'anglais. Un texte non traduit
+  // reste en français plutôt que de disparaître.
+  if (!pendingEn) {
+    pendingEn = Promise.all([pending, import('../data/bars-paris.en.json')])
+      .then(([donnees, mod]) => traduire(donnees, mod.default))
+      .catch((err) => {
+        pendingEn = null
+        throw err
+      })
+  }
+  return pendingEn
+}
+
+let pendingEn = null
+
+function traduire(donnees, en) {
+  const t = (texte) => (texte && en.textes[texte]) || texte
+  const lieux = donnees.lieux.map((lieu) => {
+    const propre = en.lieux[lieu.id] ?? {}
+    const traduit = {
+      ...lieu,
+      concept: propre.concept ?? lieu.concept,
+      bon_plan: propre.bon_plan ?? lieu.bon_plan,
+      notes: propre.notes ?? lieu.notes,
+      note_sans_alcool: propre.note_sans_alcool ?? lieu.note_sans_alcool,
+      happy_hour: t(lieu.happy_hour),
+      horaires: t(lieu.horaires),
+      hh: lieu.hh && { ...lieu.hh, remarque: t(lieu.hh.remarque) },
+      prix: { ...lieu.prix, note_litre: t(lieu.prix.note_litre) },
+    }
+    // On trouve un bar aussi bien en tapant « surf » que « vague ».
+    traduit.recherche = `${lieu.recherche} ${sansAccents([traduit.concept, traduit.bon_plan].filter(Boolean).join(' '))}`
+    return traduit
+  })
+  return {
+    ...donnees,
+    avertissement: en.avertissement,
+    libelles: { ...donnees.libelles, ...en.libelles },
+    lieux,
+  }
 }
 
 // Les deux familles de lieux, et les deux couleurs de pastille qui vont
@@ -39,15 +82,15 @@ export function loadBars() {
 export const TYPES = {
   bar: {
     cle: 'bar',
-    libelle: 'Bars pas chers',
-    court: 'Pas cher',
+    get libelle() { return tr('Bars pas chers', 'Cheap bars') },
+    get court() { return tr('Pas cher', 'Cheap') },
     couleur: '#ffc300',
     surCouleur: '#0f1564',
   },
   insolite: {
     cle: 'insolite',
-    libelle: 'Bars insolites',
-    court: 'Insolite',
+    get libelle() { return tr('Bars insolites', 'Unusual bars') },
+    get court() { return tr('Insolite', 'Unusual') },
     couleur: '#ff4214',
     surCouleur: '#ffffff',
   },
@@ -64,7 +107,7 @@ export const IAE = { nom: 'IAE Paris-Sorbonne', lat: 48.8266031, lon: 2.367821 }
 export const GROUPES_FILTRES = [
   {
     cle: 'jeux',
-    libelle: 'Jeux sur place',
+    get libelle() { return tr('Jeux sur place', 'Games on site') },
     flags: [
       'baby-foot', 'billard', 'flechettes', 'beer-pong', 'flipper', 'arcade',
       'jeux-de-societe', 'karaoke', 'retrogaming', 'ping-pong', 'petanque',
@@ -73,7 +116,7 @@ export const GROUPES_FILTRES = [
   },
   {
     cle: 'ambiance',
-    libelle: 'Ambiance',
+    get libelle() { return tr('Ambiance', 'Atmosphere') },
     flags: [
       'etudiant', 'dansant', 'concert', 'diffusion-match', 'afterwork',
       'jazz', 'cosy', 'chaleureux', 'drag-show', 'scene-ouverte',
@@ -81,7 +124,7 @@ export const GROUPES_FILTRES = [
   },
   {
     cle: 'pratique',
-    libelle: 'Pratique',
+    get libelle() { return tr('Pratique', 'Practical') },
     flags: [
       'grande-terrasse', 'petite-terrasse', 'ferme-apres-2h', 'ouvert-24h',
       'grande-capacite', 'offre-groupes', 'espace-privatif', 'climatisation',
@@ -89,7 +132,7 @@ export const GROUPES_FILTRES = [
   },
   {
     cle: 'boisson',
-    libelle: 'Boire et manger',
+    get libelle() { return tr('Boire et manger', 'Food & drink') },
     flags: [
       'bieres-artisanales', 'bar-a-cocktails', 'bar-a-vins', 'mixologie',
       'tapas', 'cuisine', 'pizza', 'formule-food', 'shooters',
@@ -143,26 +186,29 @@ export function prixRepere(lieu) {
   // fichier brut : sans ce garde-fou, une seule de ces fiches faisait
   // echouer toute la page.
   const p = lieu.prix ?? {}
-  if (p.pinte_hh != null) return { valeur: p.pinte_hh, libelle: 'la pinte en happy hour' }
-  if (p.pinte_hors_hh != null) return { valeur: p.pinte_hors_hh, libelle: 'la pinte' }
-  if (p.ticket_entree != null) return { valeur: p.ticket_entree, libelle: "l'entrée" }
-  if (p.cocktail != null) return { valeur: p.cocktail, libelle: 'le cocktail' }
+  if (p.pinte_hh != null) return { valeur: p.pinte_hh, libelle: tr('la pinte en happy hour', 'pint at happy hour') }
+  if (p.pinte_hors_hh != null) return { valeur: p.pinte_hors_hh, libelle: tr('la pinte', 'pint') }
+  if (p.ticket_entree != null) return { valeur: p.ticket_entree, libelle: tr("l'entrée", 'entry') }
+  if (p.cocktail != null) return { valeur: p.cocktail, libelle: tr('le cocktail', 'cocktail') }
   return null
 }
 
 export function formatEuro(valeur) {
   if (valeur == null) return null
+  if (langueCourante() === 'en') return Number.isInteger(valeur) ? `€${valeur}` : `€${valeur.toFixed(2)}`
   return Number.isInteger(valeur)
     ? `${valeur} €`
     : `${valeur.toFixed(2).replace('.', ',')} €`
 }
 
 const JOURS_COURTS = ['', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
+const JOURS_COURTS_EN = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 // « 21:00 » se dit « 21h », pas « 21h00 » : on ne garde les minutes que
 // lorsqu'il y en a.
 function formatHeure(hhmm) {
   const [h, m] = hhmm.split(':')
+  if (langueCourante() === 'en') return `${Number(h)}:${m}`
   return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`
 }
 
@@ -188,14 +234,14 @@ function enMinutes(hhmm) {
 export function tarifMaintenant(lieu, maintenant = new Date()) {
   const hh = lieu.hh
 
-  if (!hh) return { etat: 'inconnu', libelle: 'Tarifs non précisés' }
+  if (!hh) return { etat: 'inconnu', libelle: tr('Tarifs non précisés', 'Prices not specified') }
 
   if (hh.type_tarif === 'constant') {
-    return { etat: 'constant', libelle: 'Même prix toute la journée' }
+    return { etat: 'constant', libelle: tr('Même prix toute la journée', 'Same price all day') }
   }
 
   if (!hh.debut || !hh.fin) {
-    return { etat: 'inconnu', libelle: 'Happy hour, horaires non précisés' }
+    return { etat: 'inconnu', libelle: tr('Happy hour, horaires non précisés', 'Happy hour, times not specified') }
   }
 
   const creneau = `Happy hour ${formatHeure(hh.debut)}–${formatHeure(hh.fin)}`
@@ -215,13 +261,15 @@ export function tarifMaintenant(lieu, maintenant = new Date()) {
     : hh.jours.includes(jour) && minutes >= debut && minutes < fin
 
   if (actif) {
-    return { etat: 'happy-hour', libelle: `Happy hour jusqu'à ${formatHeure(hh.fin)}` }
+    return { etat: 'happy-hour', libelle: tr(`Happy hour jusqu'à ${formatHeure(hh.fin)}`, `Happy hour until ${formatHeure(hh.fin)}`) }
   }
 
   // Hors créneau, on dit quand il revient plutôt que de laisser un simple
   // « non » : c'est l'information qui sert à décider d'y aller ou pas.
   const joursLibelle =
-    hh.jours.length === 7 ? 'tous les jours' : hh.jours.map((j) => JOURS_COURTS[j]).join(', ')
+    hh.jours.length === 7
+      ? tr('tous les jours', 'every day')
+      : hh.jours.map((j) => tr(JOURS_COURTS[j], JOURS_COURTS_EN[j])).join(', ')
 
   return { etat: 'hors-creneau', libelle: `${creneau} · ${joursLibelle}` }
 }
@@ -248,7 +296,8 @@ export function distanceKm(aLat, aLon, bLat, bLon) {
 
 export function formatDistance(km) {
   if (km == null) return null
-  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1).replace('.', ',')} km`
+  if (km < 1) return `${Math.round(km * 1000)} m`
+  return langueCourante() === 'en' ? `${km.toFixed(1)} km` : `${km.toFixed(1).replace('.', ',')} km`
 }
 
 export const FILTRES_VIDES = {

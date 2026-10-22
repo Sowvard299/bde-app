@@ -1,3 +1,5 @@
+import { langueCourante, tr } from './langue'
+
 // Adresses publiques des bars : une page par bar (/bars/le-cafe-populaire)
 // et une par arrondissement (/bars/paris-11e).
 //
@@ -107,8 +109,10 @@ export function trierParPrix(lieux, prixRepere) {
 }
 
 const JOURS_COURTS = ['', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
+const JOURS_COURTS_EN = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const heure = (hhmm) => {
   const [h, m] = hhmm.split(':')
+  if (langueCourante() === 'en') return `${Number(h)}:${m}`
   return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`
 }
 
@@ -117,10 +121,16 @@ const heure = (hhmm) => {
 export function resumeHappyHour(lieu) {
   const hh = lieu.hh
   if (!hh) return null
-  if (hh.type_tarif === 'constant') return 'même prix toute la journée'
+  if (hh.type_tarif === 'constant') return tr('même prix toute la journée', 'same price all day')
   if (hh.debut && hh.fin) {
-    const jours = hh.jours?.length === 7 ? 'tous les jours' : (hh.jours ?? []).map((j) => JOURS_COURTS[j]).join(', ')
-    return `happy hour de ${heure(hh.debut)} à ${heure(hh.fin)}${jours ? `, ${jours}` : ''}`
+    const jours =
+      hh.jours?.length === 7
+        ? tr('tous les jours', 'every day')
+        : (hh.jours ?? []).map((j) => tr(JOURS_COURTS[j], JOURS_COURTS_EN[j])).join(', ')
+    return tr(
+      `happy hour de ${heure(hh.debut)} à ${heure(hh.fin)}${jours ? `, ${jours}` : ''}`,
+      `happy hour from ${heure(hh.debut)} to ${heure(hh.fin)}${jours ? `, ${jours}` : ''}`
+    )
   }
-  return 'happy hour (horaires non précisés)'
+  return tr('happy hour (horaires non précisés)', 'happy hour (times not specified)')
 }

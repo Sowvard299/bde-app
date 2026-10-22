@@ -14,6 +14,7 @@
 import { formatEuro, prixRepere } from './bars'
 import { decouperAdresse, indexBars, resumeHappyHour, trierParPrix } from './barsSeo'
 import { faqArrondissement, faqBars, faqJsonLd } from './geo'
+import { enFrancais } from './langue'
 
 export const SITE = 'https://bdeiaeparis.com'
 export const NOM_SITE = 'BDE IAE Paris Sorbonne'
@@ -156,6 +157,36 @@ export const FAQ_ASSOCIATION = [
   {
     q: 'Comment contacter le BDE IAE Paris Sorbonne ?',
     r: 'Par e-mail à bde.iaeparis@gmail.com, sur Instagram (@bde.iaeparissorbonne) ou sur LinkedIn (BDE IAE Paris Sorbonne Business School).',
+  },
+]
+
+export const FAQ_ASSOCIATION_EN = [
+  {
+    q: 'What is the BDE IAE Paris Sorbonne?',
+    r: "It is the Nouveau Bureau des Étudiants de l'IAE Paris (NBDE IAE Paris), the student union of IAE Paris-Sorbonne Business School. A non-profit association founded in 2008, based at 11-15 rue Ponscarme, 75013 Paris.",
+  },
+  {
+    q: 'What does the IAE Paris-Sorbonne student union do?',
+    r: "It runs student life at the school: parties (Sorbonne Night), the integration weekend, sport (Sorbonne Running, climbing, matches), cultural outings and games. It also negotiates student discounts with Paris businesses.",
+  },
+  {
+    q: "Where can I find the BDE's upcoming events?",
+    r: 'On bdeiaeparis.com/evenements, with the date, venue, price and ticketing for each event. Last-minute changes are posted on the Instagram account @bde.iaeparissorbonne.',
+  },
+  {
+    q: 'How can I contact the BDE IAE Paris Sorbonne?',
+    r: 'By email at bde.iaeparis@gmail.com, on Instagram (@bde.iaeparissorbonne) or on LinkedIn (BDE IAE Paris Sorbonne Business School).',
+  },
+]
+
+export const FAQ_PARTENAIRES_EN = [
+  {
+    q: "How do I get the BDE IAE Paris Sorbonne's discounts?",
+    r: 'Just show your IAE Paris-Sorbonne student card at the partner. No sign-up needed.',
+  },
+  {
+    q: 'What kind of student discounts does the BDE offer?',
+    r: "Discounts negotiated in food & drink, sport, culture and beauty, in Paris. Each partner's page details the offer.",
   },
 ]
 
@@ -568,7 +599,7 @@ function dateCourte(iso) {
 
 // Fiche d'un bar (/bars/<nom>). Vise les recherches sur le nom du bar et
 // sur « prix pinte <bar> » / « happy hour <bar> ».
-export function metaBar(lieu, lieux, maj) {
+function metaBarFr(lieu, lieux, maj) {
   if (!lieu) return null
   const { slugDe, arrondissements } = indexBars(lieux)
   const chemin = `/bars/${slugDe.get(lieu.id)}`
@@ -630,7 +661,7 @@ export function metaBar(lieu, lieux, maj) {
 }
 
 // Page d'un arrondissement (/bars/paris-11e) : « bar pas cher Paris 11e ».
-export function metaArrondissementBars(groupe, lieux, maj) {
+function metaArrondissementBarsFr(groupe, lieux, maj) {
   if (!groupe) return null
   const chemin = `/bars/${groupe.slug}`
   const tries = trierParPrix(groupe.lieux, prixRepere)
@@ -683,13 +714,19 @@ export function metaArrondissementBars(groupe, lieux, maj) {
 
 // Page /bars une fois les données chargées : la même que metaStatique,
 // plus les questions fréquentes calculées sur le relevé.
-export function metaBarsPage(lieux, maj) {
+function metaBarsPageFr(lieux, maj) {
   const base = metaStatique('/bars')
   return {
     ...base,
     jsonLd: { ...base.jsonLd, '@graph': [...base.jsonLd['@graph'], faqJsonLd(faqBars(lieux, maj))] },
   }
 }
+
+// Calculées avec les prix et les horaires de la langue en cours : on les
+// fige en français (voir enFrancais).
+export const metaBar = enFrancais(metaBarFr)
+export const metaArrondissementBars = enFrancais(metaArrondissementBarsFr)
+export const metaBarsPage = enFrancais(metaBarsPageFr)
 
 // Filet de sécurité : ce que porte une URL dont on ne sait rien (une
 // fiche supprimée, une adresse tapée de travers). Volontairement non

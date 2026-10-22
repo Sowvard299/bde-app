@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { isLogoFile } from '../lib/media'
 import Reveal from './Reveal'
+import { champ } from '../lib/langue'
+import { libelleCategorie } from '../lib/partners'
 
 function initials(name) {
   return name
@@ -52,7 +54,7 @@ export default function PartnerRow({ partner, delay = 0 }) {
           <span className="min-w-0 flex-1">
             <span className="block font-display text-2xl uppercase leading-[0.92]">{partner.name}</span>
             {partner.partner_categories?.name && (
-              <span className="label mt-1.5 block text-fg-subtle">{partner.partner_categories.name}</span>
+              <span className="label mt-1.5 block text-fg-subtle">{libelleCategorie(partner.partner_categories)}</span>
             )}
           </span>
 
@@ -65,7 +67,7 @@ export default function PartnerRow({ partner, delay = 0 }) {
           <span className="label text-fg-subtle group-hover:text-ink">Avantage</span>
           {/* Pas de `block` ici : line-clamp impose son propre display et la
               classe d'affichage l'écraserait, ce qui annulerait la coupure. */}
-          <span className="line-clamp-2 font-semibold leading-snug">{partner.benefit}</span>
+          <span className="line-clamp-2 font-semibold leading-snug">{champ(partner, 'benefit')}</span>
         </div>
       </Link>
     </Reveal>

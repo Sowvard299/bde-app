@@ -1,8 +1,10 @@
+import { tr } from '../lib/langue'
+
 // Questions fréquentes, en clair sur la page : les mêmes textes que le
 // balisage FAQPage et que le rendu serveur (lib/geo.js, lib/seo.js).
 // Toutes ouvertes : une réponse repliée se lit mal, et un assistant qui
 // cite la page doit trouver la même chose que le visiteur.
-export default function QuestionsFrequentes({ items, titre = 'Questions fréquentes', className = '' }) {
+export default function QuestionsFrequentes({ items, titre = tr('Questions fréquentes', 'FAQ'), className = '' }) {
   if (!items?.length) return null
   return (
     <section className={`border-t-2 border-ink pt-8 ${className}`}>

@@ -1,0 +1,694 @@
+{
+ "avertissement": "Alcohol abuse is dangerous for your health. Drink responsibly.",
+ "libelles": {
+  "baby-foot": "Table football",
+  "billard": "Pool",
+  "flechettes": "Darts",
+  "beer-pong": "Beer pong",
+  "flipper": "Pinball",
+  "arcade": "Arcade machines",
+  "jeux-de-societe": "Board games",
+  "karaoke": "Karaoke",
+  "shuffleboard": "Shuffleboard",
+  "retrogaming": "Retro consoles / retrogaming",
+  "e-sport": "Esports, PC gaming",
+  "jeux-de-bar": "Bar games (unspecified)",
+  "catch": "Wrestling ring",
+  "sf-fantasy": "Sci-fi / fantasy world",
+  "jdr-taverne": "Role-playing tavern",
+  "immersif-magie": "Immersive magic-themed bar",
+  "immersif-prison": "Immersive prison experience",
+  "tiki": "Polynesian tiki bar",
+  "surf-indoor": "Indoor surf wave",
+  "mini-golf": "Mini-golf simulators",
+  "casse-objets": "Rage room (smashing objects)",
+  "ring-bar": "Bar with a ring",
+  "bourse-live": "Beer prices that move live like a stock market",
+  "speakeasy": "Bar hidden behind a misleading shopfront",
+  "bar-a-chats": "Cat bar",
+  "ping-pong": "Ping-pong tables",
+  "petanque": "Indoor pétanque court",
+  "rodeo-mecanique": "Mechanical bull",
+  "bar-de-glace": "Sub-zero ice bar",
+  "escalade": "Climbing gym with a bar",
+  "tireuse-a-table": "Self-service beer taps at the table",
+  "shooters": "Very wide shooter menu",
+  "retro-80s": "80s decor and pop culture",
+  "retro-90s": "90s decor and pop culture",
+  "decor-feerique": "Fairy-tale decor",
+  "decor-jungle": "Jungle decor",
+  "guinguette": "Open-air guinguette",
+  "astrologie": "Star-sign cocktails",
+  "cocktails-terroir": "Local-produce cocktails",
+  "collection-spiritueux": "Very wide spirits menu",
+  "bubble-tea": "Bubble tea",
+  "street-art": "Street art and hip-hop vibe",
+  "scene-ouverte": "Open mic",
+  "ateliers": "Creative workshops",
+  "sans-alcool-assume": "Alcohol-free menu promoted by the venue",
+  "dansant": "Dancing / DJ",
+  "concert": "Live music",
+  "etudiant": "Student crowd",
+  "afterwork": "Afterwork",
+  "cosy": "Cosy",
+  "chaleureux": "Warm / friendly",
+  "romantique": "Romantic",
+  "jazz": "Jazz",
+  "drag-show": "Drag shows",
+  "diffusion-match": "Sports screenings",
+  "bieres-artisanales": "Craft beers",
+  "bar-a-cocktails": "Cocktail bar",
+  "bar-a-vins": "Wine bar",
+  "mixologie": "Mixology",
+  "tapas": "Tapas",
+  "cuisine": "Food served",
+  "pizza": "Pizzas",
+  "grande-terrasse": "Large terrace",
+  "petite-terrasse": "Small terrace",
+  "ouvert-24h": "Open 24/7",
+  "ferme-apres-2h": "Closes after 2am",
+  "climatisation": "Air conditioning",
+  "espace-privatif": "Private hire space",
+  "grande-capacite": "Large capacity (150+ people)",
+  "offre-groupes": "Group deals",
+  "insolite-mgb": "Tagged unusual by MisterGoodBeer",
+  "tarif-etudiant": "Explicit student price",
+  "moins-de-3e": "Pint under €3",
+  "moins-de-4e": "Pint under €4",
+  "moins-de-5e": "Pint under €5",
+  "happy-hour-long": "Happy hour of 5 hours or more",
+  "formule-food": "Drink + food deal"
+ },
+ "textes": {
+  "10h-23h": "10:00–23:00",
+  "12h-2h": "12:00–2:00",
+  "15h-1h30": "15:00–1:30",
+  "15h-21h": "15:00–21:00",
+  "15h-2h": "15:00–2:00",
+  "15h-2h (hors ven/sam : jusqu'à 21h)": "15:00–2:00 (Fri/Sat: until 21:00)",
+  "16h-00h": "16:00–midnight",
+  "16h-20h": "16:00–20:00",
+  "16h-2h": "16:00–2:00",
+  "17h-00h": "17:00–midnight",
+  "17h-22h": "17:00–22:00",
+  "17h-23h": "17:00–23:00",
+  "17h-2h": "17:00–2:00",
+  "18h-20h": "18:00–20:00",
+  "3,50 € toute la soirée": "€3.50 all evening",
+  "4 € la pils, 6 € le cocktail jusqu'à 00h": "€4 pils, €6 cocktail until midnight",
+  "4 € la pinte du dimanche au mercredi": "€4 pint, Sunday to Wednesday",
+  "4 € la pinte et le verre de vin toute la soirée": "€4 pint or glass of wine all evening",
+  "4 € la pinte à l'étage du dimanche au mercredi": "€4 pint upstairs, Sunday to Wednesday",
+  "4,50 € en terrasse toute la soirée ; 5 € jusqu'à 20h": "€4.50 on the terrace all evening; €5 until 20:00",
+  "4,70 € en semaine ; 7,70 € le week-end à partir de 00h": "€4.70 on weekdays; €7.70 at weekends from midnight",
+  "5 € la blonde jusqu'à 20h": "€5 lager until 20:00",
+  "5 € la pinte de blonde ; 3 € le verre de vin blanc ou rosé": "€5 pint of lager; €3 glass of white or rosé",
+  "5 € la pinte du lundi au jeudi jusqu'à 00h": "€5 pint, Monday to Thursday until midnight",
+  "5 € la pinte et 7 € le cocktail du jour toute la soirée": "€5 pint and €7 cocktail of the day all evening",
+  "HH jusqu'à 00h, puis Happy Night 00h-5h (sur l'app)": "Happy hour until midnight, then Happy Night midnight–5:00 (via the app)",
+  "HH prolongé jusqu'à 22h (à partir de 30 pers., sur réservation)": "Happy hour extended to 22:00 (groups of 30+, booking required)",
+  "HH prolongé à partir de 15 personnes": "Happy hour extended for groups of 15+",
+  "Happy hour (horaires à confirmer)": "Happy hour (times to be confirmed)",
+  "Happy hour jusqu'à 22h ; 5 € la blonde toute la soirée": "Happy hour until 22:00; €5 lager all evening",
+  "Happy hour jusqu'à 2h": "Happy hour until 2:00",
+  "Happy hour jusqu'à 2h (+2h sur présentation de l'app)": "Happy hour until 2:00 (2 extra hours when you show the app)",
+  "Happy hour jusqu'à minuit": "Happy hour until midnight",
+  "Happy hour prolongé jusqu'à 1h": "Happy hour extended to 1:00",
+  "Happy hour prolongé jusqu'à 23h": "Happy hour extended to 23:00",
+  "Happy hour prolongé jusqu'à 2h": "Happy hour extended to 2:00",
+  "Happy hour prolongé jusqu'à minuit": "Happy hour extended to midnight",
+  "Happy hour sur les bières jusqu'à 23h à l'intérieur": "Happy hour on beers until 23:00, indoors",
+  "Happy hour toute la nuit sur réservation": "Happy hour all night with a booking",
+  "Happy hours prolongés jusqu'à la fermeture": "Happy hour extended until closing",
+  "Jusqu'à 00h": "Until midnight",
+  "Jusqu'à 21h (3 €), puis 3,50 €": "Until 21:00 (€3), then €3.50",
+  "Jusqu'à 23h": "Until 23:00",
+  "Jusqu'à 23h (au lieu de 22h avec MGB)": "Until 23:00 (instead of 22:00 with MGB)",
+  "Jusqu'à 23h (avec MGB)": "Until 23:00 (with MGB)",
+  "MGB : 14h-00h / Le Bonbon : 16h-22h": "MGB: 14:00–midnight / Le Bonbon: 16:00–22:00",
+  "MGB : 3,50 € via l'app / Le Bonbon : 3,50 € toute la journée": "MGB: €3.50 via the app / Le Bonbon: €3.50 all day",
+  "Mardi et mercredi : happy hour jusqu'à la fermeture, 5 € pinte et cocktail": "Tuesday and Wednesday: happy hour until closing, €5 pint and cocktail",
+  "Pinte à 2,90 € (créneau non précisé)": "€2.90 pint (times not specified)",
+  "Pinte à 3,00 €": "€3.00 pint",
+  "Pinte à 3,30 € en continu": "€3.30 pint all day",
+  "Pinte à 3,50 €": "€3.50 pint",
+  "Pinte à 3,80 €": "€3.80 pint",
+  "Pinte à 3,90 €": "€3.90 pint",
+  "Pinte à 4 € de 21h à 2h (sur réservation)": "€4 pint from 21:00 to 2:00 (booking required)",
+  "Pinte à 4,00 €": "€4.00 pint",
+  "Pinte à 4,20 €": "€4.20 pint",
+  "Pinte à 4,50 €": "€4.50 pint",
+  "Pinte à 4,90 €": "€4.90 pint",
+  "Pinte à 5 € toute la soirée (hors ven/sam, sur réservation)": "€5 pint all evening (not Fri/Sat, booking required)",
+  "Pinte à 5,00 €": "€5.00 pint",
+  "Pinte à 5,50 €": "€5.50 pint",
+  "Pinte à 6,00 €": "€6.00 pint",
+  "Pinte à 6,50 €": "€6.50 pint",
+  "Pinte à 7,00 €": "€7.00 pint",
+  "Samedi : 4 € la pinte ou le verre de vin, 16h-22h": "Saturday: €4 pint or glass of wine, 16:00–22:00",
+  "Sur réservation : 7 € la pinte toute la soirée (à partir de 20h)": "With a booking: €7 pint all evening (from 20:00)",
+  "Sur réservation : HH prolongé jusqu'à 21h": "With a booking: happy hour extended to 21:00",
+  "Sur réservation : happy hour jusqu'à 22h (+1h)": "With a booking: happy hour until 22:00 (+1 hour)",
+  "Tarif étudiant 3,50 € la blonde": "Student price: €3.50 lager",
+  "Étudiants 3,00 € jusqu'à 21h": "Students: €3.00 until 21:00",
+  "Lun-jeu 11h-2h, sam 15h-2h, dim 16h-2h": "Mon–Thu 11:00–2:00, Sat 15:00–2:00, Sun 16:00–2:00",
+  "Lun-sam 15h-2h, dim 15h-00h": "Mon–Sat 15:00–2:00, Sun 15:00–midnight",
+  "Lun-ven 10h-2h, samedi 15h-2h": "Mon–Fri 10:00–2:00, Saturday 15:00–2:00",
+  "Lundi au samedi 16h-1h30": "Monday to Saturday 16:00–1:30",
+  "Lundi au samedi 7h-2h": "Monday to Saturday 7:00–2:00",
+  "Lundi au samedi 8h-2h": "Monday to Saturday 8:00–2:00",
+  "Mercredi au samedi 18h-2h (dim-mar sur privatisation)": "Wednesday to Saturday 18:00–2:00 (Sun–Tue for private hire)",
+  "Ouvert 24h/24": "Open 24/7",
+  "Tous les jours 10h-2h (jusqu'à 4h le samedi)": "Every day 10:00–2:00 (until 4:00 on Saturday)",
+  "Tous les jours 15h-2h": "Every day 15:00–2:00",
+  "Tous les jours 16h-2h (dim. à partir de 17h)": "Every day 16:00–2:00 (Sun from 17:00)",
+  "Tous les jours 17h-2h": "Every day 17:00–2:00",
+  "Tous les jours 7h-2h (dim. à partir de 8h)": "Every day 7:00–2:00 (Sun from 8:00)",
+  "Tous les jours 8h-2h": "Every day 8:00–2:00",
+  "Tous les jours 9h-2h": "Every day 9:00–2:00",
+  "Tous les jours 9h-2h (lundi à partir de 16h)": "Every day 9:00–2:00 (Monday from 16:00)",
+  "3 € jusqu'à 21h, puis 3,50 €": "€3 until 21:00, then €3.50",
+  "4,70 € en semaine ; 7,70 € le week-end après minuit": "€4.70 on weekdays; €7.70 at weekends after midnight",
+  "Créneau non précisé par la source": "Times not specified by the source",
+  "Du dimanche au mercredi": "Sunday to Wednesday",
+  "Du lundi au jeudi jusqu'à minuit": "Monday to Thursday until midnight",
+  "Début du créneau non précisé": "Start time not specified",
+  "Hors vendredi et samedi, sur réservation": "Not Friday or Saturday, booking required",
+  "Mardi et mercredi jusqu'à la fermeture": "Tuesday and Wednesday until closing",
+  "Offre limitée au samedi": "Saturday only",
+  "Prix constant, pas de créneau : toujours au tarif affiché": "Fixed price, no time slot: always the listed price",
+  "Sources divergentes : MGB 14h-00h, Le Bonbon 16h-22h. Tarif étudiant 3 € jusqu'à 22h.": "Sources differ: MGB 14:00–midnight, Le Bonbon 16:00–22:00. Student price €3 until 22:00.",
+  "Sur réservation": "Booking required",
+  "Tarif étudiant jusqu'à 21h": "Student price until 21:00",
+  "Vendredi et samedi, le HH s'arrête à 21h": "On Friday and Saturday, happy hour ends at 21:00",
+  "À l'étage, du dimanche au mercredi": "Upstairs, Sunday to Wednesday",
+  "7,50 € le litron": "€7.50 a litre",
+  "1 bière achetée = 1 offerte : revient à 2,75 € la pinte": "Buy one beer, get one free: works out at €2.75 a pint",
+  "6 € le litre en happy hour, sur réservation": "€6 a litre at happy hour, booking required",
+  "6,80 € le litre": "€6.80 a litre",
+  "7 € le litre de blonde": "€7 a litre of lager",
+  "1 pizza + 4 pintes = 20 €": "1 pizza + 4 pints = €20"
+ },
+ "lieux": {
+  "1": {
+   "notes": "Cheapest pint in the survey. Happy hour times not given by the source."
+  },
+  "2": {
+   "bon_plan": "Buy 1 beer, get 1 free (per person) or 1 beer + 1 tapas for €10",
+   "notes": "The buy-one-get-one-free offer brings the pint down to €2.75 in practice."
+  },
+  "3": {
+   "notes": "Lowest price in the MGB Paris selection."
+  },
+  "4": {
+   "bon_plan": "On the MGB app: €1 off the pint + free plate of fries or cheese board"
+  },
+  "5": {
+   "bon_plan": "€6 cocktails",
+   "notes": "Listed at €2.50 in 2025 (Topito): the price has gone up. €3.00 kept."
+  },
+  "6": {
+   "bon_plan": "Buy 5 drinks, get a free plate of fries"
+  },
+  "7": {
+   "bon_plan": "STUDENT PRICE: €3 pint of lager until 22:00",
+   "notes": "Explicit student price. Happy hour times differ between the two sources."
+  },
+  "8": {
+   "notes": "140 seats: a good fit for a BDE afterwork."
+  },
+  "9": {
+   "bon_plan": "Groups of 10+: happy hour until midnight",
+   "notes": "STUDENT PRICE at €3: one of the best options in the survey."
+  },
+  "10": {
+   "bon_plan": "Buy 5 drinks, get a free plate of fries"
+  },
+  "11": {
+   "bon_plan": "With a booking: burger + fries + pint for €12",
+   "notes": "OUTSIDE PARIS (Montreuil, 93). Keep or remove depending on the scope."
+  },
+  "12": {
+   "notes": "Games bar, Gare de Lyon."
+  },
+  "13": {
+   "bon_plan": "With a booking: €6 litre of beer at happy hour",
+   "notes": "400 seats: the largest capacity in the survey."
+  },
+  "14": {
+   "bon_plan": "Free plate of fries per MGB table"
+  },
+  "15": {
+   "bon_plan": "Free plate of fries per MGB table"
+  },
+  "16": {
+   "bon_plan": "€3.30 pint when you show the app before 2:00",
+   "notes": "300 seats + DJ: a strong candidate for a BDE party."
+  },
+  "17": {
+   "bon_plan": "€6.80 litre of beer",
+   "notes": "300 seats."
+  },
+  "18": {
+   "bon_plan": "Margherita pizza + 4 pints = €20; mixed board + bottle of wine = €26",
+   "notes": "One of the longest happy hours in Paris."
+  },
+  "19": {
+   "bon_plan": "Metre of shots for €10 instead of €15",
+   "notes": "ADDRESS CONFLICT: MGB says 38 rue Descartes, Le Bonbon says 40. To be checked on site."
+  },
+  "20": {
+   "bon_plan": "Buy 4 drinks, get a free plate of fries"
+  },
+  "21": {
+   "bon_plan": "4 pints = free plate of fries"
+  },
+  "22": {
+   "bon_plan": "On the app: happy hour extended to 1:00 + margherita pizza + pint for €11.50"
+  },
+  "23": {
+   "bon_plan": "€5 double Ricard",
+   "notes": "Explicit student price."
+  },
+  "24": {
+   "bon_plan": "Free shot for bookings of 4 or more"
+  },
+  "25": {
+   "bon_plan": "€5 Stella; free fries from 3 drinks; 8 drinks = free charcuterie",
+   "notes": "CONFLICT: MGB gives €4.00 as the base price, Le Bonbon €3.50. Open until 4:00 on Saturday."
+  },
+  "26": {
+   "bon_plan": "Buy 4 drinks, get a free plate of fries"
+  },
+  "27": {
+   "bon_plan": "2 pints + saucisson = €15",
+   "notes": "Rare: a €3.50 spot in the Marais."
+  },
+  "28": {
+   "bon_plan": "Buy 3 pints, get a free plate of fries",
+   "notes": "Very short happy hour (2 hours) but a rare, affordable spot in the 6th."
+  },
+  "29": {
+   "bon_plan": "With a booking: 2 free plates of fries (10+ people), 4 (20+ people)",
+   "notes": "13th, welcomes large groups. Relevant for the campus."
+  },
+  "30": {
+   "notes": "Latin Quarter, facing the Seine. Close to Jussieu."
+  },
+  "34": {
+   "bon_plan": "4 drinks = free fries; buy 10 shots, get 10 free; €7 litre of lager",
+   "notes": "Bookings only via MisterGoodBeer."
+  },
+  "35": {
+   "bon_plan": "Tapas",
+   "notes": "Tagged \"student\" by MGB."
+  },
+  "36": {
+   "bon_plan": "€5 croque-monsieur and hot dogs",
+   "notes": "The most games of any bar in the survey."
+  },
+  "37": {
+   "bon_plan": "4 drinks = free plate of homemade fries"
+  },
+  "38": {
+   "bon_plan": "€7.50 a litre; 5 drinks = free plate of fries",
+   "notes": "MisterGoodBeer partner. Cheapest in the 1st."
+  },
+  "40": {
+   "bon_plan": "With a booking: happy hour until 2:00"
+  },
+  "41": {
+   "bon_plan": "6 pints of 1664 + plate of fries = €30; board + bottle of wine = €28",
+   "notes": "Not to be confused with Le Bercail (144 rue Oberkampf, 11th)."
+  },
+  "43": {
+   "bon_plan": "With a booking: €3.90 pils, €6 cocktail until midnight, 5 drinks = free cheese"
+  },
+  "44": {
+   "notes": "Terrace with a view of the Eiffel Tower."
+  },
+  "45": {
+   "notes": "Community listing: prices to be confirmed. Rue Descartes = a cluster of student bars."
+  },
+  "46": {
+   "bon_plan": "Pizza deal"
+  },
+  "47": {
+   "notes": "Community listing: prices to be confirmed on site."
+  },
+  "48": {
+   "bon_plan": "€5 cocktails; €3.50 glasses of wine",
+   "notes": "Two locations (13th and 18th). This one is closest to campus."
+  },
+  "49": {
+   "bon_plan": "€5 cocktails; €3.50 glasses of wine"
+  },
+  "51": {
+   "bon_plan": "1 free shot per person"
+  },
+  "52": {
+   "bon_plan": "5 drinks = free plate of fries"
+  },
+  "54": {
+   "notes": "€4 offer on Saturdays only."
+  },
+  "55": {
+   "bon_plan": "With a booking: happy hour all night on cocktails"
+  },
+  "56": {
+   "bon_plan": "With a booking: happy hour all evening",
+   "notes": "Rare: low price kept late (21:00–2:00)."
+  },
+  "57": {
+   "bon_plan": "5 drinks = free cheese plate"
+  },
+  "59": {
+   "notes": "Hidden indoor terrace."
+  },
+  "62": {
+   "notes": "13th, close to campus. 200 seats."
+  },
+  "63": {
+   "bon_plan": "Sun–Wed: board + 2 beers = €14",
+   "notes": "Lots of games."
+  },
+  "64": {
+   "notes": "A stone's throw from the Sorbonne."
+  },
+  "65": {
+   "notes": "SAME ADDRESS as Liam's Bar (21 bd de Bonne Nouvelle). Two separate MGB listings: either two venues in the same building or a duplicate. To be settled on site."
+  },
+  "67": {
+   "notes": "Breton bar."
+  },
+  "68": {
+   "bon_plan": "Buy 4 drinks, get a free plate of fries; €3 Ricard"
+  },
+  "69": {
+   "notes": "220 seats."
+  },
+  "71": {
+   "bon_plan": "Free plate of fries for 4 drinks"
+  },
+  "72": {
+   "bon_plan": "€3.50 glass of wine"
+  },
+  "73": {
+   "bon_plan": "Free shot for 4 drinks"
+  },
+  "74": {
+   "bon_plan": "Buy 10 shots, get 5 free; student burger"
+  },
+  "78": {
+   "notes": "Corsican products."
+  },
+  "79": {
+   "notes": "Karaoke + arcade in the 5th, close to the universities."
+  },
+  "81": {
+   "notes": "SAME ADDRESS as Le Grand B (21 bd de Bonne Nouvelle). See the note on that listing."
+  },
+  "82": {
+   "bon_plan": "Free tapenade; homemade limoncello; €3.50 popcorn shot"
+  },
+  "84": {
+   "bon_plan": "With a booking: happy hour all night; entry + 1 drink = €10 instead of €20; free entry Wednesday and Thursday",
+   "notes": "450 seats, free entry on weekdays: the best party option in the survey."
+  },
+  "86": {
+   "bon_plan": "Via MGB: 1 free shot or 1 double cocktail (spin the wheel)",
+   "notes": "Weekend surcharge after midnight (+€3)."
+  },
+  "87": {
+   "bon_plan": "Margherita pizza + 1 pint = €11.50"
+  },
+  "90": {
+   "notes": "Open 24/7: handy at the end of the night."
+  },
+  "93": {
+   "bon_plan": "1 free shot per person who books"
+  },
+  "95": {
+   "notes": "Two issues: MGB places it in the 17th although the address is in the 18th, and it is the SAME ADDRESS as The Wrong Side. Probably two rooms of the same venue."
+  },
+  "98": {
+   "bon_plan": "Free appetiser with a booking"
+  },
+  "100": {
+   "notes": "Wines from small producers."
+  },
+  "102": {
+   "notes": "Guinness."
+  },
+  "103": {
+   "notes": "Basque food."
+  },
+  "104": {
+   "bon_plan": "€5 Club-Mate",
+   "notes": "350 seats and the most games: another option for a big party."
+  },
+  "106": {
+   "notes": "300 seats, dancing."
+  },
+  "107": {
+   "bon_plan": "Buy 10 shots, get 5 free"
+  },
+  "114": {
+   "bon_plan": "Groups under 20: free shot of rhum arrangé after 1:00; groups of 20+: round of shots + 2 free tapas boards",
+   "notes": "Group offer for 20+ people, interesting for the BDE."
+  },
+  "118": {
+   "bon_plan": "Fries deal"
+  },
+  "119": {
+   "bon_plan": "With an MGB booking: €11 pizza + 1 pint of lager (24/7)"
+  },
+  "123": {
+   "notes": "500 seats: the largest capacity in the whole database."
+  },
+  "125": {
+   "notes": "SAME ADDRESS as Be-Jazzy (12 av. de la Porte de Montmartre). Probably two rooms of the same venue. To be settled before placing two markers on the same spot."
+  },
+  "127": {
+   "bon_plan": "Min. 20 people: champagne or 20 shots with a cocktail bowl"
+  },
+  "128": {
+   "bon_plan": "50 cocktails on the menu"
+  },
+  "129": {
+   "bon_plan": "4 drinks = free fries or nachos (Sun–Thu)"
+  },
+  "135": {
+   "bon_plan": "4 drinks = free plate of fries"
+  },
+  "137": {
+   "bon_plan": "1 pint + 1 bruschetta = €10; bottle of wine + unlimited pinsa = €32",
+   "notes": "Not to be confused with L'Astrolabe 18 (230 rue Championnet, 18th)."
+  },
+  "138": {
+   "bon_plan": "Buy 3 pints, get a free plate of fries",
+   "notes": "Pricey beer, but cheap food."
+  },
+  "139": {
+   "bon_plan": "Buy 20 shots, get 6 free; 50 cocktails"
+  },
+  "141": {
+   "bon_plan": "Groups under 20: free shot of rhum arrangé after 1:00; groups of 20+: round of shots + 2 free tapas boards",
+   "notes": "Above the \"cheap\" threshold. Kept for the group offer."
+  },
+  "142": {
+   "notes": "Community listing + high prices."
+  },
+  "144": {
+   "notes": "MGB places it in the 2nd but the address is 75009. To be settled."
+  },
+  "145": {
+   "notes": "Dedicated games bar."
+  },
+  "147": {
+   "notes": "Above the \"cheap\" threshold."
+  },
+  "148": {
+   "notes": "The 8th is expensive: the only group offer in the area."
+  },
+  "149": {
+   "notes": "Community listing + highest price."
+  },
+  "151": {
+   "concept": "Karaoke, retro games and over 300 board games",
+   "bon_plan": "Packages from €3 per person",
+   "notes": "Karaoke + retro games + over 300 board games. Entry from €3 per person: the most affordable of the unusual bars. Worth exploring for the BDE."
+  },
+  "152": {
+   "concept": "A bar dedicated to shuffleboard",
+   "bon_plan": "Packages from €10 per person",
+   "notes": "A bar dedicated to shuffleboard. Pay per lane."
+  },
+  "153": {
+   "concept": "Connected electronic darts and craft beers",
+   "bon_plan": "Packages from €14 per person",
+   "notes": "Connected darts + craft beers. Pay per lane."
+  },
+  "154": {
+   "concept": "Mini-golf simulators and cocktails",
+   "bon_plan": "Packages from €20 per person",
+   "notes": "Mini-golf simulators + cocktails. Paid format."
+  },
+  "155": {
+   "concept": "Rage room: smash objects with a sledgehammer",
+   "bon_plan": "Packages from €25 per person",
+   "notes": "Rage room: you smash objects. Paid format."
+  },
+  "156": {
+   "concept": "A bar made entirely of ice, at -20 °C, parka provided",
+   "notes": "€25 for a 25-minute session, drinks included. Short, structured format: works better as one stop on a night out than as a whole evening."
+  },
+  "157": {
+   "concept": "Immersive alchemy-themed bar with puzzles to solve",
+   "bon_plan": "€39 per person (2 hours, 3 cocktails)",
+   "notes": "Immersive magic-themed bar, puzzles to solve. Paid format."
+  },
+  "158": {
+   "concept": "Immersive 1960s prison experience, with puzzles",
+   "bon_plan": "Packages from €39.50 per person",
+   "notes": "Immersive 1960s prison experience, with puzzles. Paid format."
+  },
+  "159": {
+   "concept": "Amazon jungle decor, rum cocktails",
+   "notes": "Rue de Lappe, Bastille's bar street: three venues from the database are already there."
+  },
+  "160": {
+   "concept": "1,000 m² of craft beer in a 90s pop setting",
+   "notes": "1,000 m²: one of the largest capacities in the survey, worth checking for an event."
+  },
+  "161": {
+   "concept": "Indoor pétanque courts you can book",
+   "notes": "Courts can be booked. Another pétanque option, more central."
+  },
+  "162": {
+   "concept": "Provençal bistro with over 80 pastis on the menu"
+  },
+  "163": {
+   "concept": "Baroque decor, open mic and an eclectic music line-up",
+   "notes": "Open mic: an interesting format if the BDE wants students to perform."
+  },
+  "164": {
+   "concept": "Polynesian tiki bar, a cocktail landmark",
+   "notes": "Polynesian tiki bar, a cocktail landmark. Cocktails €12–16: beyond a student budget, listed for the unusual selection only."
+  },
+  "165": {
+   "concept": "A bar devoted to ping-pong, tables free to use or bookable",
+   "notes": "Ideal format for a BDE tournament. Tables rented by the hour."
+  },
+  "166": {
+   "concept": "Mexican bar with a pétanque court in the basement",
+   "notes": "Basement pétanque + Mexican food."
+  },
+  "167": {
+   "concept": "Over 200 beers from around the world and beer pong tables",
+   "notes": "In the 5th, next to Jussieu: one of the unusual bars closest to campus."
+  },
+  "168": {
+   "bon_plan": "Extended happy hour for groups of 15 or more",
+   "notes": "THE wrestling bar in Paris: a real ring, matches by pro wrestlers. In the 5th, 10 minutes from campus. Drink prices not published, ask on site."
+  },
+  "169": {
+   "concept": "Role-playing and fantasy tavern",
+   "notes": "Role-playing / fantasy tavern. Drinks listed at €6–12. Prices to be confirmed."
+  },
+  "170": {
+   "concept": "Bohemian vibe at the foot of La Machine du Moulin Rouge, creative workshops"
+  },
+  "171": {
+   "concept": "Bar and bubble tea lounge",
+   "notes": "Bubble tea: the second venue in the survey that genuinely works without alcohol.",
+   "note_sans_alcool": "Bubble tea lounge: alcohol-free by nature"
+  },
+  "172": {
+   "concept": "Cat bar: around ten cats roaming the room",
+   "notes": "Booking usually required, limited slots. Works very well without alcohol.",
+   "note_sans_alcool": "Cat bar: you come for the cats, not the drinks"
+  },
+  "173": {
+   "concept": "Over 100 bottled beers and a chicken-based menu"
+  },
+  "174": {
+   "concept": "Pig-themed local cocktails, disco nights"
+  },
+  "175": {
+   "concept": "Sci-fi, manga and fantasy bar",
+   "notes": "Sci-fi/fantasy bar, a Parisian geek institution. Drinks listed at €6–15. Prices to be confirmed."
+  },
+  "176": {
+   "concept": "Hip-hop and street art vibe, beer pong tables"
+  },
+  "177": {
+   "concept": "Self-service beer taps right at your table",
+   "notes": "You pay per centilitre poured. Good for groups: no more queuing at the bar."
+  },
+  "178": {
+   "concept": "Bar hidden behind a laundromat front",
+   "notes": "One of the best-known speakeasies in Paris. Small capacity, booking recommended."
+  },
+  "179": {
+   "concept": "Cocktails tailored to your star sign"
+  },
+  "180": {
+   "concept": "Retro 80s bar, pop culture and colourful cocktails",
+   "notes": "VHS decor and 80s pop culture."
+  },
+  "181": {
+   "concept": "Esports bar, PC gaming and live competitions",
+   "notes": "Esports bar with PC gaming and live broadcasts. Drinks listed at €7–12."
+  },
+  "182": {
+   "concept": "Retrogaming, consoles from the Super Nintendo to the PS5",
+   "notes": "Retrogaming, consoles from the Super Nintendo to the PS5. Beer listed at €7.50. Prices to be confirmed."
+  },
+  "183": {
+   "concept": "Beer prices move live like a stock market, shown on screens",
+   "notes": "A must for a finance-minded BDE: prices rise and fall with what the room orders, so you buy at the bottom. An obvious theme night for the IAE. Floor and ceiling prices not published, ask on site."
+  },
+  "184": {
+   "concept": "Giant indoor pétanque court, plus table football and pinball",
+   "notes": "Covered pétanque: works all year round, unlike outdoor courts."
+  },
+  "185": {
+   "concept": "Mechanical rodeo: a bull to ride in the middle of the bar",
+   "notes": "In a listed covered arcade. A very photogenic concept, handy for the BDE's social media."
+  },
+  "186": {
+   "concept": "Indoor mini-golf, with an alcohol-free cocktail menu",
+   "notes": "The only venue in the survey to highlight an ALCOHOL-FREE menu. One to remember for an event open to everyone.",
+   "note_sans_alcool": "ALCOHOL-FREE cocktail menu highlighted by the venue"
+  },
+  "187": {
+   "concept": "Over 500 different shooters on the menu",
+   "notes": "A menu of 500 shooters. Mind the message: handle with care for a BDE."
+  },
+  "188": {
+   "concept": "Retro 80s–90s arcade and 50 draught beers",
+   "notes": "Retro 80s–90s arcade + 50 draught beers. Prices to be confirmed."
+  },
+  "189": {
+   "concept": "Open-air guinguette in the Buttes-Chaumont park, fairy lights and dancing",
+   "notes": "In the Buttes-Chaumont. Very popular in fine weather, often a queue."
+  },
+  "190": {
+   "concept": "Glowing tree in the middle of the room, potion-style cocktails",
+   "notes": "Very visual. Bastille, easy to reach."
+  },
+  "191": {
+   "concept": "Cocktail and food pairings, 150 spirits on the menu",
+   "notes": "In the 5th, close to campus."
+  },
+  "192": {
+   "concept": "Bouldering gym with a proper bar and concerts",
+   "notes": "Climbing + bar + concerts."
+  },
+  "193": {
+   "concept": "Indoor artificial surf wave",
+   "notes": "Indoor artificial surf wave + bar. Prices not published."
+  }
+ }
+}

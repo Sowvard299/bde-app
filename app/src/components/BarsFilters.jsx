@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { GROUPES_FILTRES, TYPES } from '../lib/bars'
+import { tr } from '../lib/langue'
 
 const SEUILS_PINTE = [3, 4, 5]
 
@@ -29,7 +30,7 @@ function BoutonType({ type, actif, compte, onToggle }) {
       />
       <span className="min-w-0">
         <span className="block font-display text-base uppercase leading-none sm:text-lg">{t.libelle}</span>
-        <span className="mt-1 block text-[11px] text-fg-muted">{compte} adresses</span>
+        <span className="mt-1 block text-[11px] text-fg-muted">{compte} {tr('adresses', 'places')}</span>
       </span>
     </button>
   )
@@ -126,29 +127,32 @@ export default function BarsFilters({
         type="search"
         value={filtres.q}
         onChange={(e) => maj({ q: e.target.value })}
-        placeholder="Nom, rue ou station de métro"
-        aria-label="Rechercher un bar"
+        placeholder={tr('Nom, rue ou station de métro', 'Name, street or metro station')}
+        aria-label={tr('Rechercher un bar', 'Search for a bar')}
         className="field"
       />
 
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         <Puce
-          label="Meilleur prix maintenant"
-          titre="Happy hour en cours, plus les bars dont le prix ne bouge jamais"
+          label={tr('Meilleur prix maintenant', 'Best price now')}
+          titre={tr(
+            'Happy hour en cours, plus les bars dont le prix ne bouge jamais',
+            'Happy hour on now, plus bars whose price never changes'
+          )}
           actif={filtres.meilleurPrix}
           onClick={() => maj({ meilleurPrix: !filtres.meilleurPrix })}
         />
         {SEUILS_PINTE.map((seuil) => (
           <Puce
             key={seuil}
-            label={`Pinte ≤ ${seuil} €`}
+            label={tr(`Pinte ≤ ${seuil} €`, `Pint ≤ €${seuil}`)}
             actif={filtres.maxPinte === seuil}
             onClick={() => maj({ maxPinte: filtres.maxPinte === seuil ? null : seuil })}
           />
         ))}
         <Puce
-          label={etatPosition === 'attente' ? 'Localisation' : 'Autour de moi'}
-          titre="Trier par distance depuis votre position"
+          label={etatPosition === 'attente' ? tr('Localisation', 'Locating') : tr('Autour de moi', 'Near me')}
+          titre={tr('Trier par distance depuis votre position', 'Sort by distance from your location')}
           actif={filtres.tri === 'distance' && Boolean(position)}
           onClick={() => {
             if (position) {
@@ -162,13 +166,16 @@ export default function BarsFilters({
 
       {etatPosition === 'refuse' && (
         <p className="text-xs text-fg-subtle">
-          Position refusée. Autorisez la localisation dans le navigateur pour trier par distance.
+          {tr(
+            'Position refusée. Autorisez la localisation dans le navigateur pour trier par distance.',
+            'Location denied. Allow location access in your browser to sort by distance.'
+          )}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="label text-fg-muted">
-          {nbResultats} {nbResultats > 1 ? 'adresses' : 'adresse'}
+          {nbResultats} {nbResultats > 1 ? tr('adresses', 'places') : tr('adresse', 'place')}
         </p>
 
         <div className="flex items-center gap-2">
@@ -178,7 +185,7 @@ export default function BarsFilters({
               onClick={onReinitialiser}
               className="label px-2 py-1.5 underline underline-offset-2 transition hover:bg-accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Tout effacer
+              {tr('Tout effacer', 'Clear all')}
             </button>
           )}
           <button
@@ -187,7 +194,7 @@ export default function BarsFilters({
             aria-expanded={ouvert}
             className="label border-2 border-ink bg-white px-3 py-1.5 transition hover:bg-accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {ouvert ? 'Moins de filtres' : 'Plus de filtres'}
+            {ouvert ? tr('Moins de filtres', 'Fewer filters') : tr('Plus de filtres', 'More filters')}
             {nbFiltresActifs > 0 && (
               <span className="ml-1.5 bg-ink px-1.5 py-0.5 text-[10px] text-white">
                 {nbFiltresActifs}
@@ -201,13 +208,13 @@ export default function BarsFilters({
         <div className="flex flex-col gap-5 border-2 border-ink bg-surface p-4">
           <div className="flex flex-wrap gap-4">
             <label className="label flex flex-col gap-1.5 text-fg-muted">
-              Arrondissement
+              {tr('Arrondissement', 'District')}
               <select
                 value={filtres.arrondissement ?? ''}
                 onChange={(e) => maj({ arrondissement: e.target.value || null })}
                 className="border-2 border-ink bg-white px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <option value="">Tous</option>
+                <option value="">{tr('Tous', 'All')}</option>
                 {comptes.arrondissements.map((a) => (
                   <option key={a} value={a}>
                     {a}
@@ -217,16 +224,16 @@ export default function BarsFilters({
             </label>
 
             <label className="label flex flex-col gap-1.5 text-fg-muted">
-              Trier par
+              {tr('Trier par', 'Sort by')}
               <select
                 value={filtres.tri}
                 onChange={(e) => maj({ tri: e.target.value })}
                 className="border-2 border-ink bg-white px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <option value="prix">Prix croissant</option>
-                <option value="nom">Nom</option>
+                <option value="prix">{tr('Prix croissant', 'Price, low to high')}</option>
+                <option value="nom">{tr('Nom', 'Name')}</option>
                 <option value="distance" disabled={!position}>
-                  Distance{position ? '' : ' (position requise)'}
+                  Distance{position ? '' : tr(' (position requise)', ' (location needed)')}
                 </option>
               </select>
             </label>

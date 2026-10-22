@@ -9,6 +9,7 @@ import { metaBarsPage } from '../lib/seo'
 import { useSeoDonnees } from '../hooks/useSeo'
 import ChiffresCles from '../components/ChiffresCles'
 import QuestionsFrequentes from '../components/QuestionsFrequentes'
+import { tr } from '../lib/langue'
 
 // Un lien par arrondissement : pour qui cherche « bar pas cher Paris 11e »,
 // et pour que Google découvre les pages d'arrondissement et de bar.
@@ -17,7 +18,7 @@ function ParArrondissement({ donnees }) {
   const groupes = indexBars(donnees.lieux).arrondissements.filter((a) => a.aSaPage)
   return (
     <section className="mt-14 border-t-2 border-ink pt-8">
-      <h2 className="label text-[12px]">Bars par arrondissement</h2>
+      <h2 className="label text-[12px]">{tr('Bars par arrondissement', 'Bars by district')}</h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {groupes.map((a) => (
           <li key={a.slug}>
@@ -44,7 +45,10 @@ export default function BarsPage() {
     <main className="mx-auto w-full max-w-[1400px] px-5 pb-16 lg:px-10 lg:pb-24">
       <PageHeader
         title="Bars"
-        intro="Les bars les moins chers de Paris et ceux qui valent le détour pour ce qu'on y fait. Carte, filtres par arrondissement, prix et happy hour."
+        intro={tr(
+          "Les bars les moins chers de Paris et ceux qui valent le détour pour ce qu'on y fait. Carte, filtres par arrondissement, prix et happy hour.",
+          'The cheapest bars in Paris and the ones worth a trip for what you can do there. Map, filters by district, prices and happy hours.'
+        )}
       />
       <div className="pt-6 lg:pt-8">
         <BarsContent />

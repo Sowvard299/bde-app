@@ -33,7 +33,7 @@ export async function fetchPastEvents(limite = 30) {
   try {
     const { data, error } = await supabase
       .from('events')
-      .select('id, title, starts_at, location_name')
+      .select('id, title, title_en, starts_at, location_name')
       .eq('is_published', true)
       .lt('starts_at', new Date().toISOString())
       .order('starts_at', { ascending: false })

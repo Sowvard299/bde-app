@@ -11,6 +11,7 @@ import { fetchUpcomingEvents } from '../lib/events'
 import { fetchPartners } from '../lib/partners'
 import { isLogoFile } from '../lib/media'
 import { SERIES } from '../lib/series'
+import { tr } from '../lib/langue'
 
 function LienSection({ to, children }) {
   return (
@@ -56,7 +57,7 @@ export default function AccueilPage() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-16 lg:gap-28 lg:px-10 lg:pt-24">
         {aVenir.length > 0 && (
           <Reveal as="section">
-            <SectionHeading title="À venir" action={<LienSection to="/evenements">Agenda complet</LienSection>} />
+            <SectionHeading title={tr('À venir', 'Coming up')} action={<LienSection to="/evenements">{tr('Agenda complet', 'Full calendar')}</LienSection>} />
             <ol>
               {aVenir.map((evenement) => (
                 <EventRow key={evenement.id} event={evenement} />
@@ -66,14 +67,14 @@ export default function AccueilPage() {
         )}
 
         <Reveal as="section">
-          <SectionHeading title="Chaque mois" />
+          <SectionHeading title={tr('Chaque mois', 'Every month')} />
           <div className="mt-8">
             <MonthlyActivities />
           </div>
         </Reveal>
 
         <Reveal as="section">
-          <SectionHeading title="L'année" />
+          <SectionHeading title={tr("L'année", 'The year')} />
           <div className="mt-8">
             <AnnualMilestones />
           </div>
@@ -81,10 +82,12 @@ export default function AccueilPage() {
 
         {partenaires.length > 0 && (
           <Reveal as="section">
-            <SectionHeading title="Partenaires" action={<LienSection to="/partenaires">Tous</LienSection>} />
+            <SectionHeading title={tr('Partenaires', 'Partners')} action={<LienSection to="/partenaires">{tr('Tous', 'All')}</LienSection>} />
             <p className="mt-5 max-w-xl text-fg-muted">
-              Des réductions négociées par le BDE pour les étudiants de l'IAE, sur présentation de la
-              carte étudiante.
+              {tr(
+                "Des réductions négociées par le BDE pour les étudiants de l'IAE, sur présentation de la carte étudiante.",
+                'Discounts negotiated by the BDE for IAE students: just show your student card.'
+              )}
             </p>
             <ul className="mt-8 grid grid-cols-3 border-l-2 border-t-2 border-ink sm:grid-cols-4 lg:grid-cols-6">
               {partenaires.slice(0, 12).map((p) => (

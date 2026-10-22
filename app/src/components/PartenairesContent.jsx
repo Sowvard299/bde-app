@@ -5,6 +5,7 @@ import PartnerSpotlight from './PartnerSpotlight'
 import CategoryChips from './CategoryChips'
 import PartnersMap from './PartnersMap'
 import ViewToggle from './ViewToggle'
+import { champ, tr } from '../lib/langue'
 
 // Plusieurs cartes partagent une ligne ici : un délai croissant sans
 // limite ferait arriver la dixième carte visiblement après les trois
@@ -56,7 +57,7 @@ export default function PartenairesContent() {
       const matchesSearch =
         query === '' ||
         partner.name.toLowerCase().includes(query) ||
-        partner.benefit.toLowerCase().includes(query)
+        champ(partner, 'benefit').toLowerCase().includes(query)
       return matchesCategory && matchesSearch
     })
   }, [partners, search, activeSlug])
@@ -91,8 +92,8 @@ export default function PartenairesContent() {
     <div className="flex flex-col gap-8 pt-6 lg:pt-8">
       <ViewToggle
         options={[
-          { value: 'liste', label: 'Liste' },
-          { value: 'carte', label: 'Carte' },
+          { value: 'liste', label: tr('Liste', 'List') },
+          { value: 'carte', label: tr('Carte', 'Map') },
         ]}
         value={view}
         onChange={setView}
@@ -102,12 +103,12 @@ export default function PartenairesContent() {
 
       <div className="flex flex-col gap-4">
         <label className="block lg:max-w-sm">
-          <span className="sr-only">Rechercher un partenaire</span>
+          <span className="sr-only">{tr('Rechercher un partenaire', 'Search partners')}</span>
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Rechercher un partenaire"
+            placeholder={tr('Rechercher un partenaire', 'Search partners')}
             className="field"
           />
         </label>
@@ -117,22 +118,22 @@ export default function PartenairesContent() {
         )}
       </div>
 
-      {error && <p className="alert">Impossible de charger les partenaires. Réessayez plus tard.</p>}
+      {error && <p className="alert">{tr('Impossible de charger les partenaires. Réessayez plus tard.', 'Partners could not be loaded. Please try again later.')}</p>}
 
-      {!error && partners === null && <p className="label text-fg-subtle">Chargement</p>}
+      {!error && partners === null && <p className="label text-fg-subtle">{tr('Chargement', 'Loading')}</p>}
 
       {!error && partners !== null && filtered.length === 0 && view === 'liste' && (
         <p className="border-2 border-dashed border-ink px-4 py-8 text-center text-fg-muted">
           {partners.length === 0
-            ? 'Aucun partenaire pour le moment.'
-            : 'Aucun partenaire ne correspond à cette recherche.'}
+            ? tr('Aucun partenaire pour le moment.', 'No partners yet.')
+            : tr('Aucun partenaire ne correspond à cette recherche.', 'No partner matches this search.')}
         </p>
       )}
 
       {!error && filtered.length > 0 && view === 'liste' && (
         <div className="flex flex-col gap-14">
           {partenaires.length > 0 && (
-            <Groupe titre={vitrineVisible ? 'Autres partenaires' : 'Partenaires'} nombre={partenaires.length}>
+            <Groupe titre={vitrineVisible ? tr('Autres partenaires', 'Other partners') : tr('Partenaires', 'Partners')} nombre={partenaires.length}>
               {partenaires.map((partner, index) => (
                 <PartnerRow key={partner.id} partner={partner} delay={revealDelay(index)} />
               ))}
@@ -140,7 +141,7 @@ export default function PartenairesContent() {
           )}
 
           {bonsPlans.length > 0 && (
-            <Groupe titre="Bons plans" nombre={bonsPlans.length}>
+            <Groupe titre={tr('Bons plans', 'Good deals')} nombre={bonsPlans.length}>
               {bonsPlans.map((partner, index) => (
                 <PartnerRow key={partner.id} partner={partner} delay={revealDelay(index)} />
               ))}

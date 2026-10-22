@@ -1,11 +1,14 @@
+import { tr } from '../lib/langue'
+import { libelleCategorie } from '../lib/partners'
+
 export default function CategoryChips({ categories, activeSlug, onSelect }) {
   return (
-    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label="Filtrer par catégorie">
-      <Chip label="Toutes" active={activeSlug === null} onClick={() => onSelect(null)} />
+    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={tr('Filtrer par catégorie', 'Filter by category')}>
+      <Chip label={tr('Toutes', 'All')} active={activeSlug === null} onClick={() => onSelect(null)} />
       {categories.map((category) => (
         <Chip
           key={category.id}
-          label={category.name}
+          label={libelleCategorie(category)}
           active={activeSlug === category.slug}
           onClick={() => onSelect(category.slug)}
         />

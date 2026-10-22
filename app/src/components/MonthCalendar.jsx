@@ -1,7 +1,7 @@
 import { SERIES } from '../lib/series'
+import { locale, tr } from '../lib/langue'
 
-const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
-const MOIS_ANNEE = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
+const JOURS = [['Lun', 'Mon'], ['Mar', 'Tue'], ['Mer', 'Wed'], ['Jeu', 'Thu'], ['Ven', 'Fri'], ['Sam', 'Sat'], ['Dim', 'Sun']]
 
 function grille(annee, mois) {
   // mois de 0 à 11
@@ -37,16 +37,16 @@ export default function MonthCalendar({ year, month, eventDays, selectedDay, tod
         <button
           type="button"
           onClick={() => onChangeMonth(-1)}
-          aria-label="Mois précédent"
+          aria-label={tr('Mois précédent', 'Previous month')}
           className="flex h-10 w-10 items-center justify-center border-2 border-ink text-lg transition hover:bg-accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           ←
         </button>
-        <span className="masthead text-3xl">{MOIS_ANNEE.format(new Date(year, month, 1))}</span>
+        <span className="masthead text-3xl">{new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' }).format(new Date(year, month, 1))}</span>
         <button
           type="button"
           onClick={() => onChangeMonth(1)}
-          aria-label="Mois suivant"
+          aria-label={tr('Mois suivant', 'Next month')}
           className="flex h-10 w-10 items-center justify-center border-2 border-ink text-lg transition hover:bg-accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           →
@@ -56,10 +56,10 @@ export default function MonthCalendar({ year, month, eventDays, selectedDay, tod
       <div className="grid grid-cols-7 border-l-2 border-t-2 border-ink">
         {JOURS.map((jour) => (
           <span
-            key={jour}
+            key={jour[0]}
             className="label border-b-2 border-r-2 border-ink bg-surface py-2 text-center text-[10px]"
           >
-            {jour}
+            {tr(jour[0], jour[1])}
           </span>
         ))}
 
@@ -96,7 +96,7 @@ export default function MonthCalendar({ year, month, eventDays, selectedDay, tod
               )}
               {aujourdhui && (
                 <span className="label absolute bottom-1 left-1.5 text-[8.5px] text-accent lg:left-2">
-                  Auj.
+                  {tr('Auj.', 'Today')}
                 </span>
               )}
             </button>
@@ -104,7 +104,7 @@ export default function MonthCalendar({ year, month, eventDays, selectedDay, tod
         })}
       </div>
 
-      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Légende">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label={tr('Légende', 'Legend')}>
         {Object.values(SERIES).map((serie) => (
           <li key={serie.label} className="label flex items-center gap-2 text-[11px]">
             <span
