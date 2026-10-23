@@ -1,6 +1,6 @@
 import { getParisDateParts } from '../lib/formatDate'
 import EventRow from './EventRow'
-
+import { locale } from '../lib/langue'
 
 function parMois(evenements) {
   const groupes = []
