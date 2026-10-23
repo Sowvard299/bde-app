@@ -393,6 +393,7 @@ function article(a) {
 <h1>${e(a.titre.fr)}</h1>
 <p><strong>${e(a.chapo.fr)}</strong></p>
 <p class="m">Mis à jour le ${e(a.modifie ?? a.publie)}</p>
+${a.essentiel ? `<h2>L'essentiel</h2><ul>${a.essentiel.fr.map((x) => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
 ${texteArticle(a.corps.fr)}
 ${a.sources?.length ? `<h2>Sources</h2><ul>${a.sources.map((s) => `<li><a href="${e(s.url)}" rel="noopener">${e(s.nom)}</a></li>`).join('')}</ul>` : ''}
 ${autres.length ? `<h2>À lire aussi</h2><ul>${autres.map((x) => `<li><a href="/articles/${e(x.slug)}">${e(x.titre.fr)}</a></li>`).join('')}</ul>` : ''}`)

@@ -92,13 +92,43 @@ function enLigne(texte) {
   return morceaux
 }
 
-export default function RichText({ text, className = '' }) {
+// Identifiant d'ancre d'un intertitre : « Signaler à l'université » donne
+// « signaler-a-l-universite ».
+export function ancre(texte) {
+  return texte
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+// Les intertitres d'un texte, pour un sommaire.
+export function intertitres(text) {
+  return text ? blocsDepuis(text).filter((b) => b.type === 'titre').map((b) => b.texte) : []
+}
+
+// `article` : intertitres en grand, avec une ancre, pour les longs textes
+// qu'on parcourt plus qu'on ne lit d'une traite.
+export default function RichText({ text, className = '', article = false }) {
   if (!text) return null
   const blocs = blocsDepuis(text)
 
   return (
     <div className={`flex flex-col gap-4 ${className}`}>
       {blocs.map((bloc, index) => {
+        if (bloc.type === 'titre' && article) {
+          return (
+            <h2
+              key={index}
+              id={ancre(bloc.texte)}
+              className="mt-8 scroll-mt-24 border-t-2 border-ink pt-4 font-display text-2xl uppercase leading-[0.95] text-ink first:mt-0 lg:text-3xl"
+            >
+              {bloc.texte}
+            </h2>
+          )
+        }
+
         if (bloc.type === 'titre') {
           return (
             <h2 key={index} className="label mt-4 border-t-2 border-ink pt-3 text-[12px] text-ink first:mt-0">

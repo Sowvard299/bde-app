@@ -2,6 +2,9 @@
 // étudiants cherchent (sur Google comme sur le site), et qui restent vraies
 // d'une année sur l'autre.
 //
+// « essentiel » : trois ou quatre phrases courtes, affichées en tête de
+// l'article pour qui ne lira pas tout.
+//
 // Le corps suit la mise en forme de RichText : « # » pour un intertitre,
 // « - » pour une puce, « 1. » pour une étape, et [texte](adresse) pour un
 // lien. Chaque fait daté renvoie à sa source officielle : une date
@@ -20,89 +23,91 @@ export const ARTICLES = [
       fr: "Ce que recouvrent les violences sexistes et sexuelles, comment réagir en soirée ou en cours, et à qui s'adresser quand on est victime ou témoin à l'IAE Paris-Sorbonne.",
       en: 'What sexual and gender-based violence covers, how to react at a party or in class, and who to contact as a victim or witness at IAE Paris-Sorbonne.',
     },
+    essentiel: {
+      fr: [
+        'Danger immédiat : 17 ou 112. Si vous ne pouvez pas parler, SMS au 114.',
+        "Sans consentement libre et clair, c'est non.",
+        "Témoin : interrompre, demander de l'aide, rester avec la personne.",
+        'Signaler : formulaire en ligne de Paris 1, confidentiel.',
+      ],
+      en: [
+        'Immediate danger: 17 or 112. If you cannot speak, text 114.',
+        "Without free and clear consent, it's a no.",
+        'Witness: interrupt, get help, stay with the person.',
+        'Report: Paris 1 online form, confidential.',
+      ],
+    },
     corps: {
-      fr: `En cas de danger immédiat, appelez le 17 (police) ou le 112. Si vous ne pouvez pas parler, envoyez un SMS au 114.
-
-# De quoi parle-t-on
-Les violences sexistes et sexuelles (VSS) regroupent tous les comportements à caractère sexuel ou sexiste imposés à une personne. Elles vont de la remarque ou de la blague répétée jusqu'à l'agression et au viol. Toutes sont interdites, en cours, en soirée comme en ligne.
-- Outrage sexiste : propos ou comportement à connotation sexuelle ou sexiste qui humilie ou intimide.
+      fr: `# De quoi parle-t-on
+Les violences sexistes et sexuelles (VSS) sont tous les comportements sexuels ou sexistes imposés à quelqu'un, de la blague répétée jusqu'au viol. Toutes sont interdites, en cours, en soirée comme en ligne.
+- Outrage sexiste : propos ou comportement sexiste qui humilie ou intimide.
 - Harcèlement sexuel : propos ou gestes répétés, ou une seule pression grave pour obtenir un acte sexuel.
 - Cyberharcèlement : messages, photos ou montages diffusés sans accord, y compris dans un groupe de promo.
-- Agression sexuelle : tout contact sexuel sans consentement.
-- Viol : toute pénétration ou acte bucco-génital sans consentement.
+- Agression sexuelle : tout contact sexuel sans consentement. Viol : toute pénétration ou acte bucco-génital sans consentement.
 
 # Le consentement
-Le consentement doit être libre, clair et donné sur le moment. Il peut être retiré à tout instant. Une personne endormie, ivre ou sous l'effet d'une drogue ne peut pas consentir. Le silence ou l'absence de « non » ne valent pas un « oui ».
+Il doit être libre, clair et donné sur le moment, et peut être retiré à tout instant. Une personne endormie, ivre ou droguée ne peut pas consentir. Ne pas dire « non » ne veut pas dire « oui ».
 
 # En soirée
-- Gardez un œil sur votre verre et sur celui de vos amis. Un malaise soudain, une somnolence ou un trou de mémoire après un verre peuvent signaler une drogue versée à votre insu : appelez le 15 et faites-vous accompagner.
+- Surveillez votre verre et celui de vos amis. Malaise, somnolence ou trou de mémoire soudain après un verre : appelez le 15 et ne restez pas seul.
 - Repartez à plusieurs et prévenez quelqu'un de votre trajet.
-- Si quelqu'un insiste ou s'isole avec une personne qui n'est visiblement pas en état, intervenez ou alertez l'équipe du lieu et les organisateurs.
+- Quelqu'un insiste, ou s'isole avec une personne qui n'est pas en état : intervenez ou alertez le lieu et les organisateurs.
 
 # Si vous êtes témoin
-Vous pouvez agir sans vous mettre en danger :
-1. Interrompre la situation : faire diversion, proposer à la personne de venir avec vous, lui demander si tout va bien.
+1. Interrompre : faire diversion, proposer à la personne de venir avec vous.
 2. Demander de l'aide : amis, personnel du bar, sécurité, organisateurs.
-3. Rester avec la personne ensuite et l'orienter vers les contacts ci-dessous.
+3. Rester avec la personne et l'orienter vers les contacts ci-dessous.
 4. Noter ce que vous avez vu (date, heure, lieu) : votre témoignage pourra compter.
 
 # Signaler à l'université
-L'IAE Paris-Sorbonne fait partie de l'université Paris 1 Panthéon-Sorbonne. Son dispositif de signalement est ouvert à tous les étudiants, victimes ou témoins, quel que soit l'auteur des faits.
-- Le signalement se fait en ligne via le [formulaire de signalement étudiant](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant).
-- Chaque personne est reçue par deux membres formés de la cellule d'écoute, qui peuvent proposer un accompagnement (médical, social, psychologique) et des mesures de protection.
-- Le signalement est confidentiel, mais pas anonyme : seuls la cellule d'écoute, le comité de suivi et la présidence y ont accès.
-- Le détail de la procédure est sur la [page du dispositif de signalement](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement).
+L'université Paris 1 Panthéon-Sorbonne, dont fait partie l'IAE, a un dispositif ouvert à tous les étudiants, victimes ou témoins.
+- Signalement en ligne : [formulaire de signalement étudiant](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant).
+- Deux membres formés de la cellule d'écoute vous reçoivent et peuvent proposer un accompagnement (médical, social, psychologique) et des mesures de protection.
+- C'est confidentiel, mais pas anonyme. Détails sur la [page du dispositif](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement).
 
 # Numéros utiles
-- 17 : police secours. 112 : numéro d'urgence européen. 15 : SAMU.
-- 114 : urgences par SMS, quand on ne peut pas parler.
-- 3919 : Violences Femmes Info, écoute et orientation, anonyme et gratuit.
-- 116 006 : France Victimes, aide aux victimes, 7 jours sur 7.
+- 17 : police. 112 : urgences. 15 : SAMU. 114 : urgences par SMS.
+- 3919 : Violences Femmes Info, anonyme et gratuit.
+- 116 006 : France Victimes, 7 jours sur 7.
 - Signalement en ligne à la police, 24 h/24 : [service-public.fr/cmi](https://www.service-public.fr/cmi).
 
 # Parler au BDE
-Si un événement du BDE est concerné, ou si vous ne savez pas par où commencer, écrivez au bureau à [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). Le BDE vous écoute et vous oriente vers les bons interlocuteurs ; il ne remplace pas la cellule d'écoute de l'université ni une plainte.`,
-      en: `If you are in immediate danger, call 17 (police) or 112. If you cannot speak, send a text to 114.
-
-# What it covers
-Sexual and gender-based violence covers any sexual or sexist behaviour imposed on someone. It ranges from repeated remarks or jokes to assault and rape. All of it is prohibited, in class, at parties and online.
-- Sexist insult: sexual or sexist remarks or behaviour that humiliate or intimidate.
+Un événement du BDE est concerné, ou vous ne savez pas par où commencer ? Écrivez à [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). Le BDE vous écoute et vous oriente ; il ne remplace ni la cellule d'écoute ni une plainte.`,
+      en: `# What it covers
+Sexual and gender-based violence is any sexual or sexist behaviour imposed on someone, from repeated jokes to rape. All of it is prohibited, in class, at parties and online.
+- Sexist insult: sexist remarks or behaviour that humiliate or intimidate.
 - Sexual harassment: repeated remarks or gestures, or a single serious pressure to obtain a sexual act.
 - Cyberbullying: messages, photos or edited images shared without consent, including in a class group chat.
-- Sexual assault: any sexual contact without consent.
-- Rape: any penetration or oral-genital act without consent.
+- Sexual assault: any sexual contact without consent. Rape: any penetration or oral-genital act without consent.
 
 # Consent
-Consent must be freely given, clear and given at the time. It can be withdrawn at any moment. Someone who is asleep, drunk or under the influence of drugs cannot consent. Silence or the absence of a "no" is not a "yes".
+It must be free, clear and given at the time, and it can be withdrawn at any moment. Someone who is asleep, drunk or drugged cannot consent. Not saying "no" does not mean "yes".
 
 # At parties
-- Keep an eye on your drink and your friends' drinks. Sudden dizziness, drowsiness or a memory blank after a drink can be a sign of drink spiking: call 15 and have someone stay with you.
+- Watch your drink and your friends' drinks. Sudden dizziness, drowsiness or a memory blank after a drink: call 15 and don't stay alone.
 - Leave in a group and tell someone your route home.
-- If someone keeps insisting, or goes off alone with a person who is clearly not in a fit state, step in or alert the venue staff and the organisers.
+- Someone keeps insisting, or goes off alone with a person who is not in a fit state: step in or alert the venue and the organisers.
 
 # If you are a witness
-You can act without putting yourself at risk:
-1. Interrupt the situation: create a distraction, ask the person to come with you, check they are OK.
+1. Interrupt: create a distraction, ask the person to come with you.
 2. Get help: friends, bar staff, security, organisers.
-3. Stay with the person afterwards and point them to the contacts below.
+3. Stay with the person and point them to the contacts below.
 4. Write down what you saw (date, time, place): your account may matter.
 
 # Reporting to the university
-IAE Paris-Sorbonne is part of Université Paris 1 Panthéon-Sorbonne. Its reporting system is open to all students, victims or witnesses, whoever the perpetrator is.
-- Reports are made online through the [student reporting form](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant) (in French).
-- Each person is met by two trained members of the listening unit, who can offer support (medical, social, psychological) and protective measures.
-- Reports are confidential but not anonymous: only the listening unit, the follow-up committee and the university president can see them.
-- The full procedure is on the [reporting system page](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement) (in French).
+Université Paris 1 Panthéon-Sorbonne, which IAE is part of, has a reporting system open to all students, victims or witnesses.
+- Report online: [student reporting form](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant) (in French).
+- Two trained members of the listening unit meet you and can offer support (medical, social, psychological) and protective measures.
+- It is confidential but not anonymous. Details on the [reporting system page](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement) (in French).
 
 # Useful numbers
-- 17: police. 112: European emergency number. 15: ambulance (SAMU).
-- 114: emergency text line, when you cannot speak.
-- 3919: Violences Femmes Info, listening and guidance, free and anonymous.
-- 116 006: France Victimes, victim support, 7 days a week.
+- 17: police. 112: emergency. 15: ambulance (SAMU). 114: emergency by text.
+- 3919: Violences Femmes Info, free and anonymous.
+- 116 006: France Victimes, 7 days a week.
 - Online report to the police, 24/7: [service-public.fr/cmi](https://www.service-public.fr/cmi).
 
 # Talk to the BDE
-If a BDE event is involved, or if you are not sure where to start, email the board at [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). The BDE will listen and point you to the right people; it does not replace the university's listening unit or a police report.`,
+A BDE event is involved, or you are not sure where to start? Email [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). The BDE will listen and point you to the right people; it does not replace the listening unit or a police report.`,
     },
     sources: [
       { nom: 'Université Paris 1 Panthéon-Sorbonne : dispositif de signalement', url: 'https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement' },
@@ -121,71 +126,71 @@ If a BDE event is involved, or if you are not sure where to start, email the boa
       fr: "Inscription administrative, CVEC, carte étudiante, ENT, campus Ponscarme, week-end d'intégration : tout ce qu'il faut faire entre l'admission et le premier jour de cours.",
       en: 'Enrolment, CVEC, student card, online student account, the Ponscarme campus, the welcome weekend: everything to do between your admission and your first day of class.',
     },
+    essentiel: {
+      fr: [
+        "La CVEC d'abord : 105 €, attestation demandée à l'inscription.",
+        'Inscription en ligne auprès de Paris 1, dès fin juin.',
+        "ENT à activer tout de suite : les infos de rentrée y arrivent.",
+        'Campus : 11-15 rue Ponscarme, Paris 13e.',
+      ],
+      en: [
+        'CVEC first: €105, certificate required to enrol.',
+        'Enrol online with Paris 1, from late June.',
+        'Activate the ENT right away: start-of-year info is sent there.',
+        'Campus: 11-15 rue Ponscarme, Paris 13th.',
+      ],
+    },
     corps: {
-      fr: `Vous venez d'être admis à l'IAE Paris-Sorbonne ? Voici les étapes, dans l'ordre, pour arriver prêt le jour de la rentrée.
+      fr: `# 1. Payer la CVEC
+La Contribution vie étudiante et de campus est obligatoire pour s'inscrire : 105 € en 2026-2027, sauf exonération (boursiers notamment). Téléchargez l'attestation sur [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr) : elle vous sera demandée à l'inscription.
 
-# 1. L'inscription administrative
-L'IAE fait partie de l'université Paris 1 Panthéon-Sorbonne : c'est elle qui gère l'inscription, en ligne.
-- Les inscriptions ouvrent fin juin. En 2026, elles ont ouvert le 22 juin à 10 h pour les nouveaux étudiants admis via eCandidat, et le 7 juillet pour ceux admis via Parcoursup.
-- Une première inscription se fait sur la plateforme [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), une réinscription sur [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
-- La plateforme ferme pendant l'été, de fin juillet à fin août : mieux vaut s'inscrire avant.
-- Dates, cas particuliers et pièces à fournir : [page inscription administrative de Paris 1](https://www.pantheonsorbonne.fr/inscription/inscription-administrative).
-- Assistance téléphonique : 01 89 68 49 49, du lundi au vendredi de 9 h à 17 h, hors vacances universitaires.
+# 2. S'inscrire à Paris 1
+L'IAE fait partie de l'université Paris 1 Panthéon-Sorbonne, qui gère l'inscription en ligne.
+- Ouverture fin juin (en 2026 : le 22 juin pour eCandidat, le 7 juillet pour Parcoursup). La plateforme ferme de fin juillet à fin août.
+- Première inscription sur [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), réinscription sur [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
+- Paiement par carte en ligne (en plusieurs fois sous conditions), puis dépôt des pièces justificatives sur l'ENT.
+- Détails et cas particuliers : [page inscription administrative](https://www.pantheonsorbonne.fr/inscription/inscription-administrative). Assistance : 01 89 68 49 49, en semaine de 9 h à 17 h.
 
-# 2. La CVEC, avant l'inscription
-La Contribution vie étudiante et de campus est obligatoire pour s'inscrire : 105 € pour l'année 2026-2027, ou une exonération (boursiers notamment). L'attestation se télécharge sur [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr) et vous sera demandée pendant l'inscription.
+# 3. Activer l'ENT
+Activez votre compte sur [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) dès l'inscription : messagerie, emplois du temps et informations de rentrée de votre master y arrivent.
 
-# 3. Les pièces justificatives et le paiement
-Le paiement des droits se fait par carte bancaire en ligne, avec un paiement en plusieurs fois possible sous conditions. Les pièces justificatives se déposent ensuite depuis votre espace personnel, sur l'ENT.
+# 4. Recevoir la carte étudiante
+Elle est envoyée uniquement par courrier : vérifiez votre adresse. Elle ouvre le campus et les réductions des [partenaires du BDE](/partenaires).
 
-# 4. L'ENT et la messagerie
-L'ENT (espace numérique de travail) donne accès à la messagerie de l'université, aux emplois du temps et aux cours en ligne. Activez votre compte sur [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) dès que vous êtes inscrit : les informations de rentrée de votre master y arrivent.
+# 5. Trouver le campus
+Depuis mai 2026, l'IAE a son campus au 11-15 rue Ponscarme, 75013 Paris. Planning, salles et réunion d'accueil sont envoyés par l'équipe de votre master, sur la messagerie de l'université.
 
-# 5. La carte étudiante
-Pour une inscription en ligne, la carte étudiante est envoyée uniquement par courrier : vérifiez l'adresse postale indiquée. Elle sert à entrer sur le campus, et c'est aussi elle qui donne accès aux réductions des [partenaires du BDE](/partenaires).
-
-# 6. Le campus
-Depuis mai 2026, l'IAE Paris-Sorbonne a son propre campus au 11-15 rue Ponscarme, 75013 Paris. Les informations propres à votre master (planning de rentrée, salles, réunion d'accueil) sont envoyées par l'équipe de votre formation : surveillez votre messagerie de l'université.
-
-# 7. La vie étudiante avec le BDE
-- Le week-end d'intégration (WEI) a lieu en septembre, suivi des premières soirées de l'année : toutes les dates sont dans l'[agenda du BDE](/evenements).
-- Les réductions négociées par le BDE se trouvent sur la [page partenaires](/partenaires) : la carte étudiante suffit.
-- Installez le site sur votre téléphone pour recevoir les notifications des nouveaux événements, et suivez [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) sur Instagram.
+# 6. Rejoindre la vie étudiante
+- Le week-end d'intégration (WEI) a lieu en septembre, suivi des premières soirées : tout est dans l'[agenda du BDE](/evenements).
+- Installez le site sur votre téléphone pour être notifié des événements, et suivez [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) sur Instagram.
 
 # Une question ?
-Pour l'inscription, adressez-vous à Paris 1 (assistance ci-dessus) ou à l'équipe de votre master. Pour la vie étudiante, écrivez au BDE à [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
-      en: `Just been admitted to IAE Paris-Sorbonne? Here are the steps, in order, to be ready on your first day.
+Inscription : Paris 1 ou l'équipe de votre master. Vie étudiante : [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
+      en: `# 1. Pay the CVEC
+The student and campus life contribution (CVEC) is required to enrol: €105 for 2026-2027, unless you are exempt (grant holders, for example). Download the certificate from [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr): you will be asked for it during enrolment.
 
-# 1. Administrative enrolment
+# 2. Enrol with Paris 1
 IAE is part of Université Paris 1 Panthéon-Sorbonne, which handles enrolment online.
-- Enrolment opens in late June. In 2026 it opened on 22 June at 10am for new students admitted through eCandidat, and on 7 July for those admitted through Parcoursup.
-- First-time enrolment is on [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), re-enrolment on [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
-- The platform closes over the summer, from late July to late August: better to enrol before.
-- Dates, special cases and documents: [Paris 1 enrolment page](https://www.pantheonsorbonne.fr/inscription/inscription-administrative) (in French).
-- Phone support: 01 89 68 49 49, Monday to Friday, 9am to 5pm, outside university holidays.
+- Opens in late June (in 2026: 22 June for eCandidat, 7 July for Parcoursup). The platform closes from late July to late August.
+- First-time enrolment on [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), re-enrolment on [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
+- Pay online by card (instalments possible under conditions), then upload your documents on the ENT.
+- Details and special cases: [Paris 1 enrolment page](https://www.pantheonsorbonne.fr/inscription/inscription-administrative) (in French). Phone support: 01 89 68 49 49, weekdays 9am to 5pm.
 
-# 2. The CVEC, before enrolling
-The student and campus life contribution (CVEC) is required to enrol: €105 for 2026-2027, unless you are exempt (grant holders, for example). Download the certificate from [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr); you will be asked for it during enrolment.
+# 3. Activate the ENT
+Activate your account at [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) as soon as you enrol: your email, timetables and your programme's start-of-year information are sent there.
 
-# 3. Documents and payment
-Tuition fees are paid online by card, with instalments possible under certain conditions. Supporting documents are then uploaded from your personal space on the ENT.
+# 4. Get your student card
+It is sent by post only: check your address. It opens the campus and unlocks the discounts of the [BDE's partners](/partenaires).
 
-# 4. The ENT and your university email
-The ENT (online student portal) gives access to your university email, timetables and online courses. Activate your account at [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) as soon as you are enrolled: your programme's start-of-year information is sent there.
+# 5. Find the campus
+Since May 2026, IAE has its campus at 11-15 rue Ponscarme, 75013 Paris. Schedule, rooms and welcome meeting come from your programme team, by university email.
 
-# 5. Your student card
-For online enrolment, the student card is sent by post only: check the postal address you give. You need it to enter the campus, and it also unlocks the discounts of the [BDE's partners](/partenaires).
-
-# 6. The campus
-Since May 2026, IAE Paris-Sorbonne has its own campus at 11-15 rue Ponscarme, 75013 Paris. Information specific to your programme (start-of-year schedule, rooms, welcome meeting) comes from your programme team: keep an eye on your university email.
-
-# 7. Student life with the BDE
-- The welcome weekend (WEI) takes place in September, followed by the first parties of the year: all dates are in the [BDE calendar](/evenements).
-- Discounts negotiated by the BDE are on the [partners page](/partenaires): your student card is all you need.
-- Add the site to your phone's home screen to get notified of new events, and follow [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) on Instagram.
+# 6. Join student life
+- The welcome weekend (WEI) is in September, followed by the first parties: everything is in the [BDE calendar](/evenements).
+- Add the site to your phone's home screen to get notified of events, and follow [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) on Instagram.
 
 # Questions?
-For enrolment, contact Paris 1 (support above) or your programme team. For student life, email the BDE at [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
+Enrolment: Paris 1 or your programme team. Student life: [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
     },
     sources: [
       { nom: 'Université Paris 1 Panthéon-Sorbonne : inscription administrative', url: 'https://www.pantheonsorbonne.fr/inscription/inscription-administrative' },
