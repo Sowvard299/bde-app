@@ -28,13 +28,13 @@ export const ARTICLES = [
         'Danger immédiat : 17 ou 112. Si vous ne pouvez pas parler, SMS au 114.',
         "Sans consentement libre et clair, c'est non.",
         "Témoin : interrompre, demander de l'aide, rester avec la personne.",
-        'Signaler : formulaire en ligne de Paris 1, confidentiel.',
+        "Signaler : la cellule VSS de l'IAE, par mail, ou une sentinelle.",
       ],
       en: [
         'Immediate danger: 17 or 112. If you cannot speak, text 114.',
         "Without free and clear consent, it's a no.",
         'Witness: interrupt, get help, stay with the person.',
-        'Report: Paris 1 online form, confidential.',
+        "Report: IAE's VSS unit, by email, or a sentinel.",
       ],
     },
     corps: {
@@ -59,11 +59,11 @@ Il doit être libre, clair et donné sur le moment, et peut être retiré à tou
 3. Rester avec la personne et l'orienter vers les contacts ci-dessous.
 4. Noter ce que vous avez vu (date, heure, lieu) : votre témoignage pourra compter.
 
-# Signaler à l'université
-L'université Paris 1 Panthéon-Sorbonne, dont fait partie l'IAE, a un dispositif ouvert à tous les étudiants, victimes ou témoins.
-- Signalement en ligne : [formulaire de signalement étudiant](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant).
-- Deux membres formés de la cellule d'écoute vous reçoivent et peuvent proposer un accompagnement (médical, social, psychologique) et des mesures de protection.
-- C'est confidentiel, mais pas anonyme. Détails sur la [page du dispositif](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement).
+# Signaler à l'IAE
+L'IAE Paris-Sorbonne a sa propre cellule de lutte contre les discriminations, les VSS et les harcèlements. Elle accompagne les victimes et traite les situations, pour les étudiants comme pour le personnel.
+- Écrire à la cellule : [cellule.discri-harcelement@iae.pantheonsorbonne.fr](mailto:cellule.discri-harcelement@iae.pantheonsorbonne.fr).
+- Ou parler à une sentinelle : des étudiants et des membres du personnel formés, qui écoutent, conseillent et orientent vers la cellule si vous êtes d'accord, en toute confidentialité.
+- Les noms des sentinelles et des membres de la cellule sont sur la [page de l'IAE](https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements).
 
 # Numéros utiles
 - 17 : police. 112 : urgences. 15 : SAMU. 114 : urgences par SMS.
@@ -72,7 +72,7 @@ L'université Paris 1 Panthéon-Sorbonne, dont fait partie l'IAE, a un dispositi
 - Signalement en ligne à la police, 24 h/24 : [service-public.fr/cmi](https://www.service-public.fr/cmi).
 
 # Parler au BDE
-Un événement du BDE est concerné, ou vous ne savez pas par où commencer ? Écrivez à [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). Le BDE vous écoute et vous oriente ; il ne remplace ni la cellule d'écoute ni une plainte.`,
+Un événement du BDE est concerné, ou vous ne savez pas par où commencer ? Écrivez à [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). Le BDE vous écoute et vous oriente ; il ne remplace ni la cellule de l'IAE ni une plainte.`,
       en: `# What it covers
 Sexual and gender-based violence is any sexual or sexist behaviour imposed on someone, from repeated jokes to rape. All of it is prohibited, in class, at parties and online.
 - Sexist insult: sexist remarks or behaviour that humiliate or intimidate.
@@ -94,11 +94,11 @@ It must be free, clear and given at the time, and it can be withdrawn at any mom
 3. Stay with the person and point them to the contacts below.
 4. Write down what you saw (date, time, place): your account may matter.
 
-# Reporting to the university
-Université Paris 1 Panthéon-Sorbonne, which IAE is part of, has a reporting system open to all students, victims or witnesses.
-- Report online: [student reporting form](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/formulaire-signalement-etudiant) (in French).
-- Two trained members of the listening unit meet you and can offer support (medical, social, psychological) and protective measures.
-- It is confidential but not anonymous. Details on the [reporting system page](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement) (in French).
+# Reporting to IAE
+IAE Paris-Sorbonne has its own unit against discrimination, sexual and gender-based violence and harassment. It supports victims and handles cases, for students and staff alike.
+- Email the unit: [cellule.discri-harcelement@iae.pantheonsorbonne.fr](mailto:cellule.discri-harcelement@iae.pantheonsorbonne.fr).
+- Or talk to a sentinel: trained students and staff members who listen, advise and, with your consent, refer you to the unit, in strict confidence.
+- The names of the sentinels and unit members are on the [IAE page](https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements) (in French).
 
 # Useful numbers
 - 17: police. 112: emergency. 15: ambulance (SAMU). 114: emergency by text.
@@ -107,11 +107,10 @@ Université Paris 1 Panthéon-Sorbonne, which IAE is part of, has a reporting sy
 - Online report to the police, 24/7: [service-public.fr/cmi](https://www.service-public.fr/cmi).
 
 # Talk to the BDE
-A BDE event is involved, or you are not sure where to start? Email [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). The BDE will listen and point you to the right people; it does not replace the listening unit or a police report.`,
+A BDE event is involved, or you are not sure where to start? Email [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com). The BDE will listen and point you to the right people; it does not replace the IAE unit or a police report.`,
     },
     sources: [
-      { nom: 'Université Paris 1 Panthéon-Sorbonne : dispositif de signalement', url: 'https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement' },
-      { nom: 'Université Paris 1 Panthéon-Sorbonne : informations sur la procédure', url: 'https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement/informations' },
+      { nom: 'IAE Paris-Sorbonne : prévenir les discriminations, les VSS et les harcèlements', url: 'https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements' },
     ],
   },
   {
@@ -123,77 +122,89 @@ A BDE event is involved, or you are not sure where to start? Email [bde.iaeparis
       en: 'Starting at IAE Paris-Sorbonne: the new student guide',
     },
     chapo: {
-      fr: "Inscription administrative, CVEC, carte étudiante, ENT, campus Ponscarme, week-end d'intégration : tout ce qu'il faut faire entre l'admission et le premier jour de cours.",
-      en: 'Enrolment, CVEC, student card, online student account, the Ponscarme campus, the welcome weekend: everything to do between your admission and your first day of class.',
+      fr: "CVEC, inscription, alternance, outils de l'IAE, campus Ponscarme, week-end d'intégration : tout ce qu'il faut faire entre l'admission et le premier jour de cours.",
+      en: 'CVEC, enrolment, work-study, IAE tools, the Ponscarme campus, the welcome weekend: everything to do between your admission and your first day of class.',
     },
     essentiel: {
       fr: [
         "La CVEC d'abord : 105 €, attestation demandée à l'inscription.",
-        'Inscription en ligne auprès de Paris 1, dès fin juin.',
-        "ENT à activer tout de suite : les infos de rentrée y arrivent.",
-        'Campus : 11-15 rue Ponscarme, Paris 13e.',
+        "Inscription et scolarité : l'IAE et votre gestionnaire de formation.",
+        'Planning sur la Web App de l\'IAE, cours et travaux sur l\'EPI.',
+        'Campus : 11-15 rue Ponscarme, Paris 13e (métro Olympiades).',
       ],
       en: [
         'CVEC first: €105, certificate required to enrol.',
-        'Enrol online with Paris 1, from late June.',
-        'Activate the ENT right away: start-of-year info is sent there.',
-        'Campus: 11-15 rue Ponscarme, Paris 13th.',
+        'Enrolment and admin: IAE and your programme coordinator.',
+        'Timetable on the IAE web app, courses and coursework on the EPI.',
+        'Campus: 11-15 rue Ponscarme, Paris 13th (Olympiades metro).',
       ],
     },
     corps: {
       fr: `# 1. Payer la CVEC
 La Contribution vie étudiante et de campus est obligatoire pour s'inscrire : 105 € en 2026-2027, sauf exonération (boursiers notamment). Téléchargez l'attestation sur [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr) : elle vous sera demandée à l'inscription.
 
-# 2. S'inscrire à Paris 1
-L'IAE fait partie de l'université Paris 1 Panthéon-Sorbonne, qui gère l'inscription en ligne.
-- Ouverture fin juin (en 2026 : le 22 juin pour eCandidat, le 7 juillet pour Parcoursup). La plateforme ferme de fin juillet à fin août.
-- Première inscription sur [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), réinscription sur [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
-- Paiement par carte en ligne (en plusieurs fois sous conditions), puis dépôt des pièces justificatives sur l'ENT.
-- Détails et cas particuliers : [page inscription administrative](https://www.pantheonsorbonne.fr/inscription/inscription-administrative). Assistance : 01 89 68 49 49, en semaine de 9 h à 17 h.
+# 2. Finaliser son inscription
+Après l'admission, c'est l'IAE Paris-Sorbonne qui vous guide : votre gestionnaire de formation vous envoie la marche à suivre.
+- Formation initiale classique : droits universitaires (254 € en 2025-2026) en plus de la CVEC.
+- Alternance : la formation est gratuite, seule la CVEC reste à payer. Une fois votre mission validée par le responsable pédagogique, le contrat passe par le CFA Formasup Paris Île-de-France, sur la plateforme Forma'Link.
+- Réponses aux questions courantes : [FAQ de l'IAE](https://www.iae-paris.com/fr/faq).
 
-# 3. Activer l'ENT
-Activez votre compte sur [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) dès l'inscription : messagerie, emplois du temps et informations de rentrée de votre master y arrivent.
+# 3. Prendre en main les outils de l'IAE
+- Le planning des cours, filtrable par formation, sur la [Web App Planning](https://planning.iae-paris.com/) : ajoutez-la à l'écran d'accueil de votre téléphone.
+- L'Espace pédagogique interactif (EPI) de votre promo : supports de cours, dépôt des travaux, règlement des études.
+- Alternants : le calendrier de votre master est sur sa page, onglet « Organisation », sur [iae-paris.com](https://www.iae-paris.com/fr/formation-initiale-et-alternance).
 
-# 4. Recevoir la carte étudiante
-Elle est envoyée uniquement par courrier : vérifiez votre adresse. Elle ouvre le campus et les réductions des [partenaires du BDE](/partenaires).
+# 4. Connaître les services
+- Bibliothèque du Centre Pierre Mendès France, à 10 minutes à pied.
+- Restaurants universitaires au tarif Crous : la Halle aux Farines et les Grands Moulins.
+- Sport, Relais Handicap, aides sociales et financement de projets étudiants (FSDIE, dossiers en janvier) : tout est sur la [page Vie étudiante de l'IAE](https://www.iae-paris.com/fr/etudiants).
 
 # 5. Trouver le campus
-Depuis mai 2026, l'IAE a son campus au 11-15 rue Ponscarme, 75013 Paris. Planning, salles et réunion d'accueil sont envoyés par l'équipe de votre master, sur la messagerie de l'université.
+Depuis mai 2026, l'IAE a son campus au 11-15 rue Ponscarme, 75013 Paris : métro 14 Olympiades, RER C Bibliothèque François Mitterrand, tram 3a Porte d'Ivry, bus 62, 64 et 83.
 
 # 6. Rejoindre la vie étudiante
 - Le week-end d'intégration (WEI) a lieu en septembre, suivi des premières soirées : tout est dans l'[agenda du BDE](/evenements).
 - Installez le site sur votre téléphone pour être notifié des événements, et suivez [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) sur Instagram.
 
 # Une question ?
-Inscription : Paris 1 ou l'équipe de votre master. Vie étudiante : [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
+- Inscription et cours : votre gestionnaire de formation, ou l'accueil de l'IAE au 01 89 96 17 60.
+- Vie étudiante à l'IAE : [vieetudiante@iae.pantheonsorbonne.fr](mailto:vieetudiante@iae.pantheonsorbonne.fr).
+- Soirées, WEI, partenaires : le BDE, [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
       en: `# 1. Pay the CVEC
 The student and campus life contribution (CVEC) is required to enrol: €105 for 2026-2027, unless you are exempt (grant holders, for example). Download the certificate from [cvec.etudiant.gouv.fr](https://cvec.etudiant.gouv.fr): you will be asked for it during enrolment.
 
-# 2. Enrol with Paris 1
-IAE is part of Université Paris 1 Panthéon-Sorbonne, which handles enrolment online.
-- Opens in late June (in 2026: 22 June for eCandidat, 7 July for Parcoursup). The platform closes from late July to late August.
-- First-time enrolment on [primo.univ-paris1.fr](https://primo.univ-paris1.fr/primo/), re-enrolment on [reins.univ-paris1.fr](http://reins.univ-paris1.fr/reins/).
-- Pay online by card (instalments possible under conditions), then upload your documents on the ENT.
-- Details and special cases: [Paris 1 enrolment page](https://www.pantheonsorbonne.fr/inscription/inscription-administrative) (in French). Phone support: 01 89 68 49 49, weekdays 9am to 5pm.
+# 2. Complete your enrolment
+After your admission, IAE Paris-Sorbonne guides you: your programme coordinator sends you the steps to follow.
+- Standard programme: university tuition fees (€254 in 2025-2026) plus the CVEC.
+- Work-study: the programme is free, you only pay the CVEC. Once your assignment is approved by the academic director, the contract goes through the CFA Formasup Paris Île-de-France, on the Forma'Link platform.
+- Answers to common questions: [IAE FAQ](https://www.iae-paris.com/fr/faq) (in French).
 
-# 3. Activate the ENT
-Activate your account at [ent.univ-paris1.fr/activation](https://ent.univ-paris1.fr/activation) as soon as you enrol: your email, timetables and your programme's start-of-year information are sent there.
+# 3. Get started with IAE tools
+- The class timetable, filterable by programme, on the [Planning web app](https://planning.iae-paris.com/): add it to your phone's home screen.
+- Your class's interactive learning space (EPI): course materials, coursework submission, study regulations.
+- Work-study students: your programme's calendar is on its page, "Organisation" tab, at [iae-paris.com](https://www.iae-paris.com/fr/formation-initiale-et-alternance).
 
-# 4. Get your student card
-It is sent by post only: check your address. It opens the campus and unlocks the discounts of the [BDE's partners](/partenaires).
+# 4. Know the services
+- The Centre Pierre Mendès France library, a 10-minute walk away.
+- University restaurants at Crous prices: La Halle aux Farines and Les Grands Moulins.
+- Sport, disability support (Relais Handicap), financial aid and funding for student projects (FSDIE, applications in January): all on the [IAE student life page](https://www.iae-paris.com/fr/etudiants) (in French).
 
 # 5. Find the campus
-Since May 2026, IAE has its campus at 11-15 rue Ponscarme, 75013 Paris. Schedule, rooms and welcome meeting come from your programme team, by university email.
+Since May 2026, IAE has its campus at 11-15 rue Ponscarme, 75013 Paris: metro 14 Olympiades, RER C Bibliothèque François Mitterrand, tram 3a Porte d'Ivry, buses 62, 64 and 83.
 
 # 6. Join student life
 - The welcome weekend (WEI) is in September, followed by the first parties: everything is in the [BDE calendar](/evenements).
 - Add the site to your phone's home screen to get notified of events, and follow [@bde.iaeparissorbonne](https://www.instagram.com/bde.iaeparissorbonne) on Instagram.
 
 # Questions?
-Enrolment: Paris 1 or your programme team. Student life: [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
+- Enrolment and classes: your programme coordinator, or IAE reception on 01 89 96 17 60.
+- Student life at IAE: [vieetudiante@iae.pantheonsorbonne.fr](mailto:vieetudiante@iae.pantheonsorbonne.fr).
+- Parties, WEI, partners: the BDE, [bde.iaeparis@gmail.com](mailto:bde.iaeparis@gmail.com).`,
     },
     sources: [
-      { nom: 'Université Paris 1 Panthéon-Sorbonne : inscription administrative', url: 'https://www.pantheonsorbonne.fr/inscription/inscription-administrative' },
+      { nom: 'IAE Paris-Sorbonne : vie étudiante', url: 'https://www.iae-paris.com/fr/etudiants' },
+      { nom: 'IAE Paris-Sorbonne : FAQ (coût, alternance)', url: 'https://www.iae-paris.com/fr/faq' },
+      { nom: 'IAE Paris-Sorbonne : notre localisation', url: 'https://www.iae-paris.com/fr/liae-paris-sorbonne/notre-localisation' },
       { nom: 'IAE Paris-Sorbonne : notre nouveau campus', url: 'https://www.iae-paris.com/en/our-news-events/our-new-campus' },
     ],
   },

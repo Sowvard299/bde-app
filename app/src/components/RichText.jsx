@@ -92,8 +92,8 @@ function enLigne(texte) {
   return morceaux
 }
 
-// Identifiant d'ancre d'un intertitre : « Signaler à l'université » donne
-// « signaler-a-l-universite ».
+// Identifiant d'ancre d'un intertitre : « Signaler à l'IAE » donne
+// « signaler-a-l-iae ».
 export function ancre(texte) {
   return texte
     .normalize('NFD')

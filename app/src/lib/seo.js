@@ -335,6 +335,7 @@ function organisation() {
     parentOrganization: {
       '@type': 'CollegeOrUniversity',
       name: ASSOCIATION.ecole,
+      url: 'https://www.iae-paris.com',
     },
     // Les profils officiels : c'est ce qui permet à Google de rattacher
     // le site, la page LinkedIn et le compte Instagram à une seule et
