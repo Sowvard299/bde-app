@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import LogoMark from './LogoMark'
+import LogoBDE from './LogoBDE'
 import ChoixLangue from './ChoixLangue'
 import { tr } from '../lib/langue'
 
@@ -17,12 +17,12 @@ export const RUBRIQUES = [
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-ink bg-white">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-5 lg:h-16 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 lg:h-20 lg:px-10">
         <Link
           to="/accueil"
           className="flex items-center gap-2.5 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <LogoMark className="h-8 w-8" />
+          <LogoBDE className="h-12 lg:h-[3.75rem]" />
           <span className="label text-[11.5px] leading-[1.15]">
             BDE IAE Paris
             <br />
