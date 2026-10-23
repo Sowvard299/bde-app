@@ -1,12 +1,12 @@
 import { NavLink } from 'react-router-dom'
-import { CalendarIcon, GlassIcon, HomeIcon, TagIcon } from './NavIcons'
+import { ArticleIcon, CalendarIcon, HomeIcon, TagIcon } from './NavIcons'
 import { tr } from '../lib/langue'
 
 const TABS = [
   { to: '/accueil', label: () => tr('Accueil', 'Home'), Icon: HomeIcon },
   { to: '/evenements', label: () => tr('Événements', 'Events'), Icon: CalendarIcon },
   { to: '/partenaires', label: () => tr('Partenaires', 'Partners'), Icon: TagIcon },
-  { to: '/bars', label: () => 'Bars', Icon: GlassIcon },
+  { to: '/articles', label: () => tr('Articles', 'Articles'), Icon: ArticleIcon },
 ]
 
 // Barre d'onglets du téléphone. L'onglet actif est inversé (bleu nuit

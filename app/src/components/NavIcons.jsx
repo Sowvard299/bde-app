@@ -38,6 +38,16 @@ export function TagIcon({ size = 22 }) {
   )
 }
 
+// Une page écrite, pour la rubrique Articles.
+export function ArticleIcon({ size = 22 }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M6 3.5h8.5L19 8v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" />
+      <path d="M14 3.5V8h5M8.5 12.5h7M8.5 16h7" />
+    </svg>
+  )
+}
+
 // Un verre plutôt qu'une punaise de carte : l'onglet parle de bars, et la
 // punaise se confondrait avec la carte des partenaires.
 export function GlassIcon({ size = 22 }) {

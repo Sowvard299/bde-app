@@ -1,0 +1,106 @@
+{
+  "maj": "2026-10-23",
+  "sources": [
+    { "nom": "IAE Paris-Sorbonne", "url": "https://www.iae-paris.com/fr/toute-notre-actualite?cat=event" },
+    { "nom": "Chaire Marques & Valeurs", "url": "https://chaire.marquesetvaleurs.org/" }
+  ],
+  "evenements": [
+    {
+      "id": "table-ronde-certification-chartered-financial-analyst-cfa",
+      "debut": "2026-10-28T18:00:00+01:00",
+      "type": "Table ronde",
+      "type_en": "Round table",
+      "titre": "Certification Chartered Financial Analyst (CFA)",
+      "titre_en": "Chartered Financial Analyst (CFA) certification",
+      "lieu": "Amphithéâtre, 11-15 rue Ponscarme, Paris 13e",
+      "lieu_en": "Lecture theatre, 11-15 rue Ponscarme, Paris 13",
+      "organisateur": "Master Finance, IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/table-ronde-certification-chartered-financial-analyst-cfa"
+    },
+    {
+      "id": "reunion-dinfo-executive-mba-entrepreneuriat",
+      "debut": "2026-11-02T18:00:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "Executive MBA Entrepreneuriat",
+      "titre_en": "Executive MBA in Entrepreneurship",
+      "lieu": "En ligne",
+      "lieu_en": "Online",
+      "organisateur": "IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/reunion-dinfo-executive-mba-entrepreneuriat"
+    },
+    {
+      "id": "conference-leau-un-enjeu-dinvestissement-strategique-et-dadaptation",
+      "debut": "2026-11-04T09:00:00+01:00",
+      "fin": "2026-11-04T12:00:00+01:00",
+      "type": "Conférence",
+      "type_en": "Conference",
+      "titre": "L'eau, un enjeu d'investissement stratégique et d'adaptation",
+      "titre_en": "Water: a strategic investment and adaptation challenge",
+      "lieu": "Salle Raymond Aron, Université Paris Dauphine-PSL",
+      "lieu_en": "Salle Raymond Aron, Université Paris Dauphine-PSL",
+      "organisateur": "Institut d'économie de l'eau, en partenariat avec l'IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/conference-leau-un-enjeu-dinvestissement-strategique-et-dadaptation"
+    },
+    {
+      "id": "ri-rh",
+      "debut": "2026-11-04T18:30:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "Executive Master Ressources humaines & RSE",
+      "titre_en": "Executive Master in HR & CSR",
+      "lieu": "En ligne",
+      "lieu_en": "Online",
+      "organisateur": "IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/ri-rh"
+    },
+    {
+      "id": "reunions-dinfo-les-certificats-dans-lia",
+      "debut": "2026-11-05T18:00:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "Les certificats dans l'IA",
+      "titre_en": "AI certificates",
+      "lieu": "En ligne (aussi les 3 décembre, 21 janvier et 18 février)",
+      "lieu_en": "Online (also on 3 December, 21 January and 18 February)",
+      "organisateur": "IAE Paris-Sorbonne et Neocognition",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/reunions-dinfo-les-certificats-dans-lia"
+    },
+    {
+      "id": "ri-cgao",
+      "debut": "2026-11-05T19:00:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "Executive Master CGAO « Management de la performance durable et des risques à l'ère digitale »",
+      "titre_en": "Executive Master CGAO: sustainable performance and risk management in the digital age",
+      "lieu": "En ligne",
+      "lieu_en": "Online",
+      "organisateur": "IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/ri-cgao"
+    },
+    {
+      "id": "information-session-international-mba-0",
+      "debut": "2026-12-01T18:30:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "International MBA",
+      "titre_en": "International MBA",
+      "lieu": "En ligne",
+      "lieu_en": "Online",
+      "organisateur": "IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/information-session-international-mba-0"
+    },
+    {
+      "id": "information-session-international-mba",
+      "debut": "2027-01-19T18:30:00+01:00",
+      "type": "Réunion d'info",
+      "type_en": "Info session",
+      "titre": "International MBA",
+      "titre_en": "International MBA",
+      "lieu": "Auditorium, 11-15 rue Ponscarme, Paris 13e",
+      "lieu_en": "Auditorium, 11-15 rue Ponscarme, Paris 13",
+      "organisateur": "IAE Paris-Sorbonne",
+      "url": "https://www.iae-paris.com/fr/nos-actualites-evenements/information-session-international-mba"
+    }
+  ]
+}

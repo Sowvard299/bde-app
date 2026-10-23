@@ -13,6 +13,7 @@ import BandeauMesure from './components/BandeauMesure'
 import { useSeoRoute } from './hooks/useSeo'
 import { useLangue } from './hooks/useLangue'
 import { tr } from './lib/langue'
+import { BARS_ACTIF } from './lib/fonctionnalites'
 
 // Tout le site partait dans un seul fichier de 213 Ko compressés, Leaflet
 // et le client Supabase compris — chargés même par quelqu'un qui ouvre
@@ -28,6 +29,8 @@ const PartenairesPage = lazy(() => import('./pages/PartenairesPage'))
 const PartenaireDetailPage = lazy(() => import('./pages/PartenaireDetailPage'))
 const BarsPage = lazy(() => import('./pages/BarsPage'))
 const BarsSegmentPage = lazy(() => import('./pages/BarsSegmentPage'))
+const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
+const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 const AProposPage = lazy(() => import('./pages/AProposPage'))
 const MentionsLegalesPage = lazy(() => import('./pages/MentionsLegalesPage'))
 const ConfidentialitePage = lazy(() => import('./pages/ConfidentialitePage'))
@@ -68,8 +71,10 @@ function App() {
             <Route path="/evenements/:id" element={<EvenementDetailPage />} />
             <Route path="/partenaires" element={<PartenairesPage />} />
             <Route path="/partenaires/:id" element={<PartenaireDetailPage />} />
-            <Route path="/bars" element={<BarsPage />} />
-            <Route path="/bars/:segment" element={<BarsSegmentPage />} />
+            {BARS_ACTIF && <Route path="/bars" element={<BarsPage />} />}
+            {BARS_ACTIF && <Route path="/bars/:segment" element={<BarsSegmentPage />} />}
+            <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/articles/:slug" element={<ArticlePage />} />
             <Route path="/a-propos" element={<AProposPage />} />
             <Route path="/carte-bde" element={<Navigate to="/partenaires" replace />} />
             <Route path="/mentions-legales" element={<MentionsLegalesPage />} />

@@ -1,6 +1,7 @@
 import PageHeader from '../components/PageHeader'
 import { rouvrirChoix } from '../lib/mesure'
 import { tr } from '../lib/langue'
+import { BARS_ACTIF } from '../lib/fonctionnalites'
 
 const LIEN = 'underline decoration-2 underline-offset-4 transition hover:bg-accent-gold'
 
@@ -33,6 +34,7 @@ export default function ConfidentialitePage() {
         </p>
       </Section>
 
+      {BARS_ACTIF && (
       <Section title={tr('Propositions de bars', 'Bar suggestions')}>
         <p>
           {tr(
@@ -41,6 +43,7 @@ export default function ConfidentialitePage() {
           )}
         </p>
       </Section>
+      )}
 
       <Section title={tr('Notifications', 'Notifications')}>
         <p>

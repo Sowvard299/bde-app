@@ -4,6 +4,7 @@ import { getParisDateParts } from '../lib/formatDate'
 import { serieEvenement } from '../lib/series'
 import EventRow from '../components/EventRow'
 import EvenementsPasses from '../components/EvenementsPasses'
+import AgendaIae from '../components/AgendaIae'
 import EventTimeline from '../components/EventTimeline'
 import MonthCalendar from '../components/MonthCalendar'
 import ViewToggle from '../components/ViewToggle'
@@ -137,6 +138,7 @@ export default function EvenementsPage() {
         )}
       </div>
 
+      <AgendaIae />
       <EvenementsPasses />
     </main>
   )

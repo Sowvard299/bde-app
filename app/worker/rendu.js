@@ -16,6 +16,9 @@ import { formatEuro, prixRepere, tarifMaintenant } from '../src/lib/bars'
 import { cheminBar, indexBars, resumeHappyHour, trierParPrix } from '../src/lib/barsSeo'
 import { chiffresBars, faqArrondissement, faqBars, resumeBar } from '../src/lib/geo'
 import { FAQ_ASSOCIATION, FAQ_PARTENAIRES } from '../src/lib/seo'
+import { BARS_ACTIF } from '../src/lib/fonctionnalites'
+import { conferencesAVenir } from '../src/lib/conferences'
+import { ARTICLES } from '../src/data/articles'
 
 // Questions fréquentes : mêmes textes que la page (components/QuestionsFrequentes).
 function questions(items) {
@@ -81,7 +84,8 @@ function navigation() {
 <a href="/accueil">Accueil</a>
 <a href="/evenements">Agenda</a>
 <a href="/partenaires">Partenaires</a>
-<a href="/bars">Bars</a>
+${BARS_ACTIF ? '<a href="/bars">Bars</a>' : ''}
+<a href="/articles">Articles</a>
 <a href="/a-propos">Le BDE</a>
 </nav>`
 }
@@ -135,7 +139,8 @@ ${liste?.length ? `<h2>Partenaires étudiants</h2><ul>${liste.map(lignePartenair
 <ul>
 <li><a href="/evenements">Les événements</a><div class="m">Soirées, week-end d'intégration, running, escalade : toutes les dates à venir.</div></li>
 <li><a href="/partenaires">Les partenaires</a><div class="m">Les réductions négociées pour les étudiants de l'IAE. La carte étudiante suffit.</div></li>
-<li><a href="/bars">Les bars de Paris</a><div class="m">193 adresses repérées par le BDE : les moins chères de la ville et les plus insolites.</div></li>
+${BARS_ACTIF ? '<li><a href="/bars">Les bars de Paris</a><div class="m">193 adresses repérées par le BDE : les moins chères de la ville et les plus insolites.</div></li>' : ''}
+<li><a href="/articles">Les articles</a><div class="m">Prévention des violences sexistes et sexuelles, pré-rentrée à l'IAE et autres guides pratiques.</div></li>
 <li><a href="/a-propos">Qui sommes-nous</a><div class="m">L'association, ce qu'elle organise, et comment la joindre.</div></li>
 </ul>`)
 }
@@ -171,7 +176,20 @@ function evenements(liste) {
 <p>Toutes les dates organisées par le ${e(NOM_SITE)} : soirées, week-end d'intégration, running,
 escalade et sorties.</p>
 ${prochains.length ? `<h2>À venir (${prochains.length})</h2><ul>${prochains.map(ligneEvenement).join('')}</ul>` : ''}
+${agendaIae()}
 ${passes.length ? `<h2>Déjà passés</h2><ul>${passes.map(ligneEvenement).join('')}</ul>` : ''}`)
+}
+
+// Conférences et réunions de l'IAE, relevées chaque mois (src/data/conferences.json).
+function agendaIae() {
+  const liste = conferencesAVenir()
+  if (!liste.length) return ''
+  return `<h2>À l'IAE Paris-Sorbonne</h2><ul>${liste
+    .map(
+      (ev) => `<li><a href="${e(ev.url)}" rel="noopener">${e(ev.titre)}</a>
+<div class="m">${e(ev.type)} · ${e(dateLongue(ev.debut))} · ${e(ev.lieu)}</div></li>`
+    )
+    .join('')}</ul>`
 }
 
 // Descriptions saisies en base : intertitres en « # », puces en « - ».
@@ -337,6 +355,49 @@ ${questions(faqArrondissement(groupe, donneesBars.lieux, donneesBars.maj))}
 <p class="m">${e(donneesBars.avertissement)}</p>`)
 }
 
+// Corps d'article : même mise en forme que texteRiche, avec les liens
+// [texte](adresse) en vrais liens.
+function texteArticle(texte) {
+  const enLigne = (t) =>
+    e(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, libelle, adresse) => `<a href="${adresse}">${libelle}</a>`)
+  const blocs = []
+  let liste = null
+  for (const brute of String(texte).split('\n')) {
+    const ligne = brute.trim()
+    if (!ligne) continue
+    const puce = ligne.match(/^(?:[•\-–]|\d+[.)])\s+(.*)$/)
+    if (puce) {
+      if (!liste) blocs.push((liste = []))
+      liste.push(`<li>${enLigne(puce[1])}</li>`)
+      continue
+    }
+    liste = null
+    const titre = ligne.match(/^#{1,3}\s+(.*)$/)
+    blocs.push(titre ? `<h2>${e(titre[1])}</h2>` : `<p>${enLigne(ligne)}</p>`)
+  }
+  return blocs.map((b) => (Array.isArray(b) ? `<ul>${b.join('')}</ul>` : b)).join('')
+}
+
+function articles() {
+  return page(`<h1>Articles</h1>
+<p>Les guides du ${e(NOM_SITE)} pour les étudiants de l'IAE Paris-Sorbonne.</p>
+<ul>${[...ARTICLES]
+    .sort((a, b) => b.publie.localeCompare(a.publie))
+    .map((a) => `<li><a href="/articles/${e(a.slug)}">${e(a.titre.fr)}</a><div class="m">${e(a.chapo.fr)}</div></li>`)
+    .join('')}</ul>`)
+}
+
+function article(a) {
+  const autres = ARTICLES.filter((x) => x.slug !== a.slug)
+  return page(`<p class="m"><a href="/articles">Articles</a></p>
+<h1>${e(a.titre.fr)}</h1>
+<p><strong>${e(a.chapo.fr)}</strong></p>
+<p class="m">Mis à jour le ${e(a.modifie ?? a.publie)}</p>
+${texteArticle(a.corps.fr)}
+${a.sources?.length ? `<h2>Sources</h2><ul>${a.sources.map((s) => `<li><a href="${e(s.url)}" rel="noopener">${e(s.nom)}</a></li>`).join('')}</ul>` : ''}
+${autres.length ? `<h2>À lire aussi</h2><ul>${autres.map((x) => `<li><a href="/articles/${e(x.slug)}">${e(x.titre.fr)}</a></li>`).join('')}</ul>` : ''}`)
+}
+
 function simple(titre, texte) {
   return page(`<h1>${e(titre)}</h1><p>${e(texte)}</p>`)
 }
@@ -353,6 +414,8 @@ export function rendu(chemin, donnees = {}) {
       return bars()
     case '/evenements':
       return evenements(donnees.evenements)
+    case '/articles':
+      return articles()
     case '/partenaires':
       return partenaires(donnees.partenaires)
     case '/mentions-legales':
@@ -368,11 +431,12 @@ export function rendu(chemin, donnees = {}) {
     case '/introuvable':
       return simple(
         "Cette page n'existe pas",
-        'Le lien est peut-être périmé. Les événements, les partenaires et la carte des bars sont accessibles depuis le menu ci-dessus.'
+        'Le lien est peut-être périmé. Les événements, les partenaires et les articles sont accessibles depuis le menu ci-dessus.'
       )
     default:
       if (donnees.evenement) return evenement(donnees.evenement, donnees.evenements)
       if (donnees.partenaire) return partenaire(donnees.partenaire, donnees.partenaires)
+      if (donnees.article) return article(donnees.article)
       if (donnees.bar) return barFiche(donnees.bar)
       if (donnees.groupe) return barsArrondissement(donnees.groupe)
       return null

@@ -23,6 +23,8 @@ import {
   texteBrut,
 } from '../src/lib/seo'
 import { listerEvenementsAVenir, listerPartenairesComplets } from './supabase'
+import { ARTICLES } from '../src/data/articles'
+import { BARS_ACTIF } from '../src/lib/fonctionnalites'
 
 const faq = (items) => items.map(({ q, r }) => `### ${q}\n\n${r}`).join('\n\n')
 
@@ -61,9 +63,6 @@ function bar(lieu) {
 
 export async function llmsComplet() {
   const [evenements, partenaires] = await Promise.all([listerEvenementsAVenir(), listerPartenairesComplets()])
-  const { arrondissements } = indexBars(donneesBars.lieux)
-  const date = donneesBars.maj.split('-').reverse().join('/')
-
   return `# ${NOM_SITE} : contenu complet
 
 > Site officiel du ${ASSOCIATION.nomLegal} (${ASSOCIATION.sigle}), association étudiante de
@@ -92,7 +91,18 @@ ${
 
 ${faq(FAQ_PARTENAIRES)}
 
-## Bars de Paris
+## Articles
+
+${ARTICLES.map((a) => `- [${a.titre.fr}](${SITE}/articles/${a.slug}) : ${a.chapo.fr}`).join('\n')}
+
+${BARS_ACTIF ? sectionBars() : ''}`
+}
+
+// La sélection de bars, mise de côté avec BARS_ACTIF (src/lib/fonctionnalites.js).
+function sectionBars() {
+  const { arrondissements } = indexBars(donneesBars.lieux)
+  const date = donneesBars.maj.split('-').reverse().join('/')
+  return `## Bars de Paris
 
 Sélection de ${donneesBars.lieux.length} bars parisiens relevée par le BDE le ${date} : prix pouvant avoir changé
 depuis, toute reprise devrait citer cette date. Carte interactive : ${SITE}/bars

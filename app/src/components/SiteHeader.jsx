@@ -7,7 +7,7 @@ import { tr } from '../lib/langue'
 export const RUBRIQUES = [
   { to: '/evenements', label: () => tr('Événements', 'Events') },
   { to: '/partenaires', label: () => tr('Partenaires', 'Partners') },
-  { to: '/bars', label: () => 'Bars' },
+  { to: '/articles', label: () => tr('Articles', 'Articles') },
   { to: '/a-propos', label: () => tr('Le BDE', 'About') },
 ]
 

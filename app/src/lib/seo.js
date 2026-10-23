@@ -15,6 +15,7 @@ import { formatEuro, prixRepere } from './bars'
 import { decouperAdresse, indexBars, resumeHappyHour, trierParPrix } from './barsSeo'
 import { faqArrondissement, faqBars, faqJsonLd } from './geo'
 import { enFrancais } from './langue'
+import { BARS_ACTIF } from './fonctionnalites'
 
 export const SITE = 'https://bdeiaeparis.com'
 export const NOM_SITE = 'BDE IAE Paris Sorbonne'
@@ -221,7 +222,7 @@ const PAGES = {
     description:
       "Les réductions négociées par le BDE de l'IAE Paris-Sorbonne : restauration, sport, culture, beauté. La carte étudiante suffit, sans inscription.",
   },
-  '/bars': {
+  ...(BARS_ACTIF && { '/bars': {
     // La page la plus susceptible d'attirer des visiteurs qui ne
     // cherchaient pas le BDE : « bar pas cher Paris » et « bar insolite
     // Paris » sont des recherches à gros volume, et on a 193 adresses à
@@ -229,6 +230,11 @@ const PAGES = {
     titre: 'Bars pas chers et insolites à Paris | 193 adresses',
     description:
       "193 bars de Paris repérés par le BDE IAE Paris-Sorbonne : pinte dès 2,50 €, happy hours en cours en temps réel, 43 bars insolites. Carte et filtres par prix.",
+  } }),
+  '/articles': {
+    titre: 'Articles et guides étudiants | BDE IAE Paris Sorbonne',
+    description:
+      "Les guides du BDE de l'IAE Paris-Sorbonne : prévention des violences sexistes et sexuelles, pré-rentrée et inscription, vie étudiante.",
   },
   '/a-propos': {
     faq: FAQ_ASSOCIATION,
@@ -262,7 +268,8 @@ export const ROUTES_STATIQUES = [
   { chemin: '/accueil', frequence: 'daily', priorite: '1.0' },
   { chemin: '/evenements', frequence: 'daily', priorite: '0.9' },
   { chemin: '/partenaires', frequence: 'weekly', priorite: '0.9' },
-  { chemin: '/bars', frequence: 'monthly', priorite: '0.8' },
+  ...(BARS_ACTIF ? [{ chemin: '/bars', frequence: 'monthly', priorite: '0.8' }] : []),
+  { chemin: '/articles', frequence: 'monthly', priorite: '0.7' },
   { chemin: '/a-propos', frequence: 'yearly', priorite: '0.6', modifie: '2026-10-07' },
 ]
 
@@ -534,6 +541,44 @@ export function metaEvenement(evenement) {
           { nom: 'Accueil', chemin: '/accueil' },
           { nom: 'Événements', chemin: '/evenements' },
           { nom: evenement.title, chemin },
+        ]),
+      ],
+    },
+  }
+}
+
+// Page d'un article (/articles/<slug>). Toujours en français, comme le
+// reste du balisage : c'est la version que Google indexe.
+export function metaArticle(article) {
+  if (!article) return null
+  const chemin = `/articles/${article.slug}`
+  return {
+    titre: avecMarque(article.titre.fr),
+    description: resumer(article.chapo.fr),
+    canonical: `${SITE}${chemin}`,
+    image: IMAGE_PARTAGE,
+    indexable: true,
+    typeOg: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: article.titre.fr,
+          description: article.chapo.fr,
+          datePublished: article.publie,
+          dateModified: article.modifie ?? article.publie,
+          inLanguage: 'fr-FR',
+          mainEntityOfPage: `${SITE}${chemin}`,
+          image: IMAGE_PARTAGE,
+          author: { '@id': `${SITE}/#organisation` },
+          publisher: { '@id': `${SITE}/#organisation` },
+        },
+        organisation(),
+        filAriane([
+          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Articles', chemin: '/articles' },
+          { nom: article.titre.fr, chemin },
         ]),
       ],
     },

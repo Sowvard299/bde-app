@@ -5,7 +5,7 @@ import { tr } from '../lib/langue'
 const PISTES = [
   { to: '/evenements', libelle: ['Agenda', 'Calendar'] },
   { to: '/partenaires', libelle: ['Partenaires', 'Partners'] },
-  { to: '/bars', libelle: ['Bars', 'Bars'] },
+  { to: '/articles', libelle: ['Articles', 'Articles'] },
   { to: '/accueil', libelle: ['Accueil', 'Home'] },
 ]
 

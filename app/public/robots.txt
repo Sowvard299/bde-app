@@ -3,8 +3,8 @@ User-agent: *
 Allow: /
 
 # Moteurs de reponse et robots d'entrainement. Ils sont autorises
-# explicitement : le site publie une selection de 193 bars parisiens avec
-# leurs prix, et etre repris dans une reponse d'assistant vaut autant
+# explicitement : le site publie l'agenda, les partenaires et des guides
+# pratiques pour les etudiants, et etre repris dans une reponse d'assistant vaut autant
 # qu'une position dans les resultats classiques. Retirer un nom de cette
 # liste, ou remplacer Allow par Disallow, suffit a faire marche arriere.
 User-agent: GPTBot

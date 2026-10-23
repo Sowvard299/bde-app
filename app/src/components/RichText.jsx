@@ -5,10 +5,13 @@
 //   - élément de liste   (ou « • », « – »)
 //   1. étape numérotée
 //   paragraphe
+//   [texte du lien](https://adresse)   (dans n'importe quelle ligne)
 //
 // Les anciennes fiches introduisaient leurs intertitres par un emoji
 // (« 🎁 Les avantages ») : la ligne reste reconnue comme intertitre, mais
 // l'emoji n'est plus affiché.
+
+import { Link } from 'react-router-dom'
 
 const TITRE = /^#{1,3}\s+/
 const TITRE_EMOJI = /^\p{Extended_Pictographic}(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200d|\ufe0f|\s)*/u
@@ -55,6 +58,40 @@ function blocsDepuis(texte) {
   return blocs
 }
 
+const LIEN = /\[([^\]]+)\]\(([^)\s]+)\)/g
+const CLASSE_LIEN = 'text-ink underline decoration-2 underline-offset-4 transition hover:bg-accent-gold'
+
+// Texte d'une ligne avec ses liens. Une adresse qui commence par « / »
+// reste dans l'application ; les autres ouvrent un nouvel onglet, sauf
+// les mailto.
+function enLigne(texte) {
+  const morceaux = []
+  let dernier = 0
+  for (const m of texte.matchAll(LIEN)) {
+    if (m.index > dernier) morceaux.push(texte.slice(dernier, m.index))
+    const [, libelle, adresse] = m
+    morceaux.push(
+      adresse.startsWith('/') ? (
+        <Link key={m.index} to={adresse} className={CLASSE_LIEN}>
+          {libelle}
+        </Link>
+      ) : (
+        <a
+          key={m.index}
+          href={adresse}
+          className={CLASSE_LIEN}
+          {...(adresse.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' })}
+        >
+          {libelle}
+        </a>
+      )
+    )
+    dernier = m.index + m[0].length
+  }
+  if (dernier < texte.length) morceaux.push(texte.slice(dernier))
+  return morceaux
+}
+
 export default function RichText({ text, className = '' }) {
   if (!text) return null
   const blocs = blocsDepuis(text)
@@ -76,7 +113,7 @@ export default function RichText({ text, className = '' }) {
               {bloc.items.map((item, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-fg-muted">
                   <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-ink" />
-                  <span>{item}</span>
+                  <span>{enLigne(item)}</span>
                 </li>
               ))}
             </ul>
@@ -91,7 +128,7 @@ export default function RichText({ text, className = '' }) {
                   <span className="label w-6 shrink-0 pt-[0.2em] text-ink">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span>{item}</span>
+                  <span>{enLigne(item)}</span>
                 </li>
               ))}
             </ol>
@@ -100,7 +137,7 @@ export default function RichText({ text, className = '' }) {
 
         return (
           <p key={index} className="leading-relaxed text-fg-muted">
-            {bloc.texte}
+            {enLigne(bloc.texte)}
           </p>
         )
       })}

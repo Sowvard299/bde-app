@@ -44,9 +44,9 @@ export default defineConfig({
             icons: [{ src: 'pwa-192.png', sizes: '192x192' }],
           },
           {
-            name: 'Bars de Paris',
-            short_name: 'Bars',
-            url: '/bars',
+            name: 'Articles et guides',
+            short_name: 'Articles',
+            url: '/articles',
             icons: [{ src: 'pwa-192.png', sizes: '192x192' }],
           },
           {
@@ -66,13 +66,6 @@ export default defineConfig({
             type: 'image/png',
             form_factor: 'narrow',
             label: "Accueil : le prochain evenement et le compte a rebours",
-          },
-          {
-            src: 'capture-mobile-bars.png',
-            sizes: '480x1000',
-            type: 'image/png',
-            form_factor: 'narrow',
-            label: 'La carte des 193 bars de Paris',
           },
           {
             src: 'capture-bureau-accueil.png',

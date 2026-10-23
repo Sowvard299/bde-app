@@ -6,6 +6,7 @@ import {
   SITE,
   metaArrondissementBars,
   metaBar,
+  metaArticle,
   metaBarsPage,
   metaEvenement,
   metaParDefaut,
@@ -24,6 +25,8 @@ import { llmsComplet } from './llms'
 import { BUILD_ID } from './env.generated'
 import donneesBars from '../src/data/bars-paris.json'
 import { indexBars } from '../src/lib/barsSeo'
+import { BARS_ACTIF } from '../src/lib/fonctionnalites'
+import { ARTICLES, articleParSlug } from '../src/data/articles'
 
 // Worker placé devant les fichiers statiques du site.
 //
@@ -132,7 +135,7 @@ async function pagePour(chemin) {
   }
 
   // Une page par bar et une par arrondissement, sous /bars/.
-  const segmentBar = normalise.match(/^\/bars\/([^/]+)$/)
+  const segmentBar = BARS_ACTIF && normalise.match(/^\/bars\/([^/]+)$/)
   if (segmentBar) {
     const { parSlug, arrParSlug } = indexBars(donneesBars.lieux)
     const groupe = arrParSlug.get(segmentBar[1])
@@ -147,6 +150,13 @@ async function pagePour(chemin) {
     if (lieu) {
       return { meta: metaBar(lieu, donneesBars.lieux, donneesBars.maj), corps: rendu(normalise, { bar: lieu }), introuvable: false }
     }
+    return introuvablePage()
+  }
+
+  const slugArticle = normalise.match(/^\/articles\/([^/]+)$/)
+  if (slugArticle) {
+    const article = articleParSlug(slugArticle[1])
+    if (article) return { meta: metaArticle(article), corps: rendu(normalise, { article }), introuvable: false }
     return introuvablePage()
   }
 
@@ -283,6 +293,21 @@ async function enCacheUneHeure(ctx, nom, produire) {
   return reponse
 }
 
+function entreesBars() {
+  const { arrondissements, slugDe } = indexBars(donneesBars.lieux)
+  return [
+    ...arrondissements
+      .filter((a) => a.aSaPage)
+      .map((a) => ({ url: `${SITE}/bars/${a.slug}`, modifie: donneesBars.maj, frequence: 'monthly', priorite: '0.7' })),
+    ...[...slugDe.values()].map((slug) => ({
+      url: `${SITE}/bars/${slug}`,
+      modifie: donneesBars.maj,
+      frequence: 'monthly',
+      priorite: '0.5',
+    })),
+  ]
+}
+
 // Le sitemap est produit à la demande plutôt que déposé dans les fichiers
 // statiques : les événements et les partenaires sont ajoutés directement
 // en base, sans redéploiement. Un fichier figé aurait été périmé dès la
@@ -311,6 +336,7 @@ async function sitemap(ctx) {
     '/evenements': majEvenements,
     '/partenaires': majPartenaires,
     '/bars': donneesBars.maj,
+    '/articles': ARTICLES.map((a) => a.modifie ?? a.publie).sort().at(-1),
   }
 
   const entrees = [
@@ -334,15 +360,13 @@ async function sitemap(ctx) {
     })),
     // Pages des arrondissements puis des bars : leur contenu change avec
     // le relevé des prix, d'où sa date.
-    ...indexBars(donneesBars.lieux)
-      .arrondissements.filter((a) => a.aSaPage)
-      .map((a) => ({ url: `${SITE}/bars/${a.slug}`, modifie: donneesBars.maj, frequence: 'monthly', priorite: '0.7' })),
-    ...[...indexBars(donneesBars.lieux).slugDe.values()].map((slug) => ({
-      url: `${SITE}/bars/${slug}`,
-      modifie: donneesBars.maj,
+    ...ARTICLES.map((a) => ({
+      url: `${SITE}/articles/${a.slug}`,
+      modifie: a.modifie ?? a.publie,
       frequence: 'monthly',
-      priorite: '0.5',
+      priorite: '0.7',
     })),
+    ...(BARS_ACTIF ? entreesBars() : []),
   ]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
