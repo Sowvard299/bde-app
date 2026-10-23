@@ -1,9 +1,19 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // En dev, /sb/ joue le rôle du relais du Worker (voir src/lib/supabase.js).
+  server: {
+    proxy: {
+      '/sb': {
+        target: loadEnv(mode, process.cwd()).VITE_SUPABASE_URL,
+        changeOrigin: true,
+        rewrite: (chemin) => chemin.replace(/^\/sb/, ''),
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -88,4 +98,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

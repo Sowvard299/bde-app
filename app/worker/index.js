@@ -22,7 +22,7 @@ import {
 } from './supabase'
 import { rendu } from './rendu'
 import { llmsComplet } from './llms'
-import { BUILD_ID } from './env.generated'
+import { BUILD_ID, SUPABASE_URL } from './env.generated'
 import donneesBars from '../src/data/bars-paris.json'
 import { indexBars } from '../src/lib/barsSeo'
 import { BARS_ACTIF } from '../src/lib/fonctionnalites'
@@ -74,6 +74,10 @@ async function router(request, env, ctx) {
   // pour un robot, c'etait donc une deuxieme page au contenu identique.
   if (url.pathname === '/carte-bde') {
     return Response.redirect(new URL('/partenaires', url).toString(), 301)
+  }
+
+  if (url.pathname.startsWith('/sb/rest/v1/')) {
+    return relaiSupabase(request, url)
   }
 
   if (url.pathname === '/sitemap.xml') {
@@ -395,4 +399,39 @@ ${entrees
 
   ctx.waitUntil(cache.put(cle, reponse.clone()))
   return reponse
+}
+
+// Relais vers l'API de Supabase. Sur certains réseaux, *.supabase.co ne
+// se résout pas : le navigateur attendait alors sans fin et l'agenda
+// restait sur « Chargement ». Le site appelle donc /sb/rest/v1/..., et
+// c'est le Worker, lui toujours joignable, qui interroge Supabase. Les
+// droits restent ceux de la clé anonyme envoyée par le navigateur (RLS).
+const ENTETES_RELAYES = [
+  'accept',
+  'accept-profile',
+  'apikey',
+  'authorization',
+  'content-profile',
+  'content-type',
+  'prefer',
+  'range',
+  'x-client-info',
+]
+
+async function relaiSupabase(request, url) {
+  if (!SUPABASE_URL) return new Response('Supabase non configuré', { status: 503 })
+  const entetes = new Headers()
+  for (const nom of ENTETES_RELAYES) {
+    const valeur = request.headers.get(nom)
+    if (valeur) entetes.set(nom, valeur)
+  }
+  const avecCorps = !['GET', 'HEAD'].includes(request.method)
+  const reponse = await fetch(`${SUPABASE_URL}${url.pathname.slice(3)}${url.search}`, {
+    method: request.method,
+    headers: entetes,
+    body: avecCorps ? await request.arrayBuffer() : undefined,
+  })
+  const sortie = new Response(reponse.body, reponse)
+  sortie.headers.set('cache-control', 'no-store')
+  return sortie
 }

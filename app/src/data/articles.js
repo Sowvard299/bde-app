@@ -64,6 +64,7 @@ L'IAE Paris-Sorbonne a sa propre cellule de lutte contre les discriminations, le
 - Écrire à la cellule : [cellule.discri-harcelement@iae.pantheonsorbonne.fr](mailto:cellule.discri-harcelement@iae.pantheonsorbonne.fr).
 - Ou parler à une sentinelle : des étudiants et des membres du personnel formés, qui écoutent, conseillent et orientent vers la cellule si vous êtes d'accord, en toute confidentialité.
 - Les noms des sentinelles et des membres de la cellule sont sur la [page de l'IAE](https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements).
+- Autre possibilité : le [dispositif de signalement de l'université Paris 1 Panthéon-Sorbonne](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement), à laquelle l'IAE est associé.
 
 # Numéros utiles
 - 17 : police. 112 : urgences. 15 : SAMU. 114 : urgences par SMS.
@@ -99,6 +100,7 @@ IAE Paris-Sorbonne has its own unit against discrimination, sexual and gender-ba
 - Email the unit: [cellule.discri-harcelement@iae.pantheonsorbonne.fr](mailto:cellule.discri-harcelement@iae.pantheonsorbonne.fr).
 - Or talk to a sentinel: trained students and staff members who listen, advise and, with your consent, refer you to the unit, in strict confidence.
 - The names of the sentinels and unit members are on the [IAE page](https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements) (in French).
+- Another option: the [reporting system of Université Paris 1 Panthéon-Sorbonne](https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement) (in French), which IAE is associated with.
 
 # Useful numbers
 - 17: police. 112: emergency. 15: ambulance (SAMU). 114: emergency by text.
@@ -111,6 +113,7 @@ A BDE event is involved, or you are not sure where to start? Email [bde.iaeparis
     },
     sources: [
       { nom: 'IAE Paris-Sorbonne : prévenir les discriminations, les VSS et les harcèlements', url: 'https://www.iae-paris.com/fr/prevenir-les-discriminations-les-vss-et-les-harcelements' },
+      { nom: 'Université Paris 1 Panthéon-Sorbonne : dispositif de signalement', url: 'https://www.pantheonsorbonne.fr/universite/engagements/dispositif-de-signalement' },
     ],
   },
   {

@@ -30,7 +30,7 @@ precacheAndRoute(self.__WB_MANIFEST)
 // happily cache that 402 error body, and the offline fallback would then
 // serve an error forever instead of the last good response.
 registerRoute(
-  ({ url }) => url.hostname.endsWith('.supabase.co'),
+  ({ url }) => url.hostname.endsWith('.supabase.co') || url.pathname.startsWith('/sb/rest/'),
   new NetworkFirst({
     cacheName: 'supabase-api-v2',
     networkTimeoutSeconds: 6,

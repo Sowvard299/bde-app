@@ -322,7 +322,15 @@ function organisation() {
     description:
       "Bureau des étudiants de l'IAE Paris-Sorbonne : organisation d'événements étudiants, de sorties et de partenariats à tarif réduit.",
     url: `${SITE}/accueil`,
-    logo: `${SITE}/pwa-512.png`,
+    // Le logo officiel rond, en bleu nuit sur fond blanc : Google affiche
+    // le logo d'une organisation sur fond clair, et la version blanche du
+    // site y serait invisible.
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE}/logo-bde-512.png`,
+      width: 512,
+      height: 512,
+    },
     foundingDate: ASSOCIATION.fondation,
     email: ASSOCIATION.email,
     address: {
@@ -574,7 +582,16 @@ export function metaArticle(article) {
           image: IMAGE_PARTAGE,
           author: { '@id': `${SITE}/#organisation` },
           publisher: { '@id': `${SITE}/#organisation` },
+          isPartOf: { '@id': `${SITE}/#site` },
+          about: { '@type': 'CollegeOrUniversity', name: ASSOCIATION.ecole, url: 'https://www.iae-paris.com' },
+          // Les sources officielles citées en bas de l'article.
+          citation: (article.sources ?? []).map((source) => ({
+            '@type': 'WebPage',
+            name: source.nom,
+            url: source.url,
+          })),
         },
+        siteWeb(),
         organisation(),
         filAriane([
           { nom: 'Accueil', chemin: '/accueil' },
