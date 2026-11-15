@@ -293,6 +293,7 @@ export const ASSOCIATION = {
   // noms dans la page.
   membres: 'https://www.instagram.com/p/DdbJeT7gNyO/?img_index=1',
   ecole: "IAE Paris-Sorbonne Business School",
+  ecoleUrl: 'https://www.iae-paris.com',
 }
 
 function siteWeb() {

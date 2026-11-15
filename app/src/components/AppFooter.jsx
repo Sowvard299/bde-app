@@ -5,6 +5,8 @@ import { InstagramIcon, LinkedInIcon } from './BrandIcons'
 import LogoBDE from './LogoBDE'
 import { RUBRIQUES } from './SiteHeader'
 import { tr } from '../lib/langue'
+import logoIae from '../assets/Logo_IAE_Paris_Sorbonne_2026.png'
+import logoIae70Ans from '../assets/logo-70ans.png'
 
 // Pied de page commun à toutes les pages : un bloc bleu nuit avec le nom en grand et les informations de
 // l'association. Rendu une seule fois, par App, plutôt que recopié au bas
@@ -97,7 +99,21 @@ export default function AppFooter() {
             </div>
           </div>
 
-          <p className="mt-12 text-xs text-white/55">
+          {/* Les logos de l'école sont en bleu sur blanc : ils gardent leur fond. */}
+          <a
+            href={ASSOCIATION.ecoleUrl}
+            target="_blank"
+            rel="noopener"
+            className="group mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 bg-white px-5 py-4 text-ink lg:px-8"
+          >
+            <img src={logoIae} alt="IAE Paris-Sorbonne, Université Paris 1 Panthéon-Sorbonne" className="h-24 w-auto lg:h-28" loading="lazy" />
+            <img src={logoIae70Ans} alt={tr("70 ans de l'IAE Paris-Sorbonne, 1956-2026", '70 years of IAE Paris-Sorbonne, 1956-2026')} className="h-20 w-auto lg:h-24" loading="lazy" />
+            <span className="label underline decoration-2 underline-offset-4 sm:ml-auto">
+              {tr("Site officiel de l'IAE Paris-Sorbonne", 'IAE Paris-Sorbonne official website')} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+
+          <p className="mt-8 text-xs text-white/55">
             © {annee} {ASSOCIATION.nomLegal}, {tr('association loi 1901', 'non-profit association (French law of 1901)')}.
           </p>
         </div>

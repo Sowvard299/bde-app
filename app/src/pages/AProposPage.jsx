@@ -64,9 +64,13 @@ export default function AProposPage() {
 
       <Bloc titre={tr("L'association", 'The association')}>
         <p>
+          {tr(`Le ${ASSOCIATION.nomLegal} (${ASSOCIATION.sigle}) est l'association étudiante de l'`, `The ${ASSOCIATION.nomLegal} (${ASSOCIATION.sigle}) is the student union of `)}
+          <a href={ASSOCIATION.ecoleUrl} target="_blank" rel="noopener" className={LIEN}>
+            {ASSOCIATION.ecole}
+          </a>
           {tr(
-            `Le ${ASSOCIATION.nomLegal} (${ASSOCIATION.sigle}) est l'association étudiante de l'${ASSOCIATION.ecole}. Association loi 1901 fondée en ${ASSOCIATION.fondation}, elle a son siège au`,
-            `The ${ASSOCIATION.nomLegal} (${ASSOCIATION.sigle}) is the student union of ${ASSOCIATION.ecole}. A non-profit association founded in ${ASSOCIATION.fondation}, it is based at`
+            `. Association loi 1901 fondée en ${ASSOCIATION.fondation}, elle a son siège au`,
+            `. A non-profit association founded in ${ASSOCIATION.fondation}, it is based at`
           )}{' '}
           <AddressLink
             adresse={`${ASSOCIATION.adresse}, ${ASSOCIATION.codePostal} ${ASSOCIATION.ville}`}

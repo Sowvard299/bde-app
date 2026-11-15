@@ -5,7 +5,7 @@ import { articleParSlug } from '../data/articles'
 import { useSeoDonnees } from '../hooks/useSeo'
 import { locale, tr } from '../lib/langue'
 import { tailleMasthead } from '../lib/masthead'
-import { metaArticle } from '../lib/seo'
+import { ASSOCIATION, metaArticle } from '../lib/seo'
 import IntrouvablePage from './IntrouvablePage'
 
 const LIEN = 'underline decoration-2 underline-offset-4 transition hover:bg-accent-gold'
@@ -88,8 +88,16 @@ export default function ArticlePage() {
 
             <RichText text={corps} article className="mt-8 text-[17px]" />
 
+            <p className="mt-12 border-t-2 border-ink pt-4 text-sm text-fg-muted">
+              {tr('Pour aller plus loin : le site officiel de', 'Find out more on the official website of')}{' '}
+              <a href={ASSOCIATION.ecoleUrl} target="_blank" rel="noopener" className={LIEN}>
+                {tr("l'IAE Paris-Sorbonne", 'IAE Paris-Sorbonne')}
+              </a>
+              .
+            </p>
+
             {article.sources?.length > 0 && (
-              <footer className="mt-12 border-t-2 border-ink pt-4">
+              <footer className="mt-8 border-t-2 border-ink pt-4">
                 <h2 className="label text-[12px]">{tr('Sources', 'Sources')}</h2>
                 <ul className="mt-3 flex flex-col gap-2 text-sm text-fg-muted">
                   {article.sources.map((s) => (
