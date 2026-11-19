@@ -8,7 +8,7 @@ import MonthlyActivities from '../components/MonthlyActivities'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import { fetchUpcomingEvents } from '../lib/events'
-import { fetchPartners } from '../lib/partners'
+import { PARTENAIRE_A_LA_UNE_ID, fetchPartners } from '../lib/partners'
 import { isLogoFile } from '../lib/media'
 import { SERIES } from '../lib/series'
 import { tr } from '../lib/langue'
@@ -33,7 +33,12 @@ export default function AccueilPage() {
       .then((data) => !annule && setEvenements(data ?? []))
       .catch(() => !annule && setEvenements([]))
     fetchPartners()
-      .then((data) => !annule && setPartenaires((data ?? []).filter((p) => p.kind === 'partenaire')))
+      .then((data) => {
+        if (annule) return
+        // Le partenaire à la une passe en tête de la grille.
+        const liste = (data ?? []).filter((p) => p.kind === 'partenaire')
+        setPartenaires([...liste.filter((p) => p.id === PARTENAIRE_A_LA_UNE_ID), ...liste.filter((p) => p.id !== PARTENAIRE_A_LA_UNE_ID)])
+      })
       .catch(() => {})
     return () => {
       annule = true

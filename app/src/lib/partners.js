@@ -6,11 +6,12 @@ import { tr } from './langue'
 // have no sensible bundled fallback — the list changes over time — so we
 // keep the last successful response in localStorage and fall back to it
 // instead of showing a hard error whenever the network/Supabase fails.
-// Le partenaire mis en avant en tête de la page Partenaires (NEONESS BNF).
+// Le partenaire mis en avant en tête de la page Partenaires et en premier
+// sur l'accueil (RYSE clothes, depuis novembre 2026).
 // Reconnu par identifiant et non par nom, comme WEICUP_EVENT_ID : renommer la
 // fiche dans Supabase ne doit pas faire disparaître la vitrine en silence.
 // Pour changer de partenaire à la une, il suffit de remplacer cette valeur.
-export const PARTENAIRE_A_LA_UNE_ID = '312bdcfb-a7c3-4b17-b63c-8a79cfd19bb1'
+export const PARTENAIRE_A_LA_UNE_ID = 'fdc6586d-c43f-4056-a15d-73ceb7f048b1'
 
 const PARTNERS_CACHE_KEY = 'bde-partners-cache'
 const CATEGORIES_CACHE_KEY = 'bde-categories-cache'
