@@ -58,6 +58,14 @@ export default {
 async function router(request, env, ctx) {
   const url = new URL(request.url)
 
+  // http:// répondait la page entière au lieu de renvoyer vers https://.
+  // Chaque page existait donc sous deux adresses, et c'était à Google de
+  // choisir laquelle garder.
+  if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+    url.protocol = 'https:'
+    return Response.redirect(url.toString(), 301)
+  }
+
   // L'accueil vivait sous deux adresses : « / », qui renvoyait le HTML,
   // puis une redirection JavaScript vers « /accueil ». Deux URL pour une
   // page, c'est à Google de trancher laquelle compte. On tranche à sa

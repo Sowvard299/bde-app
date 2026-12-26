@@ -386,7 +386,10 @@ function dateFr(iso) {
       day: 'numeric',
       month: 'long',
       timeZone: 'Europe/Paris',
-    }).format(new Date(iso))
+    })
+      .format(new Date(iso))
+      // « 1er novembre », pas « 1 novembre ».
+      .replace(/^1 /, '1er ')
   } catch {
     return ''
   }
@@ -481,18 +484,32 @@ export function metaEvenement(evenement) {
       }
     : undefined
 
-  // La date n'est ajoutée que si elle tient en entier. Tronquée, elle
-  // donnait « WEICUP Latino Edition, 25 | BDE IAE Paris Sorbonne » :
-  // un « 25 » orphelin dit moins que pas de date du tout.
+  // La date reste dans le titre : sans elle, deux séances du même rendez-
+  // vous (« Escalade à Arkose Chevaleret » en septembre puis en octobre)
+  // portaient le même titre, et Google classait l'une comme doublon de
+  // l'autre. Quand titre et date ne tiennent pas avec la marque, c'est la
+  // marque qui saute, jamais la date : tronquée, elle donnait « WEICUP
+  // Latino Edition, 25 | BDE… », un « 25 » orphelin.
   const avecDate = `${evenement.title}, ${quand}`
-  const titreBase = quand && avecDate.length <= 40 ? avecDate : evenement.title
+  const titre = !quand
+    ? avecMarque(evenement.title)
+    : avecDate.length <= 40
+      ? avecMarque(avecDate)
+      : avecDate.length <= 65
+        ? avecDate
+        : avecMarque(evenement.title)
 
   // Les descriptions saisies en base sont parfois d'une ligne (« Visite du
   // musée du Louvre en nocturne. ») : trop maigre pour un extrait Google,
   // et c'est ce genre de page que Google laisse « détectée, non indexée ».
   // On complète alors avec la date, le lieu et le prix.
   const texte = texteBrut(evenement.description)
-  const description = texte.length >= 110 ? texte : `${texte} ${phraseEvenement(evenement)}`.trim()
+  // Une description reprise d'une séance à l'autre doit quand même
+  // différer : la date passe alors en tête.
+  const description =
+    texte.length >= 110
+      ? `${quand ? `Le ${quand} : ` : ''}${texte}`
+      : `${texte} ${phraseEvenement(evenement)}`.trim()
 
   // Sans heure annoncée, schema.org accepte une date seule : mieux qu'un
   // « 00:00 » que Google afficherait comme l'heure de début.
@@ -500,7 +517,7 @@ export function metaEvenement(evenement) {
   const complet = estComplet(evenement)
 
   return {
-    titre: avecMarque(titreBase),
+    titre,
     description: resumer(description),
     canonical: `${SITE}${chemin}`,
     image: affiche ?? IMAGE_PARTAGE,
