@@ -300,31 +300,6 @@ h3 {
   transform: scale(1.04);
 }
 
-/* =====================================================================
-   Bandeau défilant
-   Repris de la couverture de la charte (« IAE PARIS SORBONNE - IAE PARIS
-   SORBONNE - ... »). Le contenu est posé deux fois à la suite ; la piste
-   recule de la moitié de sa largeur, ce qui boucle sans à-coup.
-   ===================================================================== */
-.marquee {
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.marquee__track {
-  display: inline-flex;
-  animation: marquee 32s linear infinite;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Apparition au défilement, déclenchée par IntersectionObserver. Courte
    et sans rebond : le contenu arrive, il ne danse pas. */
 @keyframes reveal-up {
@@ -376,10 +351,6 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none;
-  }
-
   .ombre-tramee--survol:hover .ombre-tramee__contenu,
   .ombre-tramee--survol:focus-within .ombre-tramee__contenu {
     transform: none;

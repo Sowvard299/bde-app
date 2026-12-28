@@ -3,14 +3,12 @@ import { Link } from 'react-router-dom'
 import AnnualMilestones from '../components/AnnualMilestones'
 import EventRow from '../components/EventRow'
 import HomeHero from '../components/HomeHero'
-import Marquee from '../components/Marquee'
 import MonthlyActivities from '../components/MonthlyActivities'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import { fetchUpcomingEvents } from '../lib/events'
 import { PARTENAIRE_A_LA_UNE_ID, fetchPartners } from '../lib/partners'
 import { isLogoFile } from '../lib/media'
-import { SERIES } from '../lib/series'
 import { tr } from '../lib/langue'
 
 function LienSection({ to, children }) {
@@ -53,11 +51,6 @@ export default function AccueilPage() {
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-10">
         <HomeHero nextEvent={prochain} />
       </div>
-
-      <Marquee
-        texte={[SERIES.night, SERIES.sport, SERIES.culture].map((s) => ({ texte: s.label, couleur: s.couleur }))}
-        className="mt-10 bg-ink text-white lg:mt-14"
-      />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-16 lg:gap-28 lg:px-10 lg:pt-24">
         {aVenir.length > 0 && (
