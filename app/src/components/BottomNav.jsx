@@ -3,7 +3,7 @@ import { ArticleIcon, CalendarIcon, HomeIcon, TagIcon } from './NavIcons'
 import { tr } from '../lib/langue'
 
 const TABS = [
-  { to: '/accueil', label: () => tr('Accueil', 'Home'), Icon: HomeIcon },
+  { to: '/', label: () => tr('Accueil', 'Home'), Icon: HomeIcon },
   { to: '/evenements', label: () => tr('Événements', 'Events'), Icon: CalendarIcon },
   { to: '/partenaires', label: () => tr('Partenaires', 'Partners'), Icon: TagIcon },
   { to: '/articles', label: () => tr('Articles', 'Articles'), Icon: ArticleIcon },

@@ -4,6 +4,7 @@ import {
   ROBOTS_NOINDEX,
   ROUTES_STATIQUES,
   SITE,
+  cheminNormalise,
   metaArrondissementBars,
   metaBar,
   metaArticle,
@@ -66,18 +67,6 @@ async function router(request, env, ctx) {
     return Response.redirect(url.toString(), 301)
   }
 
-  // L'accueil vivait sous deux adresses : « / », qui renvoyait le HTML,
-  // puis une redirection JavaScript vers « /accueil ». Deux URL pour une
-  // page, c'est à Google de trancher laquelle compte. On tranche à sa
-  // place, et une redirection permanente transmet à /accueil tout ce que
-  // « / » a pu accumuler comme liens entrants.
-  if (url.pathname === '/') {
-    // Redirection vers la meme origine, pas vers le domaine ecrit en
-    // dur : sinon un deploiement de preversion renverrait ses visiteurs
-    // en production.
-    return Response.redirect(new URL('/accueil', url).toString(), 301)
-  }
-
   // Ancienne adresse de la carte, redirigee jusqu'ici en JavaScript :
   // pour un robot, c'etait donc une deuxieme page au contenu identique.
   if (url.pathname === '/carte-bde') {
@@ -112,7 +101,7 @@ async function router(request, env, ctx) {
 // Rassemble tout ce qu'une adresse produit : ses métadonnées, son
 // contenu HTML, et si elle existe.
 async function pagePour(chemin) {
-  const normalise = chemin.replace(/\/+$/, '') || '/accueil'
+  const normalise = cheminNormalise(chemin)
   const statique = metaStatique(normalise)
 
   if (statique) {
@@ -124,7 +113,7 @@ async function pagePour(chemin) {
     // L'accueil, la page la plus forte du site, relie directement chaque
     // événement à venir et chaque partenaire : c'est le chemin le plus
     // court pour que Google découvre et explore les fiches.
-    if (normalise === '/accueil') {
+    if (normalise === '/') {
       const [evenements, partenaires] = await Promise.all([listerEvenementsComplets(), listerPartenairesComplets()])
       donnees = { evenements, partenaires }
     }
@@ -344,7 +333,7 @@ async function sitemap(ctx) {
   const majEvenements = plusRecent(evenements)
   const majPartenaires = plusRecent(partenaires)
   const majStatique = {
-    '/accueil': [majEvenements, majPartenaires].filter(Boolean).sort().at(-1) ?? null,
+    '/': [majEvenements, majPartenaires].filter(Boolean).sort().at(-1) ?? null,
     '/evenements': majEvenements,
     '/partenaires': majPartenaires,
     '/bars': donneesBars.maj,

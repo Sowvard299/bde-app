@@ -31,7 +31,7 @@ export default function AppFooter() {
             <div>
               <p className="label text-accent-gold">{tr('Rubriques', 'Sections')}</p>
               <ul className="mt-3 flex flex-col gap-2">
-                {[{ to: '/accueil', label: () => tr('Accueil', 'Home') }, ...RUBRIQUES].map((r) => (
+                {[{ to: '/', label: () => tr('Accueil', 'Home') }, ...RUBRIQUES].map((r) => (
                   <li key={r.to}>
                     <Link to={r.to} className="text-white/85 transition hover:text-accent-gold">
                       {r.label()}

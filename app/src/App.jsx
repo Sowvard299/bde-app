@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AccueilPage from './pages/AccueilPage'
 import BottomNav from './components/BottomNav'
 import SiteHeader from './components/SiteHeader'
@@ -47,6 +47,13 @@ function EnChargement() {
   )
 }
 
+// Ancienne adresse de l'accueil. Les paramètres sont conservés : c'est là
+// que se trouve l'origine d'une visite (utm_source) lue par Analytics.
+function AncienAccueil() {
+  const { search, hash } = useLocation()
+  return <Navigate to={{ pathname: '/', search, hash }} replace />
+}
+
 function App() {
   useSeoRoute()
   // Changer de langue remonte tout le site : chaque texte, date et
@@ -65,8 +72,8 @@ function App() {
         <BandeauMesure />
         <Suspense fallback={<EnChargement />}>
           <Routes>
-            <Route path="/" element={<Navigate to="/accueil" replace />} />
-            <Route path="/accueil" element={<AccueilPage />} />
+            <Route path="/" element={<AccueilPage />} />
+            <Route path="/accueil" element={<AncienAccueil />} />
             <Route path="/evenements" element={<EvenementsPage />} />
             <Route path="/evenements/:id" element={<EvenementDetailPage />} />
             <Route path="/partenaires" element={<PartenairesPage />} />

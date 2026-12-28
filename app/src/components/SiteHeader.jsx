@@ -19,7 +19,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-30 border-b-2 border-ink bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 lg:h-20 lg:px-10">
         <Link
-          to="/accueil"
+          to="/"
           className="flex items-center gap-2.5 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <LogoBDE className="h-12 lg:h-[3.75rem]" />

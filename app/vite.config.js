@@ -35,12 +35,12 @@ export default defineConfig(({ mode }) => ({
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
-        // Pointe l'adresse canonique : « / » redirige desormais (301).
-        start_url: '/accueil',
+        start_url: '/',
         // Identifiant stable de l'application. Sans lui, le navigateur
         // deduit l'identite de start_url : le jour ou celle-ci change,
         // l'app installee est vue comme une autre app et l'installation
         // en place se perd.
+        // Garde donc l'ancienne adresse de l'accueil : ne pas la changer.
         id: '/accueil',
         lang: 'fr',
         categories: ['education', 'lifestyle', 'social'],

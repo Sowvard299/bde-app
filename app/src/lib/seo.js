@@ -206,7 +206,7 @@ export const FAQ_PARTENAIRES = [
 // page de résultats Google : ce qu'on trouve, où, et pourquoi cliquer —
 // pas une paraphrase du titre.
 const PAGES = {
-  '/accueil': {
+  '/': {
     titre: 'BDE IAE Paris Sorbonne | Bureau des étudiants',
     description:
       "Site officiel du Bureau des étudiants de l'IAE Paris-Sorbonne (NBDE IAE Paris) : soirées, WEI, sport, sorties et réductions étudiantes. Association loi 1901 depuis 2008.",
@@ -265,7 +265,7 @@ const PAGES = {
 // <lastmod> du sitemap. Google ne se fie à ce champ que s'il est exact ;
 // l'accueil, l'agenda et les partenaires prennent celle de leurs données.
 export const ROUTES_STATIQUES = [
-  { chemin: '/accueil', frequence: 'daily', priorite: '1.0' },
+  { chemin: '/', frequence: 'daily', priorite: '1.0' },
   { chemin: '/evenements', frequence: 'daily', priorite: '0.9' },
   { chemin: '/partenaires', frequence: 'weekly', priorite: '0.9' },
   ...(BARS_ACTIF ? [{ chemin: '/bars', frequence: 'monthly', priorite: '0.8' }] : []),
@@ -300,7 +300,7 @@ function siteWeb() {
   return {
     '@type': 'WebSite',
     '@id': `${SITE}/#site`,
-    url: `${SITE}/accueil`,
+    url: `${SITE}/`,
     name: NOM_SITE,
     alternateName: ['BDE IAE Paris', 'NBDE IAE Paris'],
     inLanguage: 'fr-FR',
@@ -322,7 +322,7 @@ function organisation() {
     ],
     description:
       "Bureau des étudiants de l'IAE Paris-Sorbonne : organisation d'événements étudiants, de sorties et de partenariats à tarif réduit.",
-    url: `${SITE}/accueil`,
+    url: `${SITE}/`,
     // Le logo officiel rond, en bleu nuit sur fond blanc : Google affiche
     // le logo d'une organisation sur fond clair, et la version blanche du
     // site y serait invisible.
@@ -422,20 +422,31 @@ export function resumer(texte, max = 160) {
   return `${coupe.slice(0, coupe.lastIndexOf(' '))}…`
 }
 
+// L'accueil est à la racine : c'est là, et seulement là, que Google lit le
+// nom du site affiché dans ses résultats. « /accueil » est l'ancienne
+// adresse. Elle n'est volontairement PAS redirigée en 301 par le Worker :
+// jusqu'en décembre 2026 « / » renvoyait en 301 vers « /accueil », et les
+// navigateurs gardent un 301 en mémoire. Une redirection dans l'autre sens
+// ferait tourner ces visiteurs en boucle. La page répond donc avec « / »
+// pour canonique, et React remplace l'adresse (voir App.jsx).
+export function cheminNormalise(chemin) {
+  const propre = chemin.replace(/\/+$/, '') || '/'
+  return propre === '/accueil' ? '/' : propre
+}
+
 // Métadonnées d'une page fixe. Renvoie null pour une route inconnue :
 // c'est à l'appelant de décider quoi faire (une fiche de détail a ses
 // propres métadonnées, une URL inexistante garde celles par défaut).
 export function metaStatique(chemin) {
-  const normalise = chemin === '/' ? '/accueil' : chemin.replace(/\/+$/, '') || '/accueil'
+  const normalise = cheminNormalise(chemin)
   const page = PAGES[normalise]
   if (!page) return null
 
-  const estAccueil = normalise === '/accueil'
+  const estAccueil = normalise === '/'
   return {
     titre: page.titre,
     description: page.description,
-    // Le Worker redirige « / » vers « /accueil » : il n'existe donc
-    // qu'une seule adresse pour l'accueil, et c'est celle-ci.
+    // L'ancienne adresse « /accueil » répond encore, mais désigne « / ».
     canonical: `${SITE}${normalise}`,
     image: IMAGE_PARTAGE,
     indexable: page.indexable !== false,
@@ -446,7 +457,7 @@ export function metaStatique(chemin) {
         : [
             organisation(),
             filAriane([
-              { nom: 'Accueil', chemin: '/accueil' },
+              { nom: 'Accueil', chemin: '/' },
               { nom: page.titre, chemin: normalise },
             ]),
             ...(page.faq ? [faqJsonLd(page.faq)] : []),
@@ -565,7 +576,7 @@ export function metaEvenement(evenement) {
             ]
           : []),
         filAriane([
-          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Accueil', chemin: '/' },
           { nom: 'Événements', chemin: '/evenements' },
           { nom: evenement.title, chemin },
         ]),
@@ -612,7 +623,7 @@ export function metaArticle(article) {
         siteWeb(),
         organisation(),
         filAriane([
-          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Accueil', chemin: '/' },
           { nom: 'Articles', chemin: '/articles' },
           { nom: article.titre.fr, chemin },
         ]),
@@ -664,7 +675,7 @@ export function metaPartenaire(partenaire) {
           },
         },
         filAriane([
-          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Accueil', chemin: '/' },
           { nom: 'Partenaires', chemin: '/partenaires' },
           { nom: partenaire.name, chemin },
         ]),
@@ -731,7 +742,7 @@ function metaBarFr(lieu, lieux, maj) {
           ...(lieu.concept && { description: lieu.concept }),
         },
         filAriane([
-          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Accueil', chemin: '/' },
           { nom: 'Bars', chemin: '/bars' },
           ...(groupe?.aSaPage ? [{ nom: `Bars ${libelle}`, chemin: `/bars/${groupe.slug}` }] : []),
           { nom: lieu.nom, chemin },
@@ -783,7 +794,7 @@ function metaArrondissementBarsFr(groupe, lieux, maj) {
           })),
         },
         filAriane([
-          { nom: 'Accueil', chemin: '/accueil' },
+          { nom: 'Accueil', chemin: '/' },
           { nom: 'Bars', chemin: '/bars' },
           { nom: `Bars ${groupe.libelle}`, chemin },
         ]),
@@ -815,7 +826,7 @@ export const metaBarsPage = enFrancais(metaBarsPageFr)
 export function metaParDefaut() {
   return {
     titre: NOM_SITE,
-    description: PAGES['/accueil'].description,
+    description: PAGES['/'].description,
     canonical: `${SITE}/`,
     image: IMAGE_PARTAGE,
     indexable: false,

@@ -81,7 +81,7 @@ display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;font-weight:700;text-transf
 // parcourir le site de proche en proche au lieu de dépendre du sitemap.
 function navigation() {
   return `<nav>
-<a href="/accueil">Accueil</a>
+<a href="/">Accueil</a>
 <a href="/evenements">Agenda</a>
 <a href="/partenaires">Partenaires</a>
 ${BARS_ACTIF ? '<a href="/bars">Bars</a>' : ''}
@@ -407,7 +407,7 @@ function simple(titre, texte) {
 // particulier à dire — l'appelant laisse alors le conteneur vide.
 export function rendu(chemin, donnees = {}) {
   switch (chemin) {
-    case '/accueil':
+    case '/':
       return accueil(donnees)
     case '/a-propos':
       return aPropos()

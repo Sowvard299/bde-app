@@ -6,7 +6,7 @@ const PISTES = [
   { to: '/evenements', libelle: ['Agenda', 'Calendar'] },
   { to: '/partenaires', libelle: ['Partenaires', 'Partners'] },
   { to: '/articles', libelle: ['Articles', 'Articles'] },
-  { to: '/accueil', libelle: ['Accueil', 'Home'] },
+  { to: '/', libelle: ['Accueil', 'Home'] },
 ]
 
 // Adresse inconnue. Le Worker renvoie un vrai code 404 avec cette page :
